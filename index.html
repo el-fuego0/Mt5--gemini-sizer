@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>EL_FX MT5 Position Sizer — Built to Execute</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">EL</div>
+      <div>
+        <h1 class="brand-title">EL_FX MT5 Position Sizer</h1>
+        <p class="brand-slogan">BUILT TO EXECUTE</p>
+      </div>
+    </div>
+    <nav class="header-actions" aria-label="Primary actions">
+      <button type="button" class="tab-btn active" data-tab="calculator">Calculator</button>
+      <button type="button" class="tab-btn" data-tab="calendar">Calendar</button>
+      <button type="button" id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle light or dark theme">&#9680;</button>
+      <button type="button" id="installBtn" class="btn-outline hidden">Install App</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-calculator" class="tab-panel active">
+      <div id="statusBar" class="status-bar" role="status" aria-live="polite">
+        <span id="connectionStatus" class="badge badge-neutral">Checking feed...</span>
+        <span id="lastUpdated" class="muted">Last updated: —</span>
+        <button type="button" id="refreshPriceBtn" class="btn-text">&#8635; Refresh Price</button>
+      </div>
+
+      <div id="alertsContainer" class="alerts-container" aria-live="assertive"></div>
+
+      <div class="terminal-grid">
+        <section class="panel" aria-labelledby="inputs-heading">
+          <h2 id="inputs-heading" class="panel-title">Trade Parameters</h2>
+          <form id="sizerForm" novalidate>
+            <div class="form-row two-col">
+              <div class="field">
+                <label for="accountBalance">Account Balance / Equity</label>
+                <input type="number" id="accountBalance" min="1" step="any" value="10000" required />
+              </div>
+              <div class="field">
+                <label for="accountCurrency">Account Currency</label>
+                <select id="accountCurrency">
+                  <option value="USD" selected>USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="JPY">JPY</option>
+                  <option value="AUD">AUD</option>
+                  <option value="CAD">CAD</option>
+                  <option value="CHF">CHF</option>
+                  <option value="NZD">NZD</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field">
+                <label for="riskMode">
+                  Risk Mode
+                  <button type="button" class="info-btn" data-info="riskPercent" aria-label="Explain Risk Percentage">i</button>
+                </label>
+                <select id="riskMode">
+                  <option value="percent" selected>Percentage (%)</option>
+                  <option value="fixed">Fixed Amount</option>
+                </select>
+              </div>
+              <div class="field">
+                <label id="riskValueLabel" for="riskValue">Risk (%)</label>
+                <input type="number" id="riskValue" min="0.01" step="any" value="1.00" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="instrumentSearch">Instrument Search / Select</label>
+              <div class="search-wrap">
+                <input type="text" id="instrumentSearch" placeholder="Search symbol (e.g. EURUSD, XAUUSD, US30)..." autocomplete="off" />
+                <select id="instrumentSelect" aria-label="Trading instrument"></select>
+              </div>
+              <small id="instrumentSpecsHint" class="field-hint"></small>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field">
+                <label for="direction">Direction</label>
+                <select id="direction">
+                  <option value="buy" selected>Buy (Long)</option>
+                  <option value="sell">Sell (Short)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fxRate">Conversion Rate (to Acct Currency)</label>
+                <input type="number" id="fxRate" min="0.00001" step="any" value="1" />
+                <small id="fxRateHint" class="field-hint">Auto-set to 1.0 when quote matches account currency.</small>
+              </div>
+            </div>
+
+            <div class="form-row three-col">
+              <div class="field">
+                <label for="entryPrice">Entry Price</label>
+                <input type="number" id="entryPrice" step="any" placeholder="0.00000" required />
+              </div>
+              <div class="field">
+                <label for="stopLoss">Stop Loss</label>
+                <input type="number" id="stopLoss" step="any" placeholder="0.00000" required />
+              </div>
+              <div class="field">
+                <label for="takeProfit">Take Profit <span class="muted">(optional)</span></label>
+                <input type="number" id="takeProfit" step="any" placeholder="0.00000" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="useLivePriceBtn" class="btn-outline">Use Live Entry</button>
+              <button type="button" id="resetBtn" class="btn-text">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel output-panel" aria-labelledby="outputs-heading">
+          <div class="panel-header-row">
+            <h2 id="outputs-heading" class="panel-title">Execution Output</h2>
+            <button type="button" id="copyResultBtn" class="btn-gold">Copy Results</button>
+          </div>
+
+          <div class="primary-metric">
+            <div class="metric-label">
+              MT5 Executable Volume (Lots)
+              <button type="button" class="info-btn" data-info="lotSize" aria-label="Explain Lot Size">i</button>
+            </div>
+            <div id="outExecutableLots" class="metric-hero">—</div>
+            <div id="outRawLots" class="metric-sub">Raw calculated: —</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">Intended Risk</div>
+              <div id="outRiskAmount" class="metric-val">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Est. Loss (at Exec. Lots)</div>
+              <div id="outEstLoss" class="metric-val val-loss">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Est. Profit (at TP)</div>
+              <div id="outEstProfit" class="metric-val val-profit">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">
+                Risk : Reward
+                <button type="button" class="info-btn" data-info="rrRatio" aria-label="Explain Risk to Reward">i</button>
+              </div>
+              <div id="outRR" class="metric-val">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">SL Distance</div>
+              <div id="outSLDistance" class="metric-val">—</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">
+                Pip / Tick Value (1 Lot)
+                <button type="button" class="info-btn" data-info="pipValue" aria-label="Explain Pip and Tick Value">i</button>
+              </div>
+              <div id="outPipValue" class="metric-val">—</div>
+            </div>
+          </div>
+
+          <div class="spec-footer" id="outSpecFooter">
+            Select an instrument and enter prices to inspect MT5 contract specifications.
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="tab-calendar" class="tab-panel">
+      <section class="panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">Economic Calendar</h2>
+          <div class="calendar-controls">
+            <select id="calView">
+              <option value="today" selected>Today</option>
+              <option value="week">This Week</option>
+            </select>
+            <select id="calImpact">
+              <option value="all" selected>All Impacts</option>
+              <option value="high">High Impact Only</option>
+              <option value="medium">Medium+</option>
+            </select>
+            <select id="calCurrency">
+              <option value="ALL" selected>All Currencies</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="JPY">JPY</option>
+              <option value="AUD">AUD</option>
+              <option value="CAD">CAD</option>
+              <option value="CHF">CHF</option>
+              <option value="NZD">NZD</option>
+            </select>
+            <select id="calTimezone" aria-label="Timezone"></select>
+          </div>
+        </div>
+        <div id="calendarStatus" class="muted cal-status"></div>
+        <div id="calendarList" class="calendar-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Metric Info</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">&#10005;</button>
+      </div>
+      <p id="infoModalBody"></p>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

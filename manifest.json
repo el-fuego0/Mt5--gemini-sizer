@@ -1,0 +1,11 @@
+{
+  "name": "EL_FX MT5 Position Sizer",
+  "short_name": "EL_FX Sizer",
+  "description": "BUILT TO EXECUTE \u2014 Independent MT5 Position Size Calculator",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#B68E23",
+  "icons": []
+}
