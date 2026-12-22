@@ -43,3 +43,14 @@ For an initial preview, use a separate Cloudflare Pages/Worker project and a sep
 - The reminder is an in-app reminder shown when Ledger is opened; it does not claim to send background notifications.
 - Restore continues to accept older full JSON backups and data-only backups. Older backups without reminder metadata remain valid.
 - No Google OAuth, Drive API, new backend, or account credentials are required.
+
+
+## v12 — Custom account types, scalable journal and EL_FUEGO signature
+
+- Fixed the account editor so selecting **Custom** reveals a required custom account-type input. The custom label is saved separately and displayed in account selectors and account cards. Existing standard account types and legacy custom values remain readable.
+- Removed the hard-coded 999-trade journal display ceiling. The journal now renders 50 matching trades at a time and offers **Load 50 more** until the complete filtered history is visible. Search now checks instrument, setup, notes, session, direction, plan, date and account name/label.
+- Added hover/focus trade details to equity-curve points using native SVG titles, without adding a charting dependency.
+- Added a discreet EL_FUEGO footer signature with an interlocking EF monogram, black/white/gold treatment and **BUILT TO EXECUTE** slogan. The existing Ledger header is unchanged.
+- Kept the IndexedDB database name/version and backup data structure unchanged.
+
+The updated build should be tested in a separate preview origin before production deployment. Browser regression testing is still required, particularly account edit/restore flows and large journals.

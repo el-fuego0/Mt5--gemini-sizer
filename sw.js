@@ -1,5 +1,5 @@
-const CACHE = 'ledger-phone-v11-analytics-explainer-1';
-const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './select-ui.js'];
+const CACHE = 'ledger-phone-v12-custom-journal-brand-1';
+const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './ef-monogram.svg', './select-ui.js'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
