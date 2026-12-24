@@ -79,3 +79,14 @@ Upload the contents of this folder to a separate test deployment first. Export a
 ## Important local-data note
 
 Ledger stores data in the browser on the device. Browser storage is separated by website origin (domain and protocol). When moving to a different test URL or deployment, export a full JSON backup from the old URL and import it at the new URL. Keeping the existing IndexedDB database name, object store and version preserves data when the app is updated on the same origin; it cannot make browser storage from a different origin appear automatically. Always keep a verified backup before testing a new deployment.
+
+
+## V17 visual refinement
+
+- Refined Ledger into a restrained graphite-and-brass visual system with cleaner typography, spacing, surfaces and responsive navigation.
+- Reworked searchable dropdowns with a focused selection sheet, staged option reveals, improved selected states, search and reduced-motion support.
+- Added subtle view entrance, card and control feedback using transform and opacity rather than layout animation.
+- Kept existing data logic, IndexedDB identity, account/trade/review workflows, analytics and export features unchanged.
+- Updated the service-worker cache key so installed PWAs can fetch the new interface.
+
+This is a UI refinement build based on V16. Test on the separate deployment after exporting a full backup.
