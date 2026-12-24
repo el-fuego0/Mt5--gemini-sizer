@@ -1,4 +1,4 @@
-# Ledger Prop Journal v20
+# Ledger Prop Journal v21
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
@@ -117,3 +117,31 @@ V18 is a focused UI/UX change based on V17. It does not change the IndexedDB sch
 - Updated the service-worker cache key to V20.
 
 V20 is a focused UI and review-flow correction based on V19. Existing account/trade calculations, IndexedDB schema, chart data, analytics, report generation and backup/restore logic were not intentionally changed. Test on a separate deployment and retain a verified full backup before replacing any existing deployment.
+
+
+## V21 — navigation, mindset journaling and weekday performance
+
+- Moved Trading Review and Performance Reports out of the primary navigation into a compact More dropdown beside Settings. The existing Review and Reports views and actions remain the same; only their entry point changed.
+- Added a one-question mental check-in after a newly saved trade. It asks how the trader felt when taking the trade, supports optional context, and can be skipped without affecting the saved trade. Editing an existing trade does not unexpectedly reopen the prompt.
+- Mood labels are stored on their trade records (`mentalState`, `mentalStateNote`, `mentalEvaluatedAt`), without changing IndexedDB database identity, store or version.
+- Added performance-by-mental-state in Analytics and a matching mental check-in summary in Trading Review. These use the active account/date filters and compare mood tags against realised net P&L, win rate and available R data. The UI explicitly describes these as associations in the recorded data, not proof that a mood caused a result.
+- Added a Monday–Sunday performance breakdown in Analytics showing trade count, win rate, net P&L and total realised R where R coverage is complete. It follows the existing Analytics account and period filters (All time, Last 30 days, This week, This month, Last 7 days, This year and Custom range). Partial R coverage is labelled rather than presented as a complete comparison.
+- Added a restrained matte/clay depth treatment to the primary navigation icon tiles, a cleaner More dropdown, and tuned the existing gold light-sweep to be more legible while remaining intermittent and respecting reduced-motion preferences.
+- Added mental state and optional context to report CSV and Settings CSV exports. Existing JSON backup/restore already carries trade fields, so no backup schema change is required.
+- IndexedDB remains `ledger-phone-db`, object store `journal`, version 1. No account, balance, P&L, fees/commission, risk, R-multiple, equity-curve or drawdown calculation was changed.
+
+V21 is a test build. Deploy separately, export a full backup first, and verify new trade save, skip/save mental check-in, Analytics filters, weekday rollups, Review summary, Reports/More dropdown and CSV exports before replacing any live deployment.
+
+
+## V21 — navigation, mindset journaling and weekday performance
+
+- Moved Trading Review and Performance Reports out of the primary navigation into a compact More dropdown beside Settings. The existing views and workflows remain intact; only their entry point changed.
+- Added a single optional mental check-in immediately after a new trade is saved. It asks how the trader felt when taking the trade, supports optional context and can be skipped. Existing trades can receive or update a check-in from the trade editor.
+- Mental states are stored directly on the related trade record. Check-ins attached to open trades are counted immediately as recorded/pending; P&L, win-rate and R comparisons use closed trades only and update when a trade is closed.
+- Added mental-state performance comparisons to Analytics and Trading Review, with net realised P&L, win rate and available R data. Partial R coverage is clearly labelled, and the UI describes associations rather than claiming that mood caused an outcome.
+- Added Monday–Sunday performance in Analytics: net realised P&L, trade count, win rate and realised R. The panel follows the selected account and date filters (All time, Last 30 days, Last 7 days, This week, This month, This year and Custom range). The best R weekday is only selected from weekdays with complete R coverage.
+- Added restrained matte/clay depth to navigation icon tiles and tuned the More dropdown and intermittent gold sweep. Reduced-motion preferences remain respected.
+- Added mental state and optional context to report CSV, Settings CSV and Excel trade exports. JSON backup/restore already carries trade fields; no schema migration was needed.
+- Kept the local database identity (`ledger-phone-db`, object store `journal`, version 1) and existing account, trade, review, fees/commission, equity, chart and export workflows.
+
+V21 is a test build. Deploy it separately, export a full backup first, and check that new trade saves, the optional mental check-in, menu routing, analytics filters, weekday aggregation, review summary and CSV/Excel exports work as expected before replacing any live deployment.
