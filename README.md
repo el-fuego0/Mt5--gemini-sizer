@@ -145,3 +145,16 @@ V21 is a test build. Deploy separately, export a full backup first, and verify n
 - Kept the local database identity (`ledger-phone-db`, object store `journal`, version 1) and existing account, trade, review, fees/commission, equity, chart and export workflows.
 
 V21 is a test build. Deploy it separately, export a full backup first, and check that new trade saves, the optional mental check-in, menu routing, analytics filters, weekday aggregation, review summary and CSV/Excel exports work as expected before replacing any live deployment.
+
+
+## V22 — centred navigation, workspace menu and active gold feedback
+
+- Reordered the primary navigation to **Home · Accounts · + · Journal · Analytics**. On mobile the plus occupies the exact centre grid column. On desktop the navigation is a centred vertical rail with the plus placed between Accounts and Journal.
+- Replaced the More/dots/caret control with a clean two-dimensional four-panel workspace-menu icon. The dropdown now contains Trading Review, Performance Reports, Export options (data backup, full backup and trades CSV), and Settings. The separate top-right Settings button was consolidated into this menu.
+- Replaced the visually similar Accounts and Journal glyphs with distinct vector icons: account/contact card and bound notebook. Home and Analytics also use consistent vector line icons inside the existing matte icon tiles.
+- Added a restrained breathing pulse to the central plus (3.8-second cycle) and the selected navigation icon (4.6-second cycle). Static performance bars and numerical results do not animate, so the visualisation does not imply changing data.
+- Unified the recurring gold sheen at **11.5 seconds per cycle**. The visible sweep passes briefly, then rests. A click on a gold-accented control triggers an immediate one-off sweep through a JavaScript delegated click handler; it no longer waits for the next periodic pass.
+- Kept reduced-motion support: recurring pulses and sweeps are disabled when the device requests reduced motion.
+- Kept existing account/trade/analytics/review/report logic, IndexedDB identity (`ledger-phone-db`, store `journal`, version 1), export implementations and saved records unchanged. Updated the service-worker cache key to V22.
+
+V22 is a test build based on V21. Export a verified full backup first, deploy separately, and verify the centred plus, menu routing, export actions, Settings dialog, and animations on the target phone before replacing any live deployment.
