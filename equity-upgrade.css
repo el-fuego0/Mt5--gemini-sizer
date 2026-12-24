@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Ledger Trading Journal — Principal Design Engineer UI & Motion Upgrade
+   Non-destructive layer: preserves all existing functionality & DOM hooks.
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --surface-0: #090c10;
+  --surface-1: #0f141c;
+  --surface-2: #151c26;
+  --surface-3: #1c2532;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --profit: #10b981;
+  --profit-soft: rgba(16, 185, 129, 0.12);
+  --loss: #ef4444;
+  --loss-soft: rgba(239, 68, 68, 0.12);
+  --accent-gold: #d4a853;
+  --accent-gold-soft: rgba(212, 168, 83, 0.14);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+[data-theme='light'], body.light {
+  --surface-0: #f6f7f9;
+  --surface-1: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-3: #e7eaf0;
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-hover: rgba(0, 0, 0, 0.14);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+/* 1. Strict Tabular Numerals on ALL financial figures & axes */
+.kpi, .kpi-val, .metric-val, .metric-hero, .stat-value, .pnl, .price,
+.val-profit, .val-loss, .badge, td, th, svg text, .equity-tooltip,
+[class*="val"], [class*="num"], [class*="kpi"], [class*="stat"], [class*="metric"] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* 2. Restrained Depth & Crisp 1px Hairline Borders */
+.panel, .card, .kpi-card, .metric-card, .status-bar, .top {
+  border-color: var(--border-subtle) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset !important;
+  transition: transform 280ms var(--ease-out-expo),
+              border-color 280ms var(--ease-out-expo),
+              background-color 280ms var(--ease-out-expo),
+              opacity 280ms var(--ease-out-expo);
+}
+
+.card:hover, .kpi-card:hover, .metric-card:hover {
+  border-color: var(--border-hover) !important;
+  transform: translateY(-2px);
+}
+
+/* Tactile active press feedback */
+button:active, .tab-btn:active, .btn:active, .chip:active, .pill:active {
+  transform: scale(0.98);
+}
+
+/* 3. Semantic Color Hygiene */
+.val-profit, .green, .pos { color: var(--profit) !important; }
+.val-loss, .red, .neg { color: var(--loss) !important; }
+
+/* 4. Choreographed 60fps Reveal (GPU-composited only: transform, opacity, clip-path) */
+@keyframes ledgerSurfaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ledgerChartWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.85;
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes ledgerLivePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.ledger-surface-reveal {
+  animation: ledgerSurfaceIn 420ms var(--ease-out-expo) both;
+}
+
+.ledger-kpi-stagger {
+  animation: ledgerSurfaceIn 380ms var(--ease-out-expo) both;
+}
+
+.ledger-chart-reveal {
+  animation: ledgerChartWipe 800ms var(--ease-out-expo) 100ms both;
+  will-change: clip-path, opacity;
+}
+
+/* Subtle pulsing live dot on final equity point */
+.ledger-live-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ledgerLivePulse 2.2s var(--ease-out-expo) infinite;
+}
+
+/* 5. Sliding Pill Timeframe Controls */
+.ledger-pill-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.ledger-pill-indicator {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  height: calc(100% - 6px);
+  border-radius: 7px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-hover);
+  pointer-events: none;
+  transition: transform 320ms var(--ease-out-expo),
+              opacity 220ms var(--ease-out-expo);
+  will-change: transform;
+  z-index: 0;
+}
+
+/* 6. Magnetic Crosshair & Edge-Clamped Tooltip */
+.ledger-chart-wrap {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.ledger-crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 160ms var(--ease-out-expo);
+  z-index: 5;
+}
+
+.ledger-crosshair.is-active {
+  opacity: 1;
+}
+
+.ledger-tooltip {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  min-width: 156px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 20, 28, 0.94);
+  border: 1px solid var(--border-hover);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  transition: opacity 160ms var(--ease-out-expo),
+              transform 160ms var(--ease-out-expo);
+  z-index: 6;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-tooltip.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 7. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ledger-surface-reveal,
+  .ledger-kpi-stagger,
+  .ledger-chart-reveal,
+  .ledger-live-dot {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .panel, .card, .kpi-card, .metric-card,
+  .ledger-pill-indicator, .ledger-crosshair, .ledger-tooltip {
+    transition: none !important;
+  }
+}
