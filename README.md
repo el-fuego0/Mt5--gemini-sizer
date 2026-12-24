@@ -1,4 +1,4 @@
-# Ledger Prop Journal v16
+# Ledger Prop Journal v18
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
@@ -90,3 +90,15 @@ Ledger stores data in the browser on the device. Browser storage is separated by
 - Updated the service-worker cache key so installed PWAs can fetch the new interface.
 
 This is a UI refinement build based on V16. Test on the separate deployment after exporting a full backup.
+
+
+## V18 focused review notes and pagination polish
+
+- Removed the full review-note editor and history list from the main Trading Review page. The page now has a compact **View review notes** section with a saved-note count and a separate **New review** action.
+- Review History opens in its own dialog. Each saved entry shows its account/period and saved date/time; the reflection details remain collapsed until the user expands that entry.
+- Expanded entries show What worked, Needs improvement and Next period focus, with Edit and Delete actions. Editing opens a separate focused editor dialog.
+- Saving a review closes the editor and returns the user to the clean review overview. Blank reviews remain blocked. Existing review records and storage fields are unchanged.
+- Reworked journal pagination so the `Page 1/12` indicator is vertically and horizontally centred within the pagination border, with the matching-trades count on the same line.
+- Updated the service-worker cache key to V18 so the revised interface is fetched by installed PWAs.
+
+V18 is a focused UI/UX change based on V17. It does not change the IndexedDB schema, trade calculations, account calculations or backup format. Test on the separate deployment and retain a verified backup before replacing any existing deployment.
