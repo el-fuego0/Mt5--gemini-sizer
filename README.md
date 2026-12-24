@@ -1,8 +1,8 @@
-# Ledger Prop Journal v15
+# Ledger Prop Journal v16
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
-## v15 changes
+## v15 feature set retained in v16
 - Results-driven account progression: selected account size establishes the opening balance; current equity is calculated from net closed-trade results and separately recorded manual equity adjustments.
 - Editable current account equity with a dated adjustment history and reason. Manual corrections change the equity record/curve but are not counted as trading P&L.
 - Optional per-trade gross P&L, fees and commissions. Net realised P&L is used for account progression, equity curve, drawdown, expectancy, profit factor and all core performance analytics; gross P&L and total trading costs remain separately visible.
@@ -29,7 +29,7 @@ Mobile-first, local-first trading journal inspired by the information hierarchy 
 - Excel workbook and CSV report downloads use a browser-compatible attached download link.
 - All confirmation prompts use an in-app Ledger dialog instead of native Chrome/system confirmation boxes. Tapping the modal backdrop dismisses the dialog; tapping inside its content does not.
 - OCR and OCR dependencies have been removed completely.
-- Trade entry now has one optional TradingView screenshot upload, intended for a clear post-execution chart showing pair, entry, stop loss and take profit. Images are resized/compressed and stored locally.
+- Trade entry now has one optional chart screenshot upload, intended for a clear post-execution chart showing pair, entry, stop loss and take profit. Images are resized/compressed and stored locally.
 - Older trades using the previous `entryChart`, `exitChart` or `images` fields remain readable. When an old trade is edited, its first available legacy chart is carried into the new single-screenshot field; existing legacy images are retained.
 - Data-only backups exclude chart images. Full backups continue to include them.
 
@@ -62,3 +62,20 @@ Web browsers do not allow a website to silently create and save a PDF file to th
 
 ## Install / deploy
 Upload the contents of this folder to a separate test deployment first. Export a full backup before replacing any existing deployment. This package has not been deployed to the production Cloudflare Worker.
+
+
+## V16 stability and review-history repair
+
+- Fixed the report preview's best/worst trade rendering and aligned the on-screen trade table with all 13 displayed columns (gross P&L, fees, commission, net P&L and R).
+- Account and trade changes are persisted before the interface refreshes; a rendering exception no longer prevents the write from being attempted.
+- Added cautious recovery for the case where the IndexedDB record is empty but the older local browser record still contains accounts or trades. The existing IndexedDB name, object store and version remain unchanged.
+- Added a Review History list with open and delete actions. At least one review note field must contain text before saving. Existing legacy review notes are migrated into the history list.
+- Data-only backups now include review history; trade CSV includes gross P&L, fees, commission, net P&L and actual/derived R.
+- Chart evidence is platform-neutral and labelled **Chart screenshot**. The existing `chartScreenshot` storage field remains unchanged for compatibility with existing records.
+- Account and trade forms stay open when a storage write fails, allowing a retry; the draft record ID is retained to avoid creating duplicate entries on retry.
+- Review-note migration also merges legacy notes whose period key is not already represented in Review History.
+- Report navigation has its own error boundary so a report refresh cannot hide account or journal screens.
+
+## Important local-data note
+
+Ledger stores data in the browser on the device. Browser storage is separated by website origin (domain and protocol). When moving to a different test URL or deployment, export a full JSON backup from the old URL and import it at the new URL. Keeping the existing IndexedDB database name, object store and version preserves data when the app is updated on the same origin; it cannot make browser storage from a different origin appear automatically. Always keep a verified backup before testing a new deployment.

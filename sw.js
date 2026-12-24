@@ -1,4 +1,4 @@
-const CACHE = 'ledger-phone-v15-results-equity-curve-1';
+const CACHE = 'ledger-phone-v16-stability-repair-1';
 const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './ef-monogram.svg', './select-ui.js'];
 
 self.addEventListener('install', event => {
