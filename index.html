@@ -89,6 +89,129 @@ html[data-theme="light"] .brand-footer .copyright{color:#777f85}html[data-theme=
 @media(max-width:360px){.brand-subtitle{display:none}.journal-summary-card>strong{font-size:14px}.page-indicator{min-width:60px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* ==========================================================================
+   LEDGER Motion & Surface Polish Layer (Native-Safe, Non-Destructive)
+   ========================================================================== */
+:root {
+  --ledger-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ledger-ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --ledger-dur-fast: 140ms;
+  --ledger-dur-card: 360ms;
+  --ledger-dur-ring: 650ms;
+  --ledger-hairline: rgba(255, 255, 255, 0.08);
+  --ledger-hairline-hover: rgba(255, 255, 255, 0.17);
+  --ledger-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
+}
+
+/* 1. Hairline elevation + faint top-edge sheen on native cards/panels */
+.card,
+.panel,
+.kpi,
+.health-metric,
+.journal-summary-card,
+.report-card,
+.account-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--ledger-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition:
+    border-color var(--ledger-dur-fast) var(--ledger-ease-out),
+    transform var(--ledger-dur-fast) var(--ledger-ease-press),
+    box-shadow var(--ledger-dur-fast) var(--ledger-ease-out);
+}
+
+.card::before,
+.panel::before,
+.kpi::before,
+.health-metric::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ledger-sheen);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .kpi:hover,
+  .health-metric:hover,
+  .journal-summary-card:hover {
+    border-color: var(--ledger-hairline-hover);
+  }
+}
+
+/* 2. Restrained tactile press feedback */
+.btn:active,
+.page-btn:active,
+.nav button:active,
+.health-metric:active {
+  transform: scale(0.985);
+}
+
+/* 3. Smooth view entrance on tab switch */
+@keyframes ledgerViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view.on {
+  animation: ledgerViewEnter var(--ledger-dur-card) var(--ledger-ease-out) both;
+}
+
+/* 4. Tabular numeric stability */
+.kpi strong,
+.health-metric strong,
+.journal-summary-card strong,
+.calendar-summary-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Smooth SVG ring sweep */
+.health-ring circle,
+.health-ring path {
+  transition: stroke-dashoffset var(--ledger-dur-ring) var(--ledger-ease-out);
+}
+
+/* 6. Active bottom-nav indicator glide (preserves 6-item dock) */
+.nav button,
+.bottom-nav button,
+nav a,
+nav button {
+  transition:
+    color var(--ledger-dur-fast) var(--ledger-ease-out),
+    background-color var(--ledger-dur-fast) var(--ledger-ease-out),
+    transform var(--ledger-dur-fast) var(--ledger-ease-press);
+}
+
+/* 7. Compact mobile density tweaks (reduces fold clipping) */
+@media (max-width: 640px) {
+  .filters {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .card,
+  .panel {
+    padding: 13px;
+  }
+  .health-metric {
+    min-height: 118px;
+    padding: 9px 8px;
+  }
+}
+
 </style></head><body><header class="top"><div class="brand"><span class="brand-glyph" aria-hidden="true">L</span><span class="brand-word">LEDGER</span><span class="brand-divider"></span><span class="brand-subtitle">TRADING JOURNAL</span></div><button class="btn alt" id="settings">⚙</button></header><main class="wrap">
 <section id="home" class="view on"><div class="head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="h1">Dashboard</div><div class="muted" id="today"></div></div><button class="btn" id="quick">＋ Add trade</button></div><div class="filters"><select id="homeAcc"><option value="all">All accounts</option></select><select id="homePeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="homeCustom" class="date-range hidden"><input id="homeFrom" type="date" aria-label="Dashboard start date"><input id="homeTo" type="date" aria-label="Dashboard end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="dashboardPnl">$0.00</strong><small class="muted">Actual MT5 result</small></div><div class="card"><span>Win rate</span><strong id="win">—</strong><small class="muted" id="closed">0 closed trades</small></div><div class="card"><span>Profit factor</span><strong id="pf">—</strong><small class="muted">Gross profit / loss</small></div><div class="card"><span>Average R</span><strong id="avgR">—</strong><small class="muted">Where risk is entered</small></div></div><div class="panel system-health"><div class="calendar-head"><div><div class="eyebrow">SYSTEM HEALTH</div><h3>Trading discipline and consistency</h3><div class="muted">A factual snapshot of the selected account and period.</div></div></div><div class="system-health-grid" id="systemHealthGrid"><div class="muted">Add trades to see your trading-health indicators.</div></div></div><div class="panel"><h3>Equity curve <span class="muted">· cumulative P&amp;L</span></h3><div id="curve" class="muted">Add closed trades to see your curve.</div></div><div class="two"><div class="panel"><h3>By instrument</h3><div id="byInstrument" class="muted">No trade data yet.</div></div><div class="panel"><h3>By setup</h3><div id="bySetup" class="muted">No trade data yet.</div></div></div><div class="panel"><h3>Recent trades</h3><div id="recent" class="muted">No trades yet.</div></div><section class="panel" id="monthlyBackupPanel" aria-live="polite"><div class="calendar-head"><div><div class="eyebrow">DATA PROTECTION</div><h3 style="margin:5px 0">Monthly backup</h3><div class="muted" id="backupReminderText">Your journal backup schedule.</div></div><span id="backupReminderStatus" class="backup-status">UPCOMING</span></div><div class="actions" style="justify-content:flex-start"><button type="button" class="btn alt" id="backupDone">Mark backup completed</button><button type="button" class="btn alt" id="openBackupSettings">Backup settings</button></div><div class="muted" id="backupLastCompleted" style="margin-top:8px"></div></section></section>
 <section id="accounts" class="view"><div class="head"><div><div class="eyebrow">INDEPENDENT RECORDS</div><div class="h1">Accounts</div><div class="muted">Separate history for every prop account.</div></div><button class="btn" id="newAcc">＋ Add account</button></div><div id="accountList"></div></section>
