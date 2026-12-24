@@ -1,6 +1,19 @@
-# Ledger Prop Journal v14
+# Ledger Prop Journal v15
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
+
+## v15 changes
+- Results-driven account progression: selected account size establishes the opening balance; current equity is calculated from net closed-trade results and separately recorded manual equity adjustments.
+- Editable current account equity with a dated adjustment history and reason. Manual corrections change the equity record/curve but are not counted as trading P&L.
+- Optional per-trade gross P&L, fees and commissions. Net realised P&L is used for account progression, equity curve, drawdown, expectancy, profit factor and all core performance analytics; gross P&L and total trading costs remain separately visible.
+- Optional actual R result. R analytics use the entered actual R when supplied, or derive R from net realised P&L and a recorded initial-risk amount. Initial risk is not compulsory.
+- Floating drawdown is not included. The journal focuses on completed trades and closed-trade drawdown.
+- Account status is visually communicated, with breached accounts clearly red-flagged; historical records remain intact.
+- Custom entry reasons remain stored as setup categories and included in setup analytics/breakdowns.
+- Calendar month and year labels open a custom month/year selector while preserving the calendar context. Breakeven and no-trade days use subtly distinct tones.
+- Journal pagination is a compact horizontal row, e.g. `Page 1/12 · 9 matching trades`.
+- Equity curve rebuilt with timeframe controls (1M/3M/6M/1Y/ALL), left-to-right SVG draw animation, gradient fill, final-point pulse, touch/hover crosshair and a detailed tooltip. Motion respects reduced-motion preferences.
+- Dashboard KPI cards use a restrained staggered reveal; numeric displays use tabular figures.
 
 ## v14 changes
 - Refined professional UI system: Inter for headings/navigation/body, JetBrains Mono for numeric values, balances, dates and R-multiples.
@@ -32,10 +45,10 @@ Web browsers do not allow a website to silently create and save a PDF file to th
 
 ## Data calculation notes
 - Win rate includes breakeven trades in its denominator.
-- R calculations use trades with a positive recorded initial-risk amount. Total R and average R only cover those trades.
-- Closed-trade drawdown is based on realised P&L only; it excludes floating P&L, deposits, withdrawals and intratrade equity.
-- Drawdown percentage is an indicative comparison against recorded account size, not true account-equity drawdown.
-- Calendar tiles and monthly totals display R only when every closed trade in that unit has a positive recorded initial-risk amount. If risk data is incomplete, realised P&L is shown instead.
+- R calculations prefer an entered actual R result; otherwise they derive R from net realised P&L divided by recorded initial risk. Trades without either source are excluded from R statistics.
+- Closed-trade drawdown is based on net realised P&L only. Floating P&L is intentionally excluded.
+- Manual equity corrections are stored separately from trading P&L and can be reviewed in the account editor.
+- Calendar tiles and monthly totals display R only when all closed trades in that unit have a recorded/derivable R result. If R data is incomplete, net realised P&L is shown instead.
 
 ## Files
 - `index.html` — application markup and responsive styling.
