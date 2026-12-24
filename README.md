@@ -1,4 +1,4 @@
-# Ledger Prop Journal v21
+# Ledger Prop Journal V24 — Simplified Trade Entry
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
@@ -158,3 +158,28 @@ V21 is a test build. Deploy it separately, export a full backup first, and check
 - Kept existing account/trade/analytics/review/report logic, IndexedDB identity (`ledger-phone-db`, store `journal`, version 1), export implementations and saved records unchanged. Updated the service-worker cache key to V22.
 
 V22 is a test build based on V21. Export a verified full backup first, deploy separately, and verify the centred plus, menu routing, export actions, Settings dialog, and animations on the target phone before replacing any live deployment.
+
+
+## V23 — balanced navigation and functional pre-save mindset check-in
+
+- Stacked primary navigation icons above their labels on mobile and desktop. The mobile navigation now uses five equal-width columns with the central plus precisely in column three; the bar is capped at a comfortable width on larger phones/tablets.
+- Refined the More menu into a more deliberate drop-down: soft downward reveal, restrained item stagger, subtle pointer notch, and a small icon rotation while open. Reduced-motion preferences disable these transitions.
+- Fixed the Add Trade → Trader Mindset control. It now opens the mental evaluation while the trade is still a draft; saving the check-in attaches it to the draft, and saving the trade persists it with the trade record. The automatic post-save prompt remains available when no pre-save check-in was entered.
+- Added a real Settings preference for the mental check-in prompt: **After save** (default, preserves previous behaviour) or **Manual only**. The pre-save Add check-in button works in either mode. The preference is stored locally in localStorage and does not alter IndexedDB or backup structure.
+- Existing mental check-ins on saved trades remain editable and continue to feed existing mental-state analytics and reviews. No database migration or schema/version change was made.
+- Existing account, trade, P&L, fees/commission, R, analytics, review, report, backup and restore logic was otherwise preserved. Updated the service-worker cache key to V23.
+
+V23 is a separate test build. Export a full backup and test navigation, dropdown interaction, pre-save mindset, post-save prompt and editing an existing trade on the target device before replacing any live deployment.
+
+
+## V24 — simplified trade-entry workflow
+
+- Reorganized Add Trade so the routine fields remain visible: account, date, direction, instrument, gross realised P&L, entry reason, session, plan adherence, calculated net result, chart screenshot, notes and trader mindset.
+- Moved optional execution prices (entry, stop loss, take profit, exit), quantity/lot size, initial risk, actual R, fees and commission into one expandable **More trade details** panel. The existing IDs and trade record fields are preserved, so calculations, analytics, exports and historical records continue to use these values when supplied.
+- Existing trades automatically open the optional details panel when any of those stored technical fields has a value, preventing existing information from being hidden during editing. The panel is closed by default for new trades.
+- Replaced the plain direction select presentation with clear, selectable Long/Buy and Short/Sell cards and simple directional SVG icons. The original `direction` select remains as the form's data source.
+- Simplified chart screenshot UI; the explanation is reduced to one short optional/device-storage line, attachment is a compact action, and saved images render as a small preview.
+- Screenshot storage compression is now consistently JPEG at a maximum 1600px longest edge and 78% quality. Compression errors are surfaced to the user rather than silently falling back to storing an uncompressed original.
+- No IndexedDB database/store/version change. Existing trade objects and field names remain intact. Updated service-worker cache key to V24.
+
+V24 is a separate test build. Test new trade creation, editing trades with historical technical details, net P&L after costs, chart attachment on Android, backup/restore and reports before replacing a live deployment.
