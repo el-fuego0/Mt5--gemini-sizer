@@ -1,4 +1,4 @@
-const CACHE = 'ledger-phone-v19-header-equity-polish-1';
+const CACHE = 'ledger-phone-v20-review-actions-logo-sheen-1';
 const APP_FILES = ['./', './index.html', './app.js', './manifest.webmanifest', './icon.svg', './ef-monogram.svg', './select-ui.js'];
 
 self.addEventListener('install', event => {

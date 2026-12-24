@@ -1,4 +1,4 @@
-# Ledger Prop Journal v18
+# Ledger Prop Journal v20
 
 Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
 
@@ -102,3 +102,18 @@ This is a UI refinement build based on V16. Test on the separate deployment afte
 - Updated the service-worker cache key to V18 so the revised interface is fetched by installed PWAs.
 
 V18 is a focused UI/UX change based on V17. It does not change the IndexedDB schema, trade calculations, account calculations or backup format. Test on the separate deployment and retain a verified backup before replacing any existing deployment.
+
+
+## V20 — review workflow correction and interaction polish
+
+- Restored the established Ledger header mark, LEDGER wordmark and TRADING JOURNAL divider. The header wording and existing visual identity remain unchanged; no new EL_FUEGO header branding was added.
+- Restored the original inline Review Notes form inside the existing Trading Review screen. Removed the extra launcher/new-review editor flow and removed the separate editor modal.
+- Added one compact View Saved Reviews control beside the existing form. It opens a modal containing a scrollable history list; each entry shows account/period and date/time, and its details stay collapsed until selected.
+- New saves create separate history entries, including multiple reviews for the same account and period. Existing entries can be opened into the inline form for editing or deleted from history. Empty notes remain blocked. Existing IndexedDB name, object store, version and review data fields are unchanged.
+- Added a central plus action in the navigation. It opens a compact chooser for Add Trade or Add Account and routes to the existing forms; it does not create another application tab.
+- Added a restrained gold light-sweep on primary gold actions, the active navigation item, the central plus and the restored brand mark. Motion pauses for reduced-motion preferences.
+- Removed the permanent gold emphasis from PDF Complete; all export buttons now have equal secondary styling.
+- Footer copyright year is populated from the device's current year.
+- Updated the service-worker cache key to V20.
+
+V20 is a focused UI and review-flow correction based on V19. Existing account/trade calculations, IndexedDB schema, chart data, analytics, report generation and backup/restore logic were not intentionally changed. Test on a separate deployment and retain a verified full backup before replacing any existing deployment.
