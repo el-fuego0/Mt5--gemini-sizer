@@ -28,7 +28,7 @@
   --red:#ff5e6c;
   --red-dim:#38161d;
   --amber:#f7b955;
-  --blue:#60a5fa;
+  --blue:#D4AF37;
   --sans:"Space Grotesk",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,monospace;
 }
@@ -254,7 +254,7 @@ input.ctrl:focus{border-color:var(--green)}
 .temp-tag{
   display:inline-block;font-size:9.5px;font-weight:750;letter-spacing:.4px;
   padding:1px 6px;border-radius:999px;background:#1e293b;color:#93c5fd;
-  border:1px solid #3b82f644;vertical-align:middle;margin-left:4px;
+  border:1px solid rgba(212,175,55,0.22);vertical-align:middle;margin-left:4px;
 }
 .fav-star-inline{
   border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
@@ -1158,30 +1158,135 @@ header.topbar, .live-bar, nav.tabs {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#09090B">
+
+<style id="ef-v2-design-system">
+  :root {
+    --ef-canvas: #09090B;
+    --ef-surface: #121215;
+    --ef-elevated: #18181D;
+    --ef-gold: #D4AF37;
+    --ef-gold-hi: #F3D27A;
+    --ef-text: #F4F4F5;
+    --ef-muted: #A1A1AA;
+    --ef-border: rgba(255,255,255,0.07);
+    --ef-gold-border: rgba(212,175,55,0.14);
+    --ef-loss: #E11D48;
+    --ef-ok: #10B981;
+  }
+  body {
+    background: var(--ef-canvas) !important;
+    color: var(--ef-text) !important;
+    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, .ef-app-title, .calendar-heading {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  }
+  .num, .ef-mono, input[type="number"], .hero-lot, .metric-val {
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .ef-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: linear-gradient(180deg, rgba(24,24,29,0.96), rgba(18,18,21,0.94));
+    border: 1px solid var(--ef-gold-border);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    backdrop-filter: blur(12px);
+  }
+  .ef-brand-block { display: flex; align-items: center; gap: 12px; }
+  .ef-logo-img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(212,175,55,0.22)); }
+  .ef-title-row { display: flex; align-items: center; gap: 8px; }
+  .ef-app-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--ef-text); }
+  .ef-tagline { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ef-gold); font-weight: 600; margin-top: 2px; }
+  .ef-conn-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ef-ok); box-shadow: 0 0 8px rgba(16,185,129,0.65); flex-shrink: 0; }
+  .ef-conn-dot.offline { background: var(--ef-loss); box-shadow: 0 0 8px rgba(225,29,72,0.65); }
+  .ef-gear-btn {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--ef-elevated); color: var(--ef-gold-hi);
+    border: 1px solid var(--ef-gold-border);
+    display: grid; place-items: center; cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms ease, background 180ms ease;
+    will-change: transform;
+  }
+  .ef-gear-btn:active { transform: scale(0.94) rotate(25deg); }
+  .ef-spec-status-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 12px;
+    background: var(--ef-surface); border: 1px solid var(--ef-gold-border);
+    margin: 10px 0 12px; cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms ease;
+  }
+  .ef-spec-status-bar:active { transform: scale(0.985); }
+  .ef-spec-status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ef-gold); }
+  .ef-spec-status-dot.verified { background: var(--ef-ok); }
+  .ef-spec-status-dot.invalid { background: var(--ef-loss); }
+  .ef-spec-status-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--ef-gold-hi); }
+  .ef-spec-status-cta { margin-left: auto; font-size: 11px; color: var(--ef-muted); }
+  .panel, .modal-sheet, .ef-settings-sheet {
+    background: var(--ef-surface) !important;
+    border-color: var(--ef-border) !important;
+  }
+  .modal-backdrop, .ef-settings-backdrop {
+    background: rgba(9,9,11,0.78) !important;
+    backdrop-filter: blur(8px);
+    transition: opacity 220ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .ef-settings-backdrop {
+    position: fixed; inset: 0; z-index: 950;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .ef-settings-backdrop.open { display: flex; }
+  .ef-settings-sheet {
+    width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+    border-radius: 20px 20px 0 0; border: 1px solid var(--ef-gold-border);
+    padding: 18px; transform: translateY(16px); opacity: 0;
+    transition: transform 260ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease;
+    will-change: transform, opacity;
+  }
+  .ef-settings-backdrop.open .ef-settings-sheet { transform: translateY(0); opacity: 1; }
+  .ef-settings-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--ef-border); }
+  .ef-stab {
+    padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+    background: var(--ef-elevated); color: var(--ef-muted); border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .ef-stab.active { color: var(--ef-gold-hi); border-color: var(--ef-gold-border); background: rgba(212,175,55,0.08); }
+  .ef-cal-flag { margin-right: 5px; font-size: 13px; line-height: 1; vertical-align: -1px; }
+  .ef-cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .ef-cat-pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    background: var(--ef-elevated); color: var(--ef-text); border: 1px solid var(--ef-border); cursor: pointer;
+  }
+  .ef-cat-pill.active { background: rgba(212,175,55,0.16); border-color: var(--ef-gold); color: var(--ef-gold-hi); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+
 </head>
 <body>
 <main class="wrap">
-  <div class="status-row">
-    <div class="status-pill">
-      <span class="status-dot" id="statusDot"></span>
-      <span>OFFLINE READY · </span>
-      <span class="live-txt" id="netBadge">CONNECTED</span>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="brand">
-      <img src="el-fuego-mark-white.png" alt="EL_FUEGO monogram" class="brand-icon">
-      <div class="brand-meta">
-        <span class="brand-sub">EL_FUEGO</span>
-        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v26</span> <span class="badge-pro">PRO</span></div>
-        <span class="brand-tagline">BUILT TO EXECUTE</span>
+  <header class="ef-header" id="efHeader">
+    <div class="ef-brand-block">
+      <img src="el-fuego-mark-white.png" alt="EL_FUEGO" class="ef-logo-img">
+      <div>
+        <div class="ef-title-row">
+          <h1 class="ef-app-title">Position Size Calculator</h1>
+          <span class="ef-conn-dot" id="statusDot" title="Connectivity status"></span>
+          <span class="sr-only" id="netBadge">CONNECTED</span>
+        </div>
+        <div class="ef-tagline">BUILT TO EXECUTE.</div>
       </div>
     </div>
-    <div class="top-actions">
-      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☀</span></button>
-      <button class="icon-btn" id="quickSpecsBtn" type="button" title="Toggle Broker Specs" aria-label="Toggle Broker Specs">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <div class="ef-header-actions">
+      <button type="button" class="ef-gear-btn" id="openSettingsBtn" aria-label="Open Settings" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
       </button>
     </div>
   </header>
@@ -1440,45 +1545,10 @@ header.topbar, .live-bar, nav.tabs {
       </div>
     </div>
 
-    <div class="panel" id="specsDrawer">
-      <button class="drawer-toggle" id="drawerToggleBtn" type="button" aria-expanded="false">
-        <span class="panel-title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
-          BROKER CONTRACT SPECIFICATIONS
-        </span>
-        <span class="chev-rot">⌄</span>
-      </button>
-
-      <div class="drawer-summary num" id="specSummary">
-        <span>Tick Size: <b id="sumTickSize">—</b></span>
-        <span>Tick Value: <b id="sumTickVal">—</b></span>
-        <span>Contract: <b id="sumContract">1</b></span>
-        <span>Step: <b id="sumStep">0.01</b></span>
-        <span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
-        <span>Profit Cur: <b id="sumCur">USD</b></span>
-      </div>
-
-      <div class="drawer-body hidden" id="drawerBody">
-        <div class="grid-2">
-          <div class="field"><label for="tickSize">Tick size</label><input id="tickSize" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.01"></div>
-          <div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input id="tickValue" class="ctrl num" type="number" step="any" placeholder="e.g. 1.00"></div>
-          <div class="field"><label for="tickCurrency">Tick value currency</label>
-            <select id="tickCurrency" data-select-title="MT5 profit currency">
-              <option>USD</option><option>JPY</option><option>EUR</option><option>GBP</option>
-              <option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
-            </select>
-          </div>
-          <div class="field"><label for="contractSize">Contract size</label><input id="contractSize" class="ctrl num" type="number" step="any" value="1"></div>
-          <div class="field"><label for="step">Volume step</label><input id="step" class="ctrl num" type="number" step="any" value="0.01"></div>
-          <div class="field"><label for="minVol">Minimum volume</label><input id="minVol" class="ctrl num" type="number" step="any" value="0.01"></div>
-          <div class="field full"><label for="maxVol">Maximum volume</label><input id="maxVol" class="ctrl num" type="number" step="any" value="100"></div>
-        </div>
-        <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
-        <div class="spec-actions">
-          <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
-          <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
-        </div>
-      </div>
+    <div class="ef-spec-status-bar" id="efSpecStatusBar" role="button" tabindex="0" aria-label="Broker specification status — click to open Settings">
+      <span class="ef-spec-status-dot" id="efSpecDot"></span>
+      <span class="ef-spec-status-label" id="efSpecStatusLabel">SPECIFICATION REQUIRED</span>
+      <span class="ef-spec-status-cta">Configure in Settings →</span>
     </div>
 
     <button class="primary-cta" id="calculate" type="button">
@@ -3043,6 +3113,277 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     div.innerHTML = '<h3>Application Information</h3><p><strong>EL_FUEGO</strong> · Built to Execute.<br>Local storage, offline calculations, Biquote live feed and Economic Calendar integrations preserved.</p>';
     specsSec.appendChild(div);
   }
+})();
+</script>
+
+
+<div class="ef-settings-backdrop" id="efSettingsModal" role="dialog" aria-modal="true" aria-label="EL_FUEGO Settings">
+  <div class="ef-settings-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div>
+        <div style="font-size:15px;font-weight:700;color:var(--ef-gold-hi)">Settings &amp; Specifications</div>
+        <div style="font-size:11px;color:var(--ef-muted)">Broker specs, account profiles, risk &amp; instruments</div>
+      </div>
+      <button type="button" class="btn-ghost" id="efCloseSettingsBtn" style="padding:6px 12px;">Close</button>
+    </div>
+    <div class="ef-settings-tabs" role="tablist">
+      <button type="button" class="ef-stab active" data-stab="specs">Broker Specs</button>
+      <button type="button" class="ef-stab" data-stab="instruments">My Instruments</button>
+      <button type="button" class="ef-stab" data-stab="risk">Risk &amp; Account</button>
+      <button type="button" class="ef-stab" data-stab="data">Data &amp; Cache</button>
+    </div>
+    <div id="efStabSpecs" class="ef-stab-panel">
+      <div class="panel" id="specsDrawer">
+      <button class="drawer-toggle" id="drawerToggleBtn" type="button" aria-expanded="false">
+        <span class="panel-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          BROKER CONTRACT SPECIFICATIONS
+        </span>
+        <span class="chev-rot">⌄</span>
+      </button>
+
+      <div class="drawer-summary num" id="specSummary">
+        <span>Tick Size: <b id="sumTickSize">—</b></span>
+        <span>Tick Value: <b id="sumTickVal">—</b></span>
+        <span>Contract: <b id="sumContract">1</b></span>
+        <span>Step: <b id="sumStep">0.01</b></span>
+        <span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
+        <span>Profit Cur: <b id="sumCur">USD</b></span>
+      </div>
+
+      <div class="drawer-body hidden" id="drawerBody">
+        <div class="grid-2">
+          <div class="field"><label for="tickSize">Tick size</label><input id="tickSize" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.01"></div>
+          <div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input id="tickValue" class="ctrl num" type="number" step="any" placeholder="e.g. 1.00"></div>
+          <div class="field"><label for="tickCurrency">Tick value currency</label>
+            <select id="tickCurrency" data-select-title="MT5 profit currency">
+              <option>USD</option><option>JPY</option><option>EUR</option><option>GBP</option>
+              <option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
+            </select>
+          </div>
+          <div class="field"><label for="contractSize">Contract size</label><input id="contractSize" class="ctrl num" type="number" step="any" value="1"></div>
+          <div class="field"><label for="step">Volume step</label><input id="step" class="ctrl num" type="number" step="any" value="0.01"></div>
+          <div class="field"><label for="minVol">Minimum volume</label><input id="minVol" class="ctrl num" type="number" step="any" value="0.01"></div>
+          <div class="field full"><label for="maxVol">Maximum volume</label><input id="maxVol" class="ctrl num" type="number" step="any" value="100"></div>
+        </div>
+        <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
+        <div class="spec-actions">
+          <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
+          <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div id="efStabInstruments" class="ef-stab-panel hidden">
+      <div style="font-size:12px;color:var(--ef-muted);margin-bottom:8px;">Categorized instruments (Forex, Metals, Indices, Crypto). Temporary selection does not clutter saved lists.</div>
+      <div class="ef-cat-pills" id="efCategoryFilterPills">
+        <button type="button" class="ef-cat-pill active" data-cat="All">All</button>
+        <button type="button" class="ef-cat-pill" data-cat="Forex">Forex</button>
+        <button type="button" class="ef-cat-pill" data-cat="Metals">Metals</button>
+        <button type="button" class="ef-cat-pill" data-cat="Indices">Indices</button>
+        <button type="button" class="ef-cat-pill" data-cat="Crypto">Crypto</button>
+      </div>
+      <div id="efMyInstrumentsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+    <div id="efStabRisk" class="ef-stab-panel hidden">
+      <p class="note">Account profile and risk alert thresholds sync automatically with the calculator engine.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn-ghost" id="efThemeToggleProxy">Toggle Dark / Light Theme</button>
+      </div>
+    </div>
+    <div id="efStabData" class="ef-stab-panel hidden">
+      <p class="note">Local storage key: <code>mt5ps_v1</code>. Existing specs, history, and custom instruments are preserved.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn-ghost" id="efExportStoreBtn">Export JSON Backup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script id="ef-v2-correction-pass">
+(function(){
+  const CURRENCY_FLAGS = {
+    USD:'🇺🇸', EUR:'🇪🇺', GBP:'🇬🇧', JPY:'🇯🇵', CAD:'🇨🇦',
+    CHF:'🇨🇭', AUD:'🇦🇺', NZD:'🇳🇿', CNY:'🇨🇳', NGN:'🇳🇬',
+    XAU:'🥇', XAG:'🥈', BTC:'₿', ETH:'Ξ'
+  };
+  function flagFor(code){
+    const c = String(code || '').trim().toUpperCase();
+    return CURRENCY_FLAGS[c] || '🌐';
+  }
+
+  // 1. Inject currency flags inside every economic news event row (upcoming & historical)
+  function injectCalendarFlags(){
+    const calRoot = document.getElementById('calendar');
+    if (!calRoot) return;
+    const targets = calRoot.querySelectorAll('[data-currency], .cal-currency, .event-currency, .cal-event-ccy, .cal-row .ccy');
+    targets.forEach(el => {
+      if (el.closest('#calendarCurrencyFilters')) return;
+      if (el.dataset.efFlagInjected === '1') return;
+      const code = (el.dataset.currency || el.textContent || '').trim().toUpperCase().slice(0,3);
+      if (!CURRENCY_FLAGS[code]) return;
+      const span = document.createElement('span');
+      span.className = 'ef-cal-flag';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = flagFor(code);
+      el.prepend(span);
+      el.dataset.efFlagInjected = '1';
+    });
+  }
+
+  // 2. Category inference for custom/searched instruments (no forced favourites)
+  function inferCategory(symbol){
+    const s = String(symbol || '').toUpperCase();
+    if (/^(XAU|XAG|XPT|XPD|GOLD|SILVER)/.test(s)) return 'Metals';
+    if (/^(US30|NAS100|SPX500|GER40|UK100|JPN225|USTEC|US500)/.test(s)) return 'Indices';
+    if (/(BTC|ETH|SOL|XRP|ADA|DOGE|LTC|BNB|AVAX)/.test(s)) return 'Crypto';
+    return 'Forex';
+  }
+  window.efInferInstrumentCategory = inferCategory;
+
+  // 3. Settings modal wiring & compact spec status sync
+  const settingsModal = document.getElementById('efSettingsModal');
+  const openBtn = document.getElementById('openSettingsBtn');
+  const closeBtn = document.getElementById('efCloseSettingsBtn');
+  const specBar = document.getElementById('efSpecStatusBar');
+
+  function openSettings(tabName){
+    if (!settingsModal) return;
+    settingsModal.classList.add('open');
+    if (tabName) switchSettingsTab(tabName);
+    renderMyInstruments();
+  }
+  function closeSettings(){
+    if (!settingsModal) return;
+    settingsModal.classList.remove('open');
+  }
+  function switchSettingsTab(tabName){
+    settingsModal.querySelectorAll('.ef-stab').forEach(b => b.classList.toggle('active', b.dataset.stab === tabName));
+    const map = { specs:'efStabSpecs', instruments:'efStabInstruments', risk:'efStabRisk', data:'efStabData' };
+    Object.entries(map).forEach(([k, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', k !== tabName);
+    });
+  }
+
+  if (openBtn) openBtn.addEventListener('click', () => openSettings('specs'));
+  if (closeBtn) closeBtn.addEventListener('click', closeSettings);
+  if (specBar) {
+    specBar.addEventListener('click', () => openSettings('specs'));
+    specBar.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSettings('specs'); } });
+  }
+  if (settingsModal) {
+    settingsModal.addEventListener('click', e => { if (e.target === settingsModal) closeSettings(); });
+    settingsModal.querySelectorAll('.ef-stab').forEach(btn => {
+      btn.addEventListener('click', () => switchSettingsTab(btn.dataset.stab));
+    });
+  }
+
+  // Theme proxy & export
+  const themeProxy = document.getElementById('efThemeToggleProxy');
+  if (themeProxy) themeProxy.addEventListener('click', () => {
+    const t = document.getElementById('themeToggle');
+    if (t) t.click();
+  });
+  const exportBtn = document.getElementById('efExportStoreBtn');
+  if (exportBtn) exportBtn.addEventListener('click', () => {
+    const raw = localStorage.getItem('mt5ps_v1') || '{}';
+    const blob = new Blob([raw], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'el-fuego-mt5ps-backup.json';
+    a.click(); URL.revokeObjectURL(url);
+  });
+
+  // Render categorized My Instruments inside Settings
+  let activeCatFilter = 'All';
+  function renderMyInstruments(){
+    const listEl = document.getElementById('efMyInstrumentsList');
+    if (!listEl) return;
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem('mt5ps_v1') || '{}'); } catch(_){}
+    const customs = Array.isArray(st.customPairs) ? st.customPairs : [];
+    const favs = Array.isArray(st.favorites) ? st.favorites : [];
+    const merged = new Map();
+    customs.forEach(item => {
+      const sym = typeof item === 'string' ? item : item.symbol;
+      if (!sym) return;
+      merged.set(sym, { symbol: sym, category: (item && item.category) || inferCategory(sym) });
+    });
+    favs.forEach(sym => {
+      if (!merged.has(sym)) merged.set(sym, { symbol: sym, category: inferCategory(sym) });
+    });
+    const rows = Array.from(merged.values()).filter(r => activeCatFilter === 'All' || r.category === activeCatFilter);
+    if (!rows.length) {
+      listEl.innerHTML = '<div class="note">No instruments in this category yet. Search in the picker to select temporarily or save explicitly.</div>';
+      return;
+    }
+    listEl.innerHTML = rows.map(r => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--ef-elevated);border:1px solid var(--ef-border);">
+        <div><strong class="ef-mono">${r.symbol}</strong> <span style="font-size:11px;color:var(--ef-gold);margin-left:6px;">${r.category}</span></div>
+        <button type="button" class="btn-ghost" data-ef-use-sym="${r.symbol}" style="padding:4px 9px;font-size:11px;">Use</button>
+      </div>
+    `).join('');
+    listEl.querySelectorAll('[data-ef-use-sym]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sym = btn.dataset.efUseSym;
+        const symInput = document.getElementById('symbol') || document.getElementById('pairSelect');
+        if (symInput) { symInput.value = sym; symInput.dispatchEvent(new Event('change', { bubbles: true })); }
+        closeSettings();
+      });
+    });
+  }
+  const catPills = document.getElementById('efCategoryFilterPills');
+  if (catPills) {
+    catPills.addEventListener('click', e => {
+      const btn = e.target.closest('.ef-cat-pill');
+      if (!btn) return;
+      activeCatFilter = btn.dataset.cat || 'All';
+      catPills.querySelectorAll('.ef-cat-pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderMyInstruments();
+    });
+  }
+
+  // Sync compact specification status indicator
+  function syncSpecStatus(){
+    const dot = document.getElementById('efSpecDot');
+    const lbl = document.getElementById('efSpecStatusLabel');
+    if (!dot || !lbl) return;
+    const tickSize = Number((document.getElementById('tickSize') || {}).value);
+    const tickValue = Number((document.getElementById('tickValue') || {}).value);
+    const contractSize = Number((document.getElementById('contractSize') || {}).value);
+    dot.classList.remove('verified', 'invalid');
+    if (tickSize > 0 && tickValue > 0 && contractSize > 0) {
+      dot.classList.add('verified');
+      lbl.textContent = 'VERIFIED';
+    } else if (tickSize < 0 || tickValue < 0) {
+      dot.classList.add('invalid');
+      lbl.textContent = 'INVALID SPECIFICATION';
+    } else {
+      lbl.textContent = 'SPECIFICATION REQUIRED';
+    }
+  }
+
+  // Connectivity indicator sync
+  function syncConnDot(){
+    const dot = document.getElementById('statusDot');
+    if (!dot) return;
+    dot.classList.toggle('offline', !navigator.onLine);
+  }
+
+  window.addEventListener('online', syncConnDot);
+  window.addEventListener('offline', syncConnDot);
+  const obs = new MutationObserver(() => { injectCalendarFlags(); syncSpecStatus(); });
+  obs.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', () => {
+    injectCalendarFlags();
+    syncSpecStatus();
+    syncConnDot();
+  });
+  injectCalendarFlags();
+  syncSpecStatus();
+  syncConnDot();
 })();
 </script>
 
