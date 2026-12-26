@@ -1,31 +1,153 @@
-/* Ledger searchable select controls — refined sheet, staged options and reduced-motion support. */
-(()=>{
- 'use strict';
- if(window.__ledgerSelectUIReady)return;
- window.__ledgerSelectUIReady=true;
- const css=`
- .native-select-proxy{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important}
- .select-ui-trigger{width:100%;min-width:0;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:10px 12px;border-radius:9px;border:1px solid var(--line,#344149);background:linear-gradient(145deg,var(--panel2,#172127),var(--panel,#11171c));color:var(--txt,#edf1f2);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px rgba(255,255,255,.025);transition:border-color .22s cubic-bezier(.22,1,.36,1),background .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1)}
- .select-ui-trigger:hover{border-color:rgba(195,161,106,.48);background:var(--panel2,#1b252a)}.select-ui-trigger:active{transform:scale(.99)}.select-ui-trigger:focus-visible{outline:2px solid var(--accent,var(--gold,#c3a16a));outline-offset:2px}.select-ui-trigger .sui-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.select-ui-trigger .sui-chevron{width:20px;height:20px;display:grid;place-items:center;flex:none;border-radius:6px;background:rgba(255,255,255,.035);color:var(--gold,#c3a16a);font-size:14px;transition:transform .25s cubic-bezier(.22,1,.36,1)}.select-ui-trigger[aria-expanded="true"] .sui-chevron{transform:rotate(180deg)}
- .select-ui-layer{position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;border-radius:0;background:rgba(3,7,9,.64);color:var(--txt,#edf1f2);display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);opacity:0}.select-ui-layer[open]{display:flex;opacity:1;animation:sui-backdrop-in .24s cubic-bezier(.22,1,.36,1) both}.select-ui-layer::backdrop{background:transparent}.select-ui-layer.closing{animation:sui-backdrop-out .17s cubic-bezier(.4,0,.2,1) both}
- .select-ui-sheet{width:min(100%,520px);max-height:min(82dvh,680px);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(155deg,#172127,#10171b);color:var(--txt,#edf1f2);border:1px solid rgba(210,222,225,.15);border-radius:17px;padding:17px;box-shadow:0 28px 90px rgba(0,0,0,.48);transform-origin:center;animation:sui-sheet-in .36s cubic-bezier(.22,1,.36,1) both}.select-ui-layer.closing .select-ui-sheet{animation:sui-sheet-out .16s cubic-bezier(.4,0,.2,1) both}
- .sui-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.sui-title-wrap{display:grid;gap:3px}.sui-kicker{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold,#c3a16a);font-weight:800}.sui-title{font-weight:750;font-size:15px;letter-spacing:-.2px}.sui-close{border:1px solid var(--line,#344149);background:rgba(255,255,255,.035);color:var(--txt,#edf1f2);border-radius:9px;width:34px;height:34px;font-size:17px;transition:background .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1)}.sui-close:hover{background:rgba(255,255,255,.09)}.sui-close:active{transform:scale(.95)}
- .sui-search{width:100%;border:1px solid var(--line,#344149);background:#0b1115;color:var(--txt,#edf1f2);border-radius:9px;padding:11px 12px;font:500 12px Inter,system-ui,sans-serif;outline:none;margin-bottom:10px}.sui-search:focus{border-color:rgba(195,161,106,.65);box-shadow:0 0 0 3px rgba(195,161,106,.08)}.sui-list{overflow:auto;overscroll-behavior:contain;padding:1px 2px 6px;scrollbar-width:thin;scrollbar-color:#46545b transparent}.sui-group{padding:12px 4px 6px;color:var(--muted,#8f9ba1);font-size:9px;font-weight:800;letter-spacing:1.25px;text-transform:uppercase}.sui-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid transparent;background:rgba(255,255,255,.025);color:var(--txt,#edf1f2);border-radius:9px;padding:11px 12px;margin:3px 0;font:550 12px Inter,system-ui,sans-serif;min-height:42px;opacity:0;animation:sui-option-in .32s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--sui-index,0)*22ms)}.sui-option:hover{background:rgba(255,255,255,.06);border-color:rgba(195,161,106,.22)}.sui-option.selected{border-color:rgba(195,161,106,.55);background:rgba(195,161,106,.10);color:#e8d4ae}.sui-check{color:var(--gold,#c3a16a);font-weight:900}.sui-empty{text-align:center;color:var(--muted,#8f9ba1);padding:25px 8px;font-size:12px}
- @keyframes sui-backdrop-in{from{opacity:0}to{opacity:1}}@keyframes sui-backdrop-out{from{opacity:1}to{opacity:0}}@keyframes sui-sheet-in{from{transform:translateY(12px) scale(.985);opacity:.65}to{transform:translateY(0) scale(1);opacity:1}}@keyframes sui-sheet-out{to{transform:translateY(6px) scale(.99);opacity:0}}@keyframes sui-option-in{from{transform:translateY(5px);opacity:0}to{transform:translateY(0);opacity:1}}
- html[data-theme="light"] .select-ui-layer{background:rgba(25,31,34,.34)}html[data-theme="light"] .select-ui-sheet{background:linear-gradient(155deg,#fff,#f7f6f2);color:#273036;border-color:#dedbd4;box-shadow:0 24px 80px rgba(25,31,34,.22)}html[data-theme="light"] .sui-search{background:#fff;color:#273036;border-color:#dedbd4}html[data-theme="light"] .sui-option{background:rgba(35,45,49,.025);color:#273036}html[data-theme="light"] .sui-option.selected{background:rgba(152,120,71,.10);color:#765c32}html[data-theme="light"] .sui-close{color:#273036;background:#f4f2ed;border-color:#dedbd4}
- @media(prefers-reduced-motion:reduce){.select-ui-trigger,.select-ui-trigger .sui-chevron,.sui-close,.sui-option{transition:none!important;animation:none!important;opacity:1!important}.select-ui-layer,.select-ui-layer.closing{animation:none!important}.select-ui-sheet,.select-ui-layer.closing .select-ui-sheet{animation:none!important}}
- `;
- const style=document.createElement('style');style.textContent=css;document.head.append(style);
- const layer=document.createElement('dialog');layer.className='select-ui-layer';layer.setAttribute('aria-label','Select an option');layer.innerHTML='<div class="select-ui-sheet" role="dialog" aria-modal="true"><div class="sui-head"><div class="sui-title-wrap"><div class="sui-kicker">LEDGER SELECTION</div><div class="sui-title">Choose an option</div></div><button type="button" class="sui-close" aria-label="Close">×</button></div><input class="sui-search" type="search" placeholder="Search options…" autocomplete="off"><div class="sui-list" role="listbox"></div></div>';document.body.append(layer);
- const list=layer.querySelector('.sui-list'),search=layer.querySelector('.sui-search'),title=layer.querySelector('.sui-title');let active=null,previousOverflow='',closeTimer=0;
- const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function optionsFor(sel){return [...sel.options].filter(o=>!o.disabled).map(o=>({value:o.value,label:o.textContent.trim(),group:o.parentElement?.tagName==='OPTGROUP'?o.parentElement.label:''}));}
- function sync(sel){const b=sel?._selectUiButton;if(!b)return;const o=sel.selectedOptions[0];b.querySelector('.sui-value').textContent=o?o.textContent.trim():'Select…';b.setAttribute('aria-expanded',String(!!active&&active===sel&&layer.open));}
- function paint(){if(!active)return;const q=search.value.trim().toLowerCase(),opts=optionsFor(active).filter(o=>(o.label+' '+o.value+' '+o.group).toLowerCase().includes(q));let html='',last=null;opts.forEach((o,i)=>{if(o.group&&o.group!==last){html+=`<div class="sui-group">${esc(o.group)}</div>`;last=o.group;}else if(!o.group)last='';html+=`<button type="button" role="option" aria-selected="${o.value===active.value}" class="sui-option ${o.value===active.value?'selected':''}" style="--sui-index:${i}" data-value="${esc(o.value)}"><span>${esc(o.label)}</span><span class="sui-check">${o.value===active.value?'✓':''}</span></button>`;});list.innerHTML=html||'<div class="sui-empty">No matching options</div>';list.querySelectorAll('[data-value]').forEach(b=>b.addEventListener('click',()=>{if(!active)return;active.value=b.dataset.value;active.dispatchEvent(new Event('input',{bubbles:true}));active.dispatchEvent(new Event('change',{bubbles:true}));sync(active);close();}));}
- function open(sel){clearTimeout(closeTimer);if(active&&active!==sel)close(true);active=sel;title.textContent=sel.dataset.selectTitle||sel.closest('label')?.childNodes?.[0]?.textContent?.trim()||'Choose an option';search.value='';paint();previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';layer.classList.remove('closing');if(!layer.open)layer.showModal();const searchable=optionsFor(sel).length>6;search.style.display=searchable?'block':'none';if(searchable)requestAnimationFrame(()=>search.focus({preventScroll:true}));sync(sel);}
- function close(immediate=false){if(!layer.open)return;const old=active;active=null;if(old)sync(old);if(immediate){layer.classList.remove('closing');layer.close();document.body.style.overflow=previousOverflow;return;}layer.classList.add('closing');closeTimer=setTimeout(()=>{if(layer.open)layer.close();layer.classList.remove('closing');document.body.style.overflow=previousOverflow;},170);}
- function enhance(sel){if(sel.dataset.selectUi==='1'||sel.classList.contains('hidden')||sel.type==='hidden'||sel.multiple)return;sel.dataset.selectUi='1';const b=document.createElement('button');b.type='button';b.className='select-ui-trigger';b.innerHTML='<span class="sui-value"></span><span class="sui-chevron" aria-hidden="true">⌄</span>';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(sel);});const owner=sel.closest('label');if(owner&&!owner.dataset.selectUiLabelGuard){owner.dataset.selectUiLabelGuard='1';owner.addEventListener('click',e=>{if(e.target.closest('.select-ui-trigger'))e.preventDefault();});}sel.parentNode.insertBefore(b,sel);sel.classList.add('native-select-proxy');sel._selectUiButton=b;sync(sel);sel.addEventListener('change',()=>sync(sel));const mo=new MutationObserver(()=>sync(sel));mo.observe(sel,{childList:true,subtree:true,characterData:true});}
- function scan(root=document){if(root.matches?.('select'))enhance(root);root.querySelectorAll?.('select').forEach(enhance);}
- layer.querySelector('.sui-close').addEventListener('click',()=>close());layer.addEventListener('click',e=>{if(e.target===layer)close();});layer.addEventListener('close',()=>{clearTimeout(closeTimer);document.body.style.overflow=previousOverflow;layer.classList.remove('closing');if(active)sync(active);active=null;});search.addEventListener('input',paint);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.open){e.preventDefault();close();}});document.addEventListener('change',e=>{if(e.target.matches('select'))sync(e.target);});document.addEventListener('reset',()=>requestAnimationFrame(()=>scan()));
- const observer=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);})));observer.observe(document.body,{childList:true,subtree:true});scan();window.refreshSelectUI=()=>scan();
+/* Unified searchable selection UI for El_fuego's MT5 Position Sizer. Native selects remain the data source. */
+(() => {
+  const css = `
+  .native-select-proxy{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-9999px!important}
+  .select-ui-trigger{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#1e2d42);background:var(--surface-2,#0d1522);color:var(--txt,#eef4fc);font:inherit;font-size:13.5px;font-weight:600;min-height:42px;cursor:pointer;transition:border-color .16s,background .16s,transform .12s}
+  .select-ui-trigger:hover{border-color:#2f4563}
+  .select-ui-trigger:active{transform:scale(.99)}
+  .select-ui-trigger:focus-visible{outline:2px solid var(--green,#22d38a);outline-offset:2px}
+  .select-ui-trigger .sui-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .select-ui-trigger .sui-chevron{color:var(--muted,#7e92ad);font-size:14px;flex:none;transition:transform .16s}
+  .select-ui-trigger.compact{padding:6px 10px;min-height:32px;border-radius:8px;font-size:12px;font-weight:700;background:#131f31;border-color:#263852;width:auto}
+  .select-ui-layer{position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;border-radius:0;background:#03070ed9;color:var(--txt,#eef4fc);display:none;align-items:center;justify-content:center;overflow-y:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .select-ui-layer[open]{display:flex}
+  .select-ui-layer::backdrop{background:transparent}
+  .select-ui-sheet{width:min(100%,480px);max-height:min(82dvh,640px);margin:auto;display:flex;flex-direction:column;overflow:hidden;background:#0d1522;color:var(--txt,#eef4fc);border:1px solid #24364f;border-radius:18px;padding:16px;box-shadow:0 24px 80px #000b;animation:sui-in .16s cubic-bezier(.16,1,.3,1)}
+  @keyframes sui-in{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+  .sui-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .sui-title{font-weight:750;font-size:14px;letter-spacing:.2px}
+  .sui-close{border:1px solid #24364f;background:#131f31;color:var(--muted,#7e92ad);border-radius:9px;width:32px;height:32px;font-size:18px;display:grid;place-items:center;cursor:pointer}
+  .sui-close:hover{color:var(--txt,#eef4fc);border-color:#364f73}
+  .sui-search{width:100%;border:1px solid #24364f;background:#070c14;color:var(--txt,#eef4fc);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;outline:none;margin-bottom:8px}
+  .sui-search:focus{border-color:var(--green,#22d38a)}
+  .sui-list{overflow:auto;overscroll-behavior:contain;padding:2px 2px 6px}
+  .sui-group{padding:10px 4px 5px;color:var(--muted,#7e92ad);font-size:10px;font-weight:750;letter-spacing:.9px;text-transform:uppercase}
+  .sui-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid transparent;background:#111b2b;color:var(--txt,#eef4fc);border-radius:10px;padding:10px 12px;margin:4px 0;font:inherit;font-size:13.5px;min-height:42px;cursor:pointer;transition:background .12s,border-color .12s}
+  .sui-option:hover{background:#162337;border-color:#263852}
+  .sui-option.selected{border-color:#22d38a66;background:#102922;color:#aef7d6}
+  .sui-check{color:var(--green,#22d38a);font-weight:800;font-size:14px}
+  .sui-empty{text-align:center;color:var(--muted,#7e92ad);padding:24px 8px;font-size:13px}
+  `;
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.append(style);
+
+  const layer = document.createElement('dialog');
+  layer.className = 'select-ui-layer';
+  layer.innerHTML = '<div class="select-ui-sheet" role="dialog" aria-modal="true"><div class="sui-head"><div class="sui-title">Choose an option</div><button type="button" class="sui-close" aria-label="Close">×</button></div><input class="sui-search" type="search" placeholder="Filter options…" autocomplete="off"><div class="sui-list"></div></div>';
+  document.body.append(layer);
+
+  const list = layer.querySelector('.sui-list');
+  const search = layer.querySelector('.sui-search');
+  const title = layer.querySelector('.sui-title');
+  let active = null;
+
+  function optionsFor(sel) {
+    return [...sel.options].filter(o => !o.disabled).map(o => ({
+      value: o.value,
+      label: o.textContent.trim(),
+      group: o.parentElement?.tagName === 'OPTGROUP' ? o.parentElement.label : ''
+    }));
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function paint() {
+    if (!active) return;
+    const q = search.value.trim().toLowerCase();
+    const opts = optionsFor(active).filter(o => (o.label + ' ' + o.value + ' ' + o.group).toLowerCase().includes(q));
+    let html = '', last = null;
+    for (const o of opts) {
+      if (o.group !== last && o.group) {
+        html += `<div class="sui-group">${esc(o.group)}</div>`;
+        last = o.group;
+      } else if (!o.group) last = '';
+      const selCls = o.value === active.value ? 'selected' : '';
+      html += `<button type="button" class="sui-option ${selCls}" data-value="${esc(o.value)}"><span>${esc(o.label)}</span><span class="sui-check">${o.value === active.value ? '✓' : ''}</span></button>`;
+    }
+    list.innerHTML = html || '<div class="sui-empty">No matching options</div>';
+    list.querySelectorAll('[data-value]').forEach(b => b.addEventListener('click', () => {
+      active.value = b.dataset.value;
+      active.dispatchEvent(new Event('input', { bubbles: true }));
+      active.dispatchEvent(new Event('change', { bubbles: true }));
+      sync(active);
+      close();
+    }));
+  }
+
+  let previousOverflow = '';
+  function open(sel) {
+    active = sel;
+    title.textContent = sel.dataset.selectTitle || sel.closest('.field')?.querySelector('label')?.textContent?.trim() || 'Choose an option';
+    search.value = '';
+    paint();
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    if (!layer.open) layer.showModal();
+    if (optionsFor(sel).length > 6) {
+      search.style.display = 'block';
+      requestAnimationFrame(() => search.focus());
+    } else {
+      search.style.display = 'none';
+    }
+  }
+
+  function close() {
+    if (layer.open) layer.close();
+    document.body.style.overflow = previousOverflow;
+    active = null;
+  }
+
+  function sync(sel) {
+    const b = sel._selectUiButton;
+    if (!b) return;
+    const o = sel.selectedOptions[0];
+    b.querySelector('.sui-value').textContent = o ? o.textContent.trim() : 'Select…';
+  }
+
+  function enhance(sel) {
+    if (sel.dataset.selectUi === '1' || sel.classList.contains('hidden') || sel.type === 'hidden') return;
+    if (sel.multiple) return;
+    sel.dataset.selectUi = '1';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'select-ui-trigger' + (sel.dataset.compact === '1' ? ' compact' : '');
+    b.innerHTML = '<span class="sui-value"></span><span class="sui-chevron">⌄</span>';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      open(sel);
+    });
+    sel.parentNode.insertBefore(b, sel);
+    sel.classList.add('native-select-proxy');
+    sel._selectUiButton = b;
+    sync(sel);
+    sel.addEventListener('change', () => sync(sel));
+    const mo = new MutationObserver(() => sync(sel));
+    mo.observe(sel, { childList: true, subtree: true, characterData: true });
+  }
+
+  function scan(root = document) {
+    root.querySelectorAll('select').forEach(enhance);
+  }
+
+  layer.querySelector('.sui-close').addEventListener('click', close);
+  layer.addEventListener('click', e => { if (e.target === layer) close(); });
+  layer.addEventListener('close', () => { document.body.style.overflow = previousOverflow; active = null; });
+  search.addEventListener('input', paint);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && layer.classList.contains('open')) close(); });
+  document.addEventListener('change', e => { if (e.target.matches('select')) sync(e.target); });
+
+  const observer = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType === 1) {
+      if (n.matches?.('select')) enhance(n);
+      scan(n);
+    }
+  })));
+  observer.observe(document.body, { childList: true, subtree: true });
+  scan();
+  window.refreshSelectUI = () => scan();
 })();
