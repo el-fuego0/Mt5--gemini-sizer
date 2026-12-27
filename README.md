@@ -64,3 +64,18 @@ Do not change `BIQUOTE_WORKER`.
 - Risk alert threshold is available under the discreet Advanced risk alert disclosure.
 
 The sizing engine, Biquote Worker URL, economic-calendar Worker URL and broker specification model are retained from the supplied project.
+
+
+## EL_FUEGO redesign (v28)
+- Premium obsidian / champagne-gold UI with the supplied EF mark used for the app icon.
+- Three primary navigation destinations: Calculator, History and Calendar; broker specifications are managed from Settings.
+- Position Size and Risk Check are two modes within Calculator. Risk Check independently estimates actual stop-loss risk using saved broker specifications and the existing currency-conversion helper.
+- Calendar entries distinguish Upcoming, Live Now, Awaiting Actual, Result Received and Updated states. An optional INFO panel provides concise event context and conditional higher/lower/in-line scenarios.
+- Existing Biquote Worker, calendar Worker, sizing calculation engine, local storage key, broker-spec model, history and PWA offline shell are retained.
+
+Risk Check requires saved and valid broker specifications for the exact instrument. It does not infer missing tick values. The result excludes execution slippage, spread, commissions, swaps and gaps.
+
+## Validation and operating notes
+- `CHANGELOG-V28-REDESIGN.txt` lists the redesign, preserved integrations and validation performed.
+- The calendar Worker and upstream provider may cache the source calendar. A user refresh does not guarantee that an upstream event's actual value has been published yet. The interface therefore keeps elapsed releases in `Awaiting Actual` until a meaningful actual value is present.
+- Risk Check uses only saved broker specifications for the exact instrument; inferred calculator defaults are not treated as broker verification.

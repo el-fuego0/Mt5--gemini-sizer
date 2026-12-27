@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v28-el-fuego-gold';
+const CACHE = 'mt5-position-sizer-v28-obsidian-gold';
 const CORE_ASSETS = [
   '/',
   '/index.html',

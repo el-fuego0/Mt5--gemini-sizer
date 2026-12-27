@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070c14">
-<title>El_fuego's MT5 Position Sizer</title>
+<meta name="theme-color" content="#09090B">
+<title>EL_FUEGO · Position Size Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -28,7 +28,7 @@
   --red:#ff5e6c;
   --red-dim:#38161d;
   --amber:#f7b955;
-  --blue:#D4AF37;
+  --blue:#60a5fa;
   --sans:"Space Grotesk",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,monospace;
 }
@@ -254,7 +254,7 @@ input.ctrl:focus{border-color:var(--green)}
 .temp-tag{
   display:inline-block;font-size:9.5px;font-weight:750;letter-spacing:.4px;
   padding:1px 6px;border-radius:999px;background:#1e293b;color:#93c5fd;
-  border:1px solid rgba(212,175,55,0.22);vertical-align:middle;margin-left:4px;
+  border:1px solid #3b82f644;vertical-align:middle;margin-left:4px;
 }
 .fav-star-inline{
   border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
@@ -802,491 +802,189 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .calendar-event.event-live .cal-impact.high,.calendar-event.event-live-window .cal-impact.high{box-shadow:0 0 10px #ff344f,0 0 18px #ff344f99}
 
 
-/* =====================================================================
-   EL_FUEGO — Obsidian & Champagne Gold Institutional Design System
-   ===================================================================== */
-:root, [data-theme="dark"] {
-  --bg: #09090B;
-  --bg-elev: #121215;
-  --panel: #121215;
-  --panel-2: #18181D;
-  --surface: #121215;
-  --surface-2: #18181D;
-  --card: #121215;
-  --input: #0D0D10;
-  --border: rgba(255,255,255,0.07);
-  --border-gold: rgba(212,175,55,0.14);
-  --text: #F4F4F5;
-  --muted: #A1A1AA;
-  --gold: #D4AF37;
-  --gold-hi: #F3D27A;
-  --gold-muted: rgba(212,175,55,0.12);
-  --accent: #D4AF37;
-  --accent-2: #F3D27A;
-  --green: #10B981;
-  --red: #E11D48;
-  --amber: #D4AF37;
-  --shadow: 0 18px 40px rgba(0,0,0,0.45);
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+/* EL_FUEGO design system — premium obsidian and champagne gold */
+:root{
+  --bg:#09090B;--surface:#121215;--surface-2:#18181D;--surface-3:#222228;
+  --line:rgba(255,255,255,.075);--line-strong:rgba(212,175,55,.22);
+  --muted:#A1A1AA;--txt:#F4F4F5;--green:#D4AF37;--green-dim:#342b16;
+  --red:#E11D48;--red-dim:#35151f;--amber:#D4AF37;--blue:#A1A1AA;
+  --sans:"Manrope","Space Grotesk",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
 }
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--txt);padding:0 0 calc(104px + env(safe-area-inset-bottom));}
+.wrap{max-width:540px;padding:12px 14px 32px}
+.topbar{margin-bottom:13px;padding:4px 1px 12px;border-bottom:1px solid var(--line)}
+.brand{gap:10px}
+.brand-icon{width:39px;height:39px;border-radius:11px;padding:0;background:#09090B;border:1px solid rgba(212,175,55,.24);object-fit:cover}
+.brand-title{font:700 16px/1.2 var(--sans);letter-spacing:-.45px;color:var(--txt);margin:0}
+.brand-tagline{font:700 8px/1.2 var(--sans);letter-spacing:2px;color:var(--green);margin-top:4px}
+.status-row{margin:0;justify-content:flex-end}
+.status-pill{background:transparent;border:0;padding:4px 2px;font-size:9px;letter-spacing:.7px;color:var(--muted)}
+.status-dot{width:6px;height:6px;background:#10B981;box-shadow:0 0 8px #10B98166}
+.status-dot.offline{background:#A1A1AA;box-shadow:none}
+.status-pill .live-txt{color:#10B981}
+.status-pill .live-txt.offline{color:#A1A1AA}
+.top-actions{gap:11px}
+.icon-btn{width:37px;height:37px;border-radius:11px;background:var(--surface);border-color:var(--line);color:var(--muted)}
+.settings-button{color:var(--green);border-color:rgba(212,175,55,.2)}
+.hero-card{background:linear-gradient(145deg,#1b1912 0%,#121215 56%,#121215 100%);border:1px solid rgba(212,175,55,.26);border-radius:16px;padding:15px 16px;margin-bottom:13px;box-shadow:0 12px 32px #0006,inset 0 1px 0 rgba(212,175,55,.1)}
+.hero-card.is-error{background:linear-gradient(145deg,#28141b,#151217);border-color:#E11D484d}
+.hero-kicker{color:#D9C78F;letter-spacing:.95px}
+.hero-lots{color:#F3D27A;text-shadow:0 0 22px #D4AF3725}
+.hero-card.is-error .hero-lots{color:#FB7185}
+.telemetry-grid{border-top:1px solid rgba(255,255,255,.09)}
+.tele-label{font-size:9.5px;letter-spacing:.2px}
+.tele-val{font-size:11.5px;white-space:normal;overflow-wrap:anywhere}
+.mt5-volume-recommendation{border-color:rgba(212,175,55,.28);background:linear-gradient(110deg,#292313,#18181D)}
+.mt5-volume-label,.mt5-volume-recommendation strong{color:#F3D27A}
+.mt5-volume-note{color:#C5B98E}
+.mt5-volume-recommendation.over-target{border-color:#E11D4866;background:linear-gradient(110deg,#35151f,#20151a)}
+.mt5-volume-recommendation.over-target .mt5-volume-label,.mt5-volume-recommendation.over-target strong{color:#FB7185}
+.tabs{position:fixed;z-index:900;left:50%;bottom:0;transform:translateX(-50%);width:min(540px,100%);grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(255,255,255,.09);border-radius:17px 17px 0 0;background:rgba(13,13,16,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -10px 28px #0005}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;padding:5px 4px;color:#85858E;font-size:10px;font-weight:700;letter-spacing:.1px;border-radius:11px}
+.tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.active{color:#F3D27A;background:rgba(212,175,55,.11);box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:11px;box-shadow:0 8px 22px #0002}
+.panel-title{color:#D4D4D8;font-size:10px;letter-spacing:.95px}
+.panel-title svg{color:var(--green)}
+label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
+.input-combo,input.ctrl,select.ctrl{background:var(--surface-2);border-color:var(--line);color:var(--txt);border-radius:10px}
+.input-combo:focus-within,input.ctrl:focus,select.ctrl:focus{border-color:rgba(212,175,55,.65);box-shadow:0 0 0 3px rgba(212,175,55,.08)}
+.seg-bar{background:#101014;border-color:var(--line)}
+.seg-btn.active{background:rgba(212,175,55,.12);border-color:rgba(212,175,55,.38);color:#F3D27A}
+.risk-box{background:var(--surface-2);border-color:var(--line)}
+.account-guidance{background:linear-gradient(100deg,#201c11,#17171a);border-color:rgba(212,175,55,.2);border-left-color:var(--green)}
+.account-guidance-mark{background:rgba(212,175,55,.12);color:#F3D27A}
+.account-guidance strong{color:#E7D9AE}
+.account-guidance-tag{color:#D4AF37}
+.account-status{border-color:var(--line);color:var(--muted)}
+.account-status.saved{color:#10B981;border-color:#10B98144;background:#10B98112}
+.instrument-stage{background:linear-gradient(160deg,#1a1914,#121215);border-color:rgba(212,175,55,.19);border-radius:12px}
+.instrument-sym{color:#F3D27A}
+.fav-star-inline{background:var(--surface-2);border-color:rgba(212,175,55,.22);color:#D4AF37}
+.fav-star-inline.saved{color:#F3D27A;border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.1)}
+.spec-status{display:flex;align-items:center;gap:7px;width:100%;padding:8px 10px;margin:-1px 0 9px;border:1px solid var(--line);border-radius:9px;background:#101014;color:#A1A1AA;font:700 9px var(--sans);text-align:left;cursor:pointer}
+.spec-status-dot{width:6px;height:6px;border-radius:50%;background:#A1A1AA;flex:none}
+.spec-status.verified{border-color:#10B98136;color:#10B981;background:#10B9810b}
+.spec-status.verified .spec-status-dot{background:#10B981}
+.spec-status.missing{border-color:#D4AF3733;color:#D4AF37}
+.spec-status.missing .spec-status-dot{background:#D4AF37;animation:specPulse 1.8s ease-in-out infinite}
+.spec-status.invalid{border-color:#E11D4855;color:#FB7185;background:#E11D480b}
+.spec-status.invalid .spec-status-dot{background:#E11D48}
+.spec-status-arrow{margin-left:auto;font-size:16px}
+@keyframes specPulse{50%{opacity:.35;box-shadow:0 0 0 4px #D4AF3715}}
+.quote-strip{background:linear-gradient(145deg,#131317,#0e0e11);border-color:var(--line)}
+.quote-side{background:#17171c;border-color:var(--line)}
+.quote-side.bid{border-color:#E11D4844;background:linear-gradient(145deg,#2a151d,#181419)}
+.quote-side.ask{border-color:#D4AF3744;background:linear-gradient(145deg,#282313,#18181d)}
+.quote-side.ask span,.quote-side.ask strong{color:#F3D27A}
+.quote-side.bid span,.quote-side.bid strong{color:#FB7185}
+.price-mode-btn.active{background:rgba(212,175,55,.12);border-color:rgba(212,175,55,.3);color:#F3D27A}
+.pill-box.long{background:#1d1a11;border-color:#D4AF373d}
+.pill-box.long .dir-toggle{color:#F3D27A}
+.pill-box.short{background:#28151c;border-color:#E11D4844}
+.pill-box.short .dir-toggle{color:#FB7185}
+.rr-readout{background:#201d13;border-color:#D4AF373b}
+.rr-readout-title,.rr-readout-value{color:#F3D27A}
+.primary-cta{background:linear-gradient(135deg,#F3D27A,#C59A2E);color:#17130a;border:1px solid #F6DE9D;box-shadow:0 8px 20px rgba(212,175,55,.16);font-weight:900}
+.primary-cta:active{transform:translateY(1px) scale(.99)}
+.btn-ghost,.quote-refresh,.cal-control,.cal-chip{background:var(--surface-2);border-color:var(--line);color:#C4C4CC}
+.btn-ghost:hover,.quote-refresh:hover{border-color:rgba(212,175,55,.38);color:#F3D27A}
+.calendar-hero{background:radial-gradient(circle at 100% 0%,#302716 0,transparent 48%),linear-gradient(145deg,#181713,#101014);border-color:rgba(212,175,55,.2)}
+.calendar-kicker{color:#D4AF37}
+.calendar-heading{color:#F4F4F5}
+.cal-control.active,.cal-chip.active{background:rgba(212,175,55,.12);border-color:rgba(212,175,55,.38);color:#F3D27A}
+.cal-chip.impact-high.active{background:#35151f;border-color:#E11D4866;color:#FB7185}
+.cal-chip.impact-medium.active{background:#302514;border-color:#D4AF3766;color:#F3D27A}
+.cal-chip.impact-low.active{background:#202025;border-color:#55555f;color:#C4C4CC}
+.calendar-day{background:#17171b;border-color:var(--line)}
+.cal-currency{background:#202026;border-color:#35353d;color:#D4D4D8}
+.cal-event-title{color:#F4F4F5}
+.cal-values b{color:#D4D4D8}
+.medium-impact{background:#d4af370c;border-color:#d4af3729}
+.high-impact{background:linear-gradient(100deg,#32161e,#1b171c);border-color:#E11D4855;border-left:3px solid #E11D48}
+.high-impact .cal-currency{background:#421923;border-color:#E11D4866;color:#FFC7D0}
+.high-impact .cal-event-title{color:#FFF0F3}
+.event-state.event-upcoming{color:#D4AF37;background:#262113;border-color:#66501d}
+.calendar-event.event-live,.calendar-event.event-live-window{border-color:#E11D48!important;background:linear-gradient(100deg,#35151f,#171419)!important}
+.event-state.event-passed{color:#A1A1AA;background:#202026;border-color:#3c3c45}
+.cal-credit a{color:#D4AF37}
+.hidden{display:none!important}
+.calc-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 12px;background:#111115;border:1px solid var(--line);border-radius:12px}
+.calc-mode-btn{min-height:39px;border:1px solid transparent;border-radius:9px;background:transparent;color:#92929b;font:750 11px var(--sans);cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.calc-mode-btn.active{background:rgba(212,175,55,.13);border-color:rgba(212,175,55,.25);color:#F3D27A;box-shadow:0 2px 8px #0003}
+.risk-check-copy{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.risk-check-account{display:grid;grid-template-columns:1fr auto;gap:7px 12px;padding:11px 0;margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
+.risk-check-account strong{color:#D4D4D8;text-align:right;font-family:var(--mono);font-size:10px}
+.risk-check-result{margin-top:12px}
+.risk-check-empty{padding:18px 12px;border:1px dashed #ffffff1a;border-radius:10px;color:var(--muted);text-align:center;font-size:11px}
+.risk-result-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:#101014}
+.risk-result-card.match{border-color:#10B98155;background:#102018}
+.risk-result-card.exceeds{border-color:#E11D4866;background:#26151b}
+.risk-result-card.below{border-color:#D4AF3755;background:#211d12}
+.risk-result-status{font-size:9px;font-weight:900;letter-spacing:1px;color:#D4AF37}
+.risk-result-card.match .risk-result-status{color:#10B981}
+.risk-result-card.exceeds .risk-result-status{color:#FB7185}
+.risk-result-values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.risk-result-values span{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}
+.risk-result-values strong{display:block;font:700 19px var(--mono);color:#F4F4F5;overflow-wrap:anywhere}
+.risk-result-difference{padding-top:9px;border-top:1px solid #ffffff12;font:600 11px var(--mono);color:#D4D4D8}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 2px 14px}
+.settings-eyebrow{font-size:9px;font-weight:850;letter-spacing:1.3px;color:#D4AF37}
+.settings-heading h1{font:800 23px var(--sans);letter-spacing:-.8px;margin:3px 0}
+.settings-heading p{font-size:10px;color:var(--muted);margin:0}
+.settings-theme-panel{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.settings-theme-panel .note{margin:5px 0 0}
+.drawer-toggle{width:100%;background:transparent}
+.drawer-summary{color:var(--muted)}
+.specs-view,.settings-view{padding-bottom:8px}
+.calendar-event{cursor:default}
+.cal-event-content{min-width:0}
+.cal-info-btn{border:1px solid rgba(212,175,55,.25);background:rgba(212,175,55,.08);color:#F3D27A;border-radius:6px;padding:3px 7px;font:800 8px var(--sans);letter-spacing:.35px;cursor:pointer;margin-left:auto}
+.cal-event-meta{width:100%}
+.cal-insight{display:none;margin-top:9px;padding:10px;border:1px solid rgba(212,175,55,.17);border-radius:9px;background:#111115;grid-column:1/-1}
+.cal-insight.open{display:block}
+.cal-insight p{font-size:10px;line-height:1.45;color:#C8C8CF;margin:0 0 6px}
+.cal-insight p:last-child{margin-bottom:0}
+.cal-insight b{color:#F3D27A;font-weight:800}
+.event-state.event-awaiting{color:#D4AF37;background:#262113;border-color:#66501d}
+.event-state.event-result{color:#10B981;background:#10251b;border-color:#10B98155}
+.event-state.event-updated{color:#C4B5FD;background:#211b31;border-color:#7C63B8}
+.calendar-event.event-awaiting{border-color:#D4AF3730}
+.calendar-event.event-result{border-color:#10B98132}
+.calendar-event.event-updated{border-color:#8B78C755}
+@media(max-width:390px){.wrap{padding-left:11px;padding-right:11px}.brand-title{font-size:14px}.brand-icon{width:36px;height:36px}.telemetry-grid{gap:6px}.tele-val{font-size:10px}.risk-result-values strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-body {
-  background: var(--bg) !important;
-  color: var(--text) !important;
-  font-family: var(--font-body) !important;
-  padding-bottom: 84px !important;
-  -webkit-font-smoothing: antialiased;
-}
 
-.num, .hero-lots, .tele-val, .risk-eq, .rr-readout-value, input[type="number"], .quote-side strong {
-  font-family: var(--font-mono) !important;
-  font-variant-numeric: tabular-nums !important;
-}
+/* The live R:R result is shown in the result telemetry only. */
+.trade-pills .rr-readout{display:none!important}
 
-/* Minimal Premium Header */
-.ef-minimal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(9,9,11,0.92);
-  backdrop-filter: blur(12px);
-  position: sticky;
-  top: 0;
-  z-index: 60;
-}
-.ef-header-left { display: flex; flex-direction: column; gap: 2px; }
-.ef-header-title {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  margin: 0;
-  line-height: 1.2;
-}
-.ef-header-sub {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  text-transform: uppercase;
-}
-.ef-header-right { display: flex; align-items: center; gap: 10px; }
-.ef-conn-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px rgba(16,185,129,0.18);
-  transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-.ef-conn-dot.offline {
-  background: var(--red);
-  box-shadow: 0 0 0 3px rgba(225,29,72,0.2);
-}
-.ef-gear-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--border-gold);
-  background: var(--panel-2);
-  color: var(--gold);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-}
-.ef-gear-btn:hover { background: var(--gold-muted); border-color: var(--gold); }
-.ef-gear-btn:active { transform: scale(0.94); }
+.tele-sub{display:block;color:#D4AF37;font:600 9px var(--mono);margin-top:2px}
 
-/* Hide old cluttered topbar & old 4-tab bar */
-header.topbar, .live-bar, nav.tabs {
-  display: none !important;
-}
-
-/* Fixed 3-Destination Bottom Navigation */
-.ef-bottom-nav {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 80;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: rgba(12,12,15,0.96);
-  backdrop-filter: blur(16px);
-  border-top: 1px solid var(--border-gold);
-  padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-}
-.ef-nav-btn {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  position: relative;
-  transition: color 0.2s ease, transform 0.15s ease;
-}
-.ef-nav-btn:active { transform: scale(0.95); }
-.ef-nav-btn.active { color: var(--gold-hi); }
-.ef-nav-btn.active::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  width: 28px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-hi));
-}
-
-/* Animated Segmented Mode Switch: POSITION SIZE | RISK CHECK */
-.ef-mode-switch {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 4px;
-  margin: 12px 0 12px;
-}
-.ef-mode-thumb {
-  position: absolute;
-  top: 4px; left: 4px; bottom: 4px;
-  width: calc(50% - 4px);
-  border-radius: 9px;
-  background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(243,210,122,0.10));
-  border: 1px solid var(--border-gold);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-.ef-mode-switch.is-risk-check .ef-mode-thumb {
-  transform: translateX(100%);
-}
-.ef-mode-btn {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-  border: 0;
-  padding: 9px 10px;
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.ef-mode-btn.active { color: var(--gold-hi); }
-
-/* Hero / Dominant Result Surface */
-.hero-card {
-  background: linear-gradient(160deg, #16161B 0%, #101014 100%) !important;
-  border: 1px solid var(--border-gold) !important;
-  border-radius: 16px !important;
-  box-shadow: var(--shadow) !important;
-  margin-top: 10px !important;
-}
-.hero-lots { color: var(--gold-hi) !important; letter-spacing: -0.02em; }
-.mt5-volume-recommendation {
-  background: var(--gold-muted) !important;
-  border: 1px solid var(--border-gold) !important;
-  border-radius: 12px !important;
-}
-.mt5-volume-recommendation.over-target {
-  background: rgba(225,29,72,0.12) !important;
-  border-color: rgba(225,29,72,0.35) !important;
-}
-.tele-grid {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 8px !important;
-}
-.tele-cell {
-  background: var(--panel-2) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 10px !important;
-  padding: 10px 12px !important;
-}
-.tele-val {
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: unset !important;
-  word-break: break-word;
-  font-size: 14px !important;
-}
-
-/* Primary gold CTA */
-.primary-cta {
-  background: linear-gradient(135deg, #D4AF37 0%, #F3D27A 55%, #C9A227 100%) !important;
-  color: #09090B !important;
-  font-family: var(--font-display) !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.05em !important;
-  border: 0 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 8px 24px rgba(212,175,55,0.22) !important;
-  transition: transform 0.14s ease, filter 0.14s ease !important;
-}
-.primary-cta:active { transform: scale(0.985); }
-
-/* Panels & Inputs */
-.panel, .spec-card, .hist-card, .cal-card {
-  background: var(--panel) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 14px !important;
-}
-.ctrl, input.num, select {
-  background: var(--input) !important;
-  border: 1px solid var(--border) !important;
-  color: var(--text) !important;
-  border-radius: 10px !important;
-}
-.ctrl:focus, input.num:focus, select:focus {
-  border-color: var(--gold) !important;
-  outline: none !important;
-  box-shadow: 0 0 0 3px rgba(212,175,55,0.12) !important;
-}
-
-/* Subtle pulsing missing-spec indicator */
-.ef-spec-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  border: 1px solid var(--border-gold);
-  background: var(--gold-muted);
-  color: var(--gold-hi);
-  margin: 0 0 10px;
-}
-.ef-spec-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--gold);
-  animation: efPulse 1.8s infinite ease-in-out;
-}
-.ef-spec-pill.is-ok .ef-spec-dot { background: var(--green); animation: none; }
-.ef-spec-pill.is-ok { border-color: rgba(16,185,129,0.28); background: rgba(16,185,129,0.08); color: var(--green); }
-@keyframes efPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.82); }
-}
-
-/* Risk Check Panel */
-.ef-rc-panel {
-  background: var(--panel);
-  border: 1px solid var(--border-gold);
-  border-radius: 16px;
-  padding: 14px;
-  margin-bottom: 14px;
-}
-.ef-rc-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.ef-rc-field { display: flex; flex-direction: column; gap: 4px; }
-.ef-rc-field label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
-.ef-rc-field input, .ef-rc-field select { padding: 10px 11px; font-size: 14px; width: 100%; box-sizing: border-box; }
-.ef-rc-result {
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-}
-.ef-rc-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.ef-rc-metric-label { font-size: 10px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-.ef-rc-metric-val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--text); margin-top: 2px; }
-.ef-rc-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.ef-rc-badge.match { background: rgba(16,185,129,0.14); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
-.ef-rc-badge.over { background: rgba(225,29,72,0.14); color: var(--red); border: 1px solid rgba(225,29,72,0.35); }
-.ef-rc-badge.under { background: var(--gold-muted); color: var(--gold-hi); border: 1px solid var(--border-gold); }
-.ef-rc-note { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 8px; }
-
-/* Settings section heading */
-.ef-settings-meta {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px;
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.ef-settings-meta h3 { margin: 0; font-family: var(--font-display); font-size: 13px; color: var(--gold-hi); letter-spacing: 0.06em; text-transform: uppercase; }
-.ef-settings-meta p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
-
-/* Calendar impact & state polish */
-.ef-flag { margin-right: 4px; font-size: 13px; }
-.ef-news-icon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
+.category-hint{margin-top:7px;padding:7px 9px;border:1px solid rgba(212,175,55,.16);border-radius:8px;background:rgba(212,175,55,.06);font-size:9px;color:var(--muted)}.category-hint b{color:#F3D27A}.custom-category-label{display:block;margin:10px 0 5px;color:#D4AF37;font-size:9px}.custom-category-select{min-height:38px!important;margin-bottom:9px;font-size:11px!important}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#09090B">
-
-<style id="ef-v2-design-system">
-  :root {
-    --ef-canvas: #09090B;
-    --ef-surface: #121215;
-    --ef-elevated: #18181D;
-    --ef-gold: #D4AF37;
-    --ef-gold-hi: #F3D27A;
-    --ef-text: #F4F4F5;
-    --ef-muted: #A1A1AA;
-    --ef-border: rgba(255,255,255,0.07);
-    --ef-gold-border: rgba(212,175,55,0.14);
-    --ef-loss: #E11D48;
-    --ef-ok: #10B981;
-  }
-  body {
-    background: var(--ef-canvas) !important;
-    color: var(--ef-text) !important;
-    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif;
-  }
-  h1, h2, .ef-app-title, .calendar-heading {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  }
-  .num, .ef-mono, input[type="number"], .hero-lot, .metric-val {
-    font-family: 'IBM Plex Mono', monospace !important;
-    font-variant-numeric: tabular-nums;
-  }
-  .ef-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 16px;
-    background: linear-gradient(180deg, rgba(24,24,29,0.96), rgba(18,18,21,0.94));
-    border: 1px solid var(--ef-gold-border);
-    border-radius: 16px;
-    margin-bottom: 12px;
-    backdrop-filter: blur(12px);
-  }
-  .ef-brand-block { display: flex; align-items: center; gap: 12px; }
-  .ef-logo-img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(212,175,55,0.22)); }
-  .ef-title-row { display: flex; align-items: center; gap: 8px; }
-  .ef-app-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--ef-text); }
-  .ef-tagline { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ef-gold); font-weight: 600; margin-top: 2px; }
-  .ef-conn-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ef-ok); box-shadow: 0 0 8px rgba(16,185,129,0.65); flex-shrink: 0; }
-  .ef-conn-dot.offline { background: var(--ef-loss); box-shadow: 0 0 8px rgba(225,29,72,0.65); }
-  .ef-gear-btn {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: var(--ef-elevated); color: var(--ef-gold-hi);
-    border: 1px solid var(--ef-gold-border);
-    display: grid; place-items: center; cursor: pointer;
-    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms ease, background 180ms ease;
-    will-change: transform;
-  }
-  .ef-gear-btn:active { transform: scale(0.94) rotate(25deg); }
-  .ef-spec-status-bar {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px; border-radius: 12px;
-    background: var(--ef-surface); border: 1px solid var(--ef-gold-border);
-    margin: 10px 0 12px; cursor: pointer;
-    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), border-color 180ms ease;
-  }
-  .ef-spec-status-bar:active { transform: scale(0.985); }
-  .ef-spec-status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ef-gold); }
-  .ef-spec-status-dot.verified { background: var(--ef-ok); }
-  .ef-spec-status-dot.invalid { background: var(--ef-loss); }
-  .ef-spec-status-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--ef-gold-hi); }
-  .ef-spec-status-cta { margin-left: auto; font-size: 11px; color: var(--ef-muted); }
-  .panel, .modal-sheet, .ef-settings-sheet {
-    background: var(--ef-surface) !important;
-    border-color: var(--ef-border) !important;
-  }
-  .modal-backdrop, .ef-settings-backdrop {
-    background: rgba(9,9,11,0.78) !important;
-    backdrop-filter: blur(8px);
-    transition: opacity 220ms cubic-bezier(0.22,1,0.36,1);
-  }
-  .ef-settings-backdrop {
-    position: fixed; inset: 0; z-index: 950;
-    display: none; align-items: flex-end; justify-content: center;
-  }
-  .ef-settings-backdrop.open { display: flex; }
-  .ef-settings-sheet {
-    width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
-    border-radius: 20px 20px 0 0; border: 1px solid var(--ef-gold-border);
-    padding: 18px; transform: translateY(16px); opacity: 0;
-    transition: transform 260ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease;
-    will-change: transform, opacity;
-  }
-  .ef-settings-backdrop.open .ef-settings-sheet { transform: translateY(0); opacity: 1; }
-  .ef-settings-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--ef-border); }
-  .ef-stab {
-    padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
-    background: var(--ef-elevated); color: var(--ef-muted); border: 1px solid transparent; cursor: pointer; white-space: nowrap;
-  }
-  .ef-stab.active { color: var(--ef-gold-hi); border-color: var(--ef-gold-border); background: rgba(212,175,55,0.08); }
-  .ef-cal-flag { margin-right: 5px; font-size: 13px; line-height: 1; vertical-align: -1px; }
-  .ef-cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-  .ef-cat-pill {
-    padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
-    background: var(--ef-elevated); color: var(--ef-text); border: 1px solid var(--ef-border); cursor: pointer;
-  }
-  .ef-cat-pill.active { background: rgba(212,175,55,0.16); border-color: var(--ef-gold); color: var(--ef-gold-hi); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  }
-</style>
-
 </head>
 <body>
 <main class="wrap">
-  <header class="ef-header" id="efHeader">
-    <div class="ef-brand-block">
-      <img src="el-fuego-mark-white.png" alt="EL_FUEGO" class="ef-logo-img">
-      <div>
-        <div class="ef-title-row">
-          <h1 class="ef-app-title">Position Size Calculator</h1>
-          <span class="ef-conn-dot" id="statusDot" title="Connectivity status"></span>
-          <span class="sr-only" id="netBadge">CONNECTED</span>
-        </div>
-        <div class="ef-tagline">BUILT TO EXECUTE.</div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="el-fuego-mark-white.png" alt="EL_FUEGO mark" class="brand-icon">
+      <div class="brand-meta">
+        <span class="brand-title">Position Size Calculator</span>
+        <span class="brand-tagline">BUILT TO EXECUTE.</span>
       </div>
     </div>
-    <div class="ef-header-actions">
-      <button type="button" class="ef-gear-btn" id="openSettingsBtn" aria-label="Open Settings" title="Settings">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
+    <div class="top-actions">
+      <div class="status-row">
+        <div class="status-pill" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="live-txt" id="netBadge">CONNECTED</span>
+        </div>
+      </div>
+      <button class="icon-btn settings-button" id="quickSpecsBtn" type="button" title="Settings" aria-label="Open Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
   </header>
@@ -1314,7 +1012,8 @@ header.topbar, .live-bar, nav.tabs {
     <div class="telemetry-grid">
       <div class="tele-item">
         <span class="tele-label">Target Risk:</span>
-        <span class="tele-val num" id="teleTarget">$50.00 USD (1.00%)</span>
+        <span class="tele-val num" id="teleTarget">$50.00 USD</span>
+        <span class="tele-sub num" id="teleTargetPct">1.00%</span>
       </div>
       <div class="tele-item">
         <span class="tele-label">Est. Loss @ MT5 Volume:</span>
@@ -1327,66 +1026,18 @@ header.topbar, .live-bar, nav.tabs {
     </div>
   </section>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="calc" type="button">Calculator</button>
-    <button class="tab" data-tab="specs" type="button">Broker Specs</button>
-    <button class="tab" data-tab="history" type="button" id="historyTabBtn">History</button>
-    <button class="tab" data-tab="calendar" type="button">Calendar</button>
+  <nav class="tabs" role="tablist" aria-label="Main navigation">
+    <button class="tab active" data-tab="calc" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"/></svg><span>Calculator</span></button>
+    <button class="tab" data-tab="history" type="button" id="historyTabBtn" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v5h5M5.5 12a7 7 0 1 0 2-5L4 10"/><path d="M12 8v4l3 2"/></svg><span>History</span></button>
+    <button class="tab" data-tab="calendar" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/></svg><span>Calendar</span></button>
   </nav>
 
   <section id="calc">
-<div class="ef-mode-switch" id="efModeSwitch" role="tablist" aria-label="Calculation mode">
-  <span class="ef-mode-thumb" aria-hidden="true"></span>
-  <button type="button" class="ef-mode-btn active" id="efModePosBtn" role="tab" aria-selected="true">POSITION SIZE</button>
-  <button type="button" class="ef-mode-btn" id="efModeRcBtn" role="tab" aria-selected="false">RISK CHECK</button>
-</div>
-<button type="button" class="ef-spec-pill is-ok" id="efSpecPill" title="Open Broker Specifications in Settings">
-  <span class="ef-spec-dot"></span>
-  <span id="efSpecPillText">SPEC VERIFIED</span>
-</button>
-<div class="ef-rc-panel hidden" id="efRiskCheckPanel">
-  <div class="ef-rc-grid">
-    <div class="ef-rc-field">
-      <label for="rcDirection">Direction</label>
-      <select id="rcDirection"><option value="long">BUY / LONG</option><option value="short">SELL / SHORT</option></select>
+    <div class="calc-mode-switch" role="tablist" aria-label="Calculator mode">
+      <button type="button" class="calc-mode-btn active" data-calc-mode="size" role="tab" aria-selected="true">Position Size</button>
+      <button type="button" class="calc-mode-btn" data-calc-mode="risk" role="tab" aria-selected="false">Risk Check</button>
     </div>
-    <div class="ef-rc-field">
-      <label for="rcLots">Actual MT5 Lots</label>
-      <input id="rcLots" class="num" type="number" min="0" step="any" placeholder="0.50">
-    </div>
-    <div class="ef-rc-field">
-      <label for="rcEntry">Actual Entry Price</label>
-      <input id="rcEntry" class="num" type="number" min="0" step="any" placeholder="Entry">
-    </div>
-    <div class="ef-rc-field">
-      <label for="rcSl">Actual Stop-Loss</label>
-      <input id="rcSl" class="num" type="number" min="0" step="any" placeholder="Stop-Loss">
-    </div>
-    <div class="ef-rc-field" style="grid-column:span 2">
-      <label for="rcIntendedRisk">Intended Risk Amount (Account Currency)</label>
-      <input id="rcIntendedRisk" class="num" type="number" min="0" step="any" placeholder="50.00">
-    </div>
-  </div>
-  <button type="button" class="primary-cta" id="rcVerifyBtn" style="width:100%;padding:12px;">VERIFY MT5 RISK</button>
-  <div class="ef-rc-result" id="rcResultBox">
-    <div class="ef-rc-metrics">
-      <div>
-        <div class="ef-rc-metric-label">Actual Estimated MT5 Risk</div>
-        <div class="ef-rc-metric-val" id="rcActualOut">—</div>
-      </div>
-      <div>
-        <div class="ef-rc-metric-label">Intended Risk</div>
-        <div class="ef-rc-metric-val" id="rcIntendedOut">—</div>
-      </div>
-      <div style="grid-column:span 2">
-        <div class="ef-rc-metric-label">Risk Difference</div>
-        <div class="ef-rc-metric-val" id="rcDiffOut">—</div>
-      </div>
-    </div>
-    <span class="ef-rc-badge under" id="rcStatusBadge">ENTER TRADE PARAMETERS</span>
-    <p class="ef-rc-note">Actual execution loss may differ due to slippage, spread, commissions, swaps, and other broker costs not included in this calculation.</p>
-  </div>
-</div>
+    <div id="positionSizeContent">
     <div class="panel">
       <div class="panel-head">
         <h2 class="panel-title">
@@ -1454,7 +1105,7 @@ header.topbar, .live-bar, nav.tabs {
         </h2>
         <div style="display:flex;align-items:center;gap:6px">
           <button class="btn-danger-ghost hidden" id="deleteActiveCustomBtn" type="button" title="Remove this custom pair from saved library">Delete</button>
-          <button class="fav-star-inline" id="favoriteBtn" type="button" title="Save or pin instrument" aria-label="Save instrument">☆ Save</button>
+          <button class="fav-star-inline" id="favoriteBtn" type="button" title="Save to My Instruments" aria-label="Save instrument">＋ Save</button>
         </div>
       </div>
 
@@ -1466,6 +1117,7 @@ header.topbar, .live-bar, nav.tabs {
         </button>
         <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
       </div>
+      <button class="spec-status missing" id="specStatusBtn" type="button" aria-label="Open broker specification settings"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span class="spec-status-arrow">›</span></button>
 
       <select id="symbol" class="hidden" aria-hidden="true">
         <optgroup label="Metals">
@@ -1545,26 +1197,88 @@ header.topbar, .live-bar, nav.tabs {
       </div>
     </div>
 
-    <div class="ef-spec-status-bar" id="efSpecStatusBar" role="button" tabindex="0" aria-label="Broker specification status — click to open Settings">
-      <span class="ef-spec-status-dot" id="efSpecDot"></span>
-      <span class="ef-spec-status-label" id="efSpecStatusLabel">SPECIFICATION REQUIRED</span>
-      <span class="ef-spec-status-cta">Configure in Settings →</span>
-    </div>
-
     <button class="primary-cta" id="calculate" type="button">
       <span>CALCULATE POSITION SIZE</span>
       <span>→</span>
     </button>
 
     <p class="note" style="text-align:center">Verify broker contract specs in MT5 before placing orders. Excludes commissions, swaps &amp; slippage.</p>
+    </div>
+
+    <div id="riskCheckContent" class="hidden">
+      <div class="panel risk-check-intro">
+        <div class="panel-head"><h2 class="panel-title">EXECUTED TRADE · RISK VERIFICATION</h2><span class="account-status">POST-ENTRY CHECK</span></div>
+        <p class="risk-check-copy">Enter the volume and prices you actually placed in MT5. This checks the monetary stop-loss risk against your intended amount using the selected instrument’s saved broker specifications.</p>
+      </div>
+      <div class="panel">
+        <div class="grid-2">
+          <div class="field"><label for="riskCheckSymbol">INSTRUMENT</label><input id="riskCheckSymbol" class="ctrl" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. XAUUSD"></div>
+          <div class="field"><label for="riskCheckDirection">DIRECTION</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
+          <div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input id="riskCheckLots" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.25"></div>
+          <div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input id="riskCheckTarget" class="ctrl num" type="number" min="0" step="any" placeholder="Amount in account currency"></div>
+          <div class="field"><label for="riskCheckEntry">ACTUAL ENTRY PRICE</label><input id="riskCheckEntry" class="ctrl num" type="number" min="0" step="any" placeholder="Execution entry"></div>
+          <div class="field"><label for="riskCheckSL">ACTUAL STOP-LOSS</label><input id="riskCheckSL" class="ctrl num" type="number" min="0" step="any" placeholder="Stop-loss price"></div>
+        </div>
+        <div class="risk-check-account"><span>Account currency</span><strong id="riskCheckCurrency">USD</strong><span>Broker specifications</span><strong id="riskCheckSpecState">Not checked</strong></div>
+        <button class="primary-cta" id="runRiskCheck" type="button"><span>VERIFY ACTUAL TRADE RISK</span><span>→</span></button>
+        <div class="risk-check-result" id="riskCheckResult" aria-live="polite"><div class="risk-check-empty">Your risk verification will appear here.</div></div>
+        <p class="note">This is an estimate of stop-loss exposure. Spread, slippage, commissions, swaps, gaps and execution differences can change the realised loss.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="specs" class="hidden">
+  <section id="specs" class="hidden settings-view">
+    <div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button class="btn-ghost" id="backToCalcBtn" type="button">Done</button></div>
+    <div class="panel settings-theme-panel">
+      <div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☀</span></button>
+    </div>
+        <div class="panel" id="specsDrawer">
+      <button class="drawer-toggle" id="drawerToggleBtn" type="button" aria-expanded="false">
+        <span class="panel-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          BROKER CONTRACT SPECIFICATIONS
+        </span>
+        <span class="chev-rot">⌄</span>
+      </button>
+
+      <div class="drawer-summary num" id="specSummary">
+        <span>Tick Size: <b id="sumTickSize">—</b></span>
+        <span>Tick Value: <b id="sumTickVal">—</b></span>
+        <span>Contract: <b id="sumContract">1</b></span>
+        <span>Step: <b id="sumStep">0.01</b></span>
+        <span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
+        <span>Profit Cur: <b id="sumCur">USD</b></span>
+      </div>
+
+      <div class="drawer-body hidden" id="drawerBody">
+        <div class="grid-2">
+          <div class="field"><label for="tickSize">Tick size</label><input id="tickSize" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.01"></div>
+          <div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input id="tickValue" class="ctrl num" type="number" step="any" placeholder="e.g. 1.00"></div>
+          <div class="field"><label for="tickCurrency">Tick value currency</label>
+            <select id="tickCurrency" data-select-title="MT5 profit currency">
+              <option>USD</option><option>JPY</option><option>EUR</option><option>GBP</option>
+              <option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
+            </select>
+          </div>
+          <div class="field"><label for="contractSize">Contract size</label><input id="contractSize" class="ctrl num" type="number" step="any" value="1"></div>
+          <div class="field"><label for="step">Volume step</label><input id="step" class="ctrl num" type="number" step="any" value="0.01"></div>
+          <div class="field"><label for="minVol">Minimum volume</label><input id="minVol" class="ctrl num" type="number" step="any" value="0.01"></div>
+          <div class="field full"><label for="maxVol">Maximum volume</label><input id="maxVol" class="ctrl num" type="number" step="any" value="100"></div>
+        </div>
+        <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
+        <div class="spec-actions">
+          <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
+          <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
+        </div>
+      </div>
+    </div>
     <div class="panel">
       <div class="panel-head"><h2 class="panel-title">SAVED BROKER SPECIFICATIONS</h2></div>
       <div id="specList"></div>
-      <p class="note">Stored locally on this device. Selecting an instrument loads its saved specs automatically.</p>
+      <p class="note">Stored locally on this device. Only saved specifications are treated as verified in Risk Check.</p>
     </div>
+    <div class="panel"><h2 class="panel-title">APP INFORMATION</h2><p class="note">EL_FUEGO Position Size Calculator · Built to Execute.</p><p class="note">Your calculator profile, saved instruments, broker specifications and history remain stored locally on this device.</p></div>
   </section>
 
   <section id="history" class="hidden">
@@ -1688,7 +1402,7 @@ function applyTheme(theme) {
   $('themeToggle').setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   $('themeToggle').title = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = next === 'dark' ? '#0b1118' : '#f3f6fa';
+  if (meta) meta.content = next === 'dark' ? '#09090B' : '#f3f6fa';
 }
 applyTheme(document.documentElement.dataset.theme || 'dark');
 $('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
@@ -1820,11 +1534,12 @@ function isCustomSavedSymbol(symbol) {
   return !BUILTIN_SYMBOLS.includes(symbol) && (!!getCustomPairConfig(symbol) || (store.favorites || []).includes(symbol));
 }
 
-function saveSymbolToLibrary(symbol, alsoFavorite = false) {
+function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
   const clean = String(symbol || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (clean.length < 3) return;
   if (!BUILTIN_SYMBOLS.includes(clean)) {
     const existing = getCustomPairConfig(clean) || { symbol: clean };
+    if (category) existing.category = category;
     store.customPairs = [existing, ...(store.customPairs || []).filter(p => p.symbol !== clean)].slice(0, 40);
   }
   if (alsoFavorite && !(store.favorites || []).includes(clean)) {
@@ -1868,10 +1583,16 @@ async function getFxRate(from, to) {
 }
 
 function isForexSymbol(symbol) {
-  if (CATALOG[symbol]) return CATALOG[symbol].kind === 'fx';
-  if (/^(BTC|ETH|SOL|XRP|LTC|ADA|DOGE|AVAX|LINK|DOT|BNB|TON|SUI)/.test(symbol)) return false;
-  if (['XAUUSD','XAGUSD','XPTUSD','XPDUSD','US30','NAS100','US500','UK100','JPN225','GER40'].includes(symbol)) return false;
-  return /^[A-Z]{6}$/.test(symbol) && !symbol.startsWith('XAU') && !symbol.startsWith('XAG') && !symbol.startsWith('XPT') && !symbol.startsWith('XPD');
+  const clean = String(symbol || '').toUpperCase();
+  const custom = getCustomPairConfig(clean);
+  const declaredCategory = String(custom?.category || custom?.kind || '').toLowerCase();
+  if (declaredCategory === 'unknown') return false;
+  if (['forex','fx'].includes(declaredCategory)) return true;
+  if (CATALOG[clean]) return CATALOG[clean].kind === 'fx';
+  if (/^(BTC|ETH|SOL|XRP|LTC|ADA|DOGE|AVAX|LINK|DOT|BNB|TON|SUI)/.test(clean)) return false;
+  if (/^(XAU|XAG|XPT|XPD|US30|NAS100|US500|UK100|JPN225|JP225|GER40)/.test(clean)) return false;
+  const currencies = new Set(['USD','EUR','GBP','JPY','CHF','AUD','NZD','CAD','SGD','HKD','ZAR','MXN','TRY','SEK','NOK']);
+  return /^[A-Z]{6}$/.test(clean) && currencies.has(clean.slice(0,3)) && currencies.has(clean.slice(3,6));
 }
 
 function decimalsForSymbol(symbol) {
@@ -2025,6 +1746,93 @@ function activeCalendarImpacts(){return [...document.querySelectorAll('#calendar
 function calendarTime(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Number(ts)*1000))}
 function calendarDate(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(ts)*1000))}
 function safeText(v){return escapeHTML(v==null||v===''?'—':String(v))}
+
+const EVENT_INTERPRETATION_RULES = [
+  {type:'inflation',re:/consumer price|\bcpi\b|\bpce\b|inflation|producer price|\bppi\b/,measure:'Measures how quickly prices are rising across households or producers.',why:'Inflation changes expectations for central-bank interest rates and purchasing power.',higher:'Higher inflation can lift rate expectations and support the currency, all else equal.',lower:'Lower inflation can ease rate expectations and weigh on the currency, all else equal.',good:'Near forecast usually means a smaller surprise; revisions and the trend still matter.'},
+  {type:'policy rate',re:/policy rate|interest rate decision|rate decision|cash rate|fomc|monetary policy|bank of japan|boe rate|ecb rate/,measure:'Reports the central bank’s policy-rate decision or policy stance.',why:'Policy rates influence borrowing costs, bond yields, currency demand and financial conditions.',higher:'A higher or more hawkish decision can support the currency through yield expectations.',lower:'A lower or more dovish decision can weigh on the currency through lower yield expectations.',good:'An unchanged rate can still move markets when the statement or guidance surprises.'},
+  {type:'employment',re:/nonfarm|\bnfp\b|employment change|jobs|payroll|unemployment|jobless claims|initial claims|continuing claims|labour|labor market|wage|earnings/,measure:'Tracks jobs, unemployment, claims or wage growth.',why:'Employment conditions influence household income, spending and the central bank’s policy outlook.',higher:'Stronger hiring or wages can support the currency; higher unemployment or claims usually weigh on it.',lower:'Weaker hiring can weigh on the currency; lower unemployment or claims can support it.',good:'Near forecast may limit the surprise; wages and revisions can still move markets.'},
+  {type:'growth',re:/gross domestic product|\bgdp\b|economic growth/,measure:'Measures the change in total economic output.',why:'Growth data helps markets assess the strength of the economy and future policy conditions.',higher:'Stronger growth can support the currency by signalling resilient demand.',lower:'Weaker growth can weigh on the currency and lift expectations of policy easing.',good:'Near forecast may be muted; revisions and the growth breakdown still matter.'},
+  {type:'business activity',re:/pmi|ism manufacturing|ism services|purchasing managers|business confidence|sentiment index/,measure:'Surveys businesses about activity, orders, hiring and confidence.',why:'It provides an early signal of whether business conditions are expanding or contracting.',higher:'A stronger reading can support the currency if activity is expanding.',lower:'A weaker reading can weigh on the currency if demand is slowing.',good:'Near forecast is often a modest surprise; the 50-point expansion line matters.'},
+  {type:'consumer spending',re:/retail sales|consumer spending|personal consumption/,measure:'Tracks household spending on goods and services.',why:'Consumer demand is a major driver of economic growth and business revenue.',higher:'Stronger spending can support the currency by signalling resilient demand.',lower:'Weaker spending can weigh on the currency and raise growth concerns.',good:'Near forecast may be muted; revisions and core details still matter.'},
+  {type:'trade',re:/trade balance|exports|imports|current account/,measure:'Tracks cross-border trade flows or the balance between exports and imports.',why:'Trade flows can influence growth, foreign-currency demand and the external balance.',higher:'A stronger trade balance can support the currency, depending on the mix.',lower:'A weaker balance can weigh on the currency, but the cause matters.',good:'Near forecast often means a smaller surprise unless the composition changes.'}
+];
+function interpretEconomicEvent(ev) {
+  const title = String(ev.title || '');
+  const rule = EVENT_INTERPRETATION_RULES.find(r => r.re.test(title));
+  const actual = String(ev.actual ?? '').trim();
+  const forecast = String(ev.forecast ?? '').trim();
+  const hasActual = actual !== '' && !['—','-','--','n/a','null'].includes(actual.toLowerCase());
+  const hasForecast = forecast !== '' && !['—','-','n/a','null'].includes(forecast.toLowerCase());
+  const base = rule || {type:'economic release',measure:'Publishes an economic indicator for the reporting currency.',why:'Markets compare the result with expectations to assess the economy and potential policy implications.',higher:'Higher readings may support the currency when stronger values are normally positive for the economy.',lower:'Lower readings may weigh on the currency when stronger values are normally positive for the economy.',good:'Near forecast often means a smaller surprise; context and revisions still matter.'};
+  const numeric = value => {
+    const match = String(value).replace(/,/g,'').trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*([kmb])?/i);
+    if (!match) return null;
+    const factor = !match[2] ? 1 : match[2].toLowerCase()==='k' ? 1e3 : match[2].toLowerCase()==='m' ? 1e6 : 1e9;
+    return Number(match[1]) * factor;
+  };
+  const actualNumber=numeric(actual), forecastNumber=numeric(forecast);
+  const comparison=actualNumber!==null&&forecastNumber!==null ? (actualNumber>forecastNumber?'above forecast':actualNumber<forecastNumber?'below forecast':'in line with forecast') : '';
+  const details = hasActual && hasForecast ? `Actual ${actual} versus forecast ${forecast}${comparison?` (${comparison})`:''}. The meaning depends on the indicator and any revisions.` : hasActual ? `Actual result: ${actual}. A forecast comparison is not available in this feed.` : 'The result is not available yet in the calendar feed. Do not assume a result has been published.';
+  return { ...base, details, released:hasActual };
+}
+function classifyInstrumentForImpact(symbol) {
+  const s = String(symbol || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const custom = getCustomPairConfig(s);
+  const declared = String(custom?.category || custom?.kind || '').toLowerCase();
+  if (declared === 'unknown') return 'unknown';
+  if (['forex','fx','metal','metals','index','indices','crypto','energy','commodity','commodities'].includes(declared)) {
+    if (['fx','forex'].includes(declared)) return 'forex';
+    if (['metals','metal'].includes(declared)) return 'metal';
+    if (['indices','index'].includes(declared)) return 'index';
+    if (['commodity','commodities'].includes(declared)) return 'energy';
+    return declared;
+  }
+  if (/^(XAU|XAG|XPT|XPD)/.test(s) || /GOLD|SILVER/.test(s)) return 'metal';
+  if (/^(BTC|ETH|SOL|XRP|LTC|ADA|DOGE|AVAX|LINK|DOT|BNB|TON|SUI)/.test(s)) return 'crypto';
+  if (/^(USOIL|WTI|UKOIL|BRENT)/.test(s)) return 'energy';
+  if (/^(US30|DJ30|NAS100|USTEC|US500|SPX500|SP500|UK100|GER40|DAX40|JPN225|JP225)/.test(s)) return 'index';
+  const currencies = ['USD','EUR','GBP','JPY','CHF','AUD','NZD','CAD'];
+  if (s.length === 6 && currencies.includes(s.slice(0,3)) && currencies.includes(s.slice(3,6))) return 'forex';
+  return 'unknown';
+}
+function relevantInstrumentNote(currency) {
+  const current = sym();
+  const kind = classifyInstrumentForImpact(current);
+  if (kind === 'unknown') return `Current instrument ${current} is not mapped confidently. No instrument-specific impact is shown.`;
+  if (kind === 'forex') {
+    if (current.slice(0,3) === currency) return `${current}: ${currency} is the base currency, so relative strength in ${currency} can push the pair higher.`;
+    if (current.slice(3,6) === currency) return `${current}: ${currency} is the quote currency, so relative strength in ${currency} can push the pair lower.`;
+    return `${current}: this release is not directly tied to either currency in the selected pair.`;
+  }
+  if (currency === 'USD' && kind === 'metal' && /^XAU|^XAG/.test(current)) return `${current}: USD moves and real-yield expectations are important drivers; stronger USD or higher real yields can pressure metals, all else equal.`;
+  if (currency === 'USD' && kind === 'index') return `${current}: US rates, Treasury yields and the growth outlook can affect equity valuations; the direction depends on the surprise and rate reaction.`;
+  if (currency === 'USD' && kind === 'crypto') return `${current}: USD liquidity and rate expectations can affect crypto risk appetite, but crypto-specific flows may dominate.`;
+  if (currency === 'USD' && kind === 'energy') return `${current}: the USD, demand outlook and the event’s effect on growth expectations may matter; supply news can dominate.`;
+  if (currency === 'JPY' && kind === 'index' && /JPN225|JP225/.test(current)) return `${current}: Japanese rates, yen moves and global risk appetite can all matter.`;
+  return `${current}: the event may influence this instrument indirectly through currency, yield or risk sentiment; no fixed price direction is assumed.`;
+}
+function mapEventInstruments(currency, eventType) {
+  const known = [...new Set([...(BUILTIN_SYMBOLS || []), ...(store.customPairs || []).map(x => x.symbol), ...(store.favorites || []), sym()])];
+  const mapped = [];
+  const add = symbol => { if (symbol && !mapped.includes(symbol)) mapped.push(symbol); };
+  known.forEach(symbol => {
+    const kind = classifyInstrumentForImpact(symbol);
+    if (kind === 'forex' && String(symbol).includes(currency)) add(symbol);
+  });
+  if (currency === 'USD') {
+    const ratesOrMacro = ['inflation','policy rate','employment','growth','business activity','consumer spending'].includes(eventType);
+    if (ratesOrMacro) {
+      known.forEach(symbol => {
+        const kind = classifyInstrumentForImpact(symbol);
+        if (kind === 'index' || kind === 'metal' || kind === 'crypto') add(symbol);
+      });
+    }
+    if (['growth','business activity','consumer spending','trade'].includes(eventType)) known.forEach(symbol => { if (classifyInstrumentForImpact(symbol) === 'energy') add(symbol); });
+  }
+  if (currency === 'JPY') known.forEach(symbol => { if (classifyInstrumentForImpact(symbol) === 'index' && /JPN225|JP225/.test(symbol)) add(symbol); });
+  return mapped.slice(0,10);
+}
+
 function renderMonthWeekPicker(){
   const monthStart=new Date(calendarViewMonth.getFullYear(),calendarViewMonth.getMonth(),1);
   const gridStart=mondayStart(monthStart);
@@ -2078,7 +1886,7 @@ function renderEconomicCalendar(){
   $('calendarCount').textContent=`${rows.length} events`;
   if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another week, adjust the filters or refresh the calendar.</div>';return;}
   let html='', lastDay='';
-  rows.forEach(ev=>{
+  rows.forEach((ev,idx)=>{
     const day=calendarDate(ev.ts);
     if(day!==lastDay){html+=`<div class="calendar-day"><strong>${safeText(day)}</strong><span>${safeText(calendarTime(ev.ts))} WAT onwards</span></div>`;lastDay=day;}
     const impact=String(ev.impact||'low').toLowerCase();
@@ -2086,14 +1894,29 @@ function renderEconomicCalendar(){
     const providerStatus=String(ev.status||'').toLowerCase();
     const providerLive=/live|active|in.progress|ongoing|current/.test(providerStatus);
     const actualText=String(ev.actual??'').trim();
-    const hasActual=actualText!==''&&actualText!=='—'&&actualText!=='-';
-    const state=providerLive?'live':(elapsed>=0?(hasActual||elapsed>20*60000?'passed':'live-window'):'upcoming');
-    const stateLabel=state==='live'?'LIVE NOW':state==='live-window'?'RELEASE WINDOW':state==='passed'?'PASSED':'UPCOMING';
-    const stateClass=state==='live'||state==='live-window'?'event-live':state==='passed'?'event-passed':'event-upcoming';
+    const hasActual=actualText!==''&&!['—','-','n/a','null'].includes(actualText.toLowerCase());
+    const isUpdated=/revis|updated|moved/.test(providerStatus)||!!ev.moved_from;
+    const state=isUpdated?'updated':(providerLive?'live':(hasActual?'result':(elapsed>=0?'awaiting':'upcoming')));
+    const stateLabel=state==='live'?'LIVE NOW':state==='awaiting'?'AWAITING ACTUAL':state==='result'?'RESULT RECEIVED':state==='updated'?'UPDATED':'UPCOMING';
+    const stateClass=state==='live'?'event-live':state==='awaiting'?'event-awaiting':state==='result'?'event-result':state==='updated'?'event-updated':'event-upcoming';
     const status=ev.status&&ev.status!=='scheduled'?` · ${safeText(ev.status)}`:'';
-    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}">${safeText(ev.currency)}</div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MEDIUM IMPACT':impact.toUpperCase()}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div></div></div></article>`;
+    const insight=interpretEconomicEvent(ev);
+    const eventCurrency=String(ev.currency||'').toUpperCase();
+    const instrumentNote=relevantInstrumentNote(eventCurrency);
+    const mappedSymbols=mapEventInstruments(eventCurrency,insight.type);
+    const mappedText=mappedSymbols.length?mappedSymbols.join(' · '):'No confidently mapped instruments in your saved or built-in symbol list.';
+    const comparison=insight.released?`<p><b>Release:</b> ${safeText(insight.details)}</p>`:`<p><b>Before release:</b> ${safeText(insight.details)}</p>`;
+    const insightMarkup=`<div class="cal-insight" id="calInsight${idx}"><p><b>What it measures:</b> ${safeText(insight.measure)}</p><p><b>Why it matters:</b> ${safeText(insight.why)}</p>${comparison}<p><b>Higher:</b> ${safeText(insight.higher)}</p><p><b>Lower:</b> ${safeText(insight.lower)}</p><p><b>In line:</b> ${safeText(insight.good)}</p><p><b>Selected instrument:</b> ${safeText(instrumentNote)}</p><p><b>Instruments that may react:</b> ${safeText(mappedText)}</p><p class="note">These are conditional relationships, not guaranteed trade directions. Check revisions, central-bank context and market positioning.</p></div>`;
+    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}">${safeText(ev.currency)}</div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MEDIUM IMPACT':impact.toUpperCase()}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-controls="calInsight${idx}">INFO</button></div>${insightMarkup}</div></article>`;
   });
   $('calendarEvents').innerHTML=html;
+  $('calendarEvents').querySelectorAll('[data-cal-info]').forEach(btn=>btn.addEventListener('click',()=>{
+    const panel=$(`calInsight${btn.dataset.calInfo}`);
+    const open=!panel.classList.contains('open');
+    panel.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    btn.textContent=open?'CLOSE':'INFO';
+  }));
 }
 async function loadEconomicCalendar(force=false){
   const box=$('calendarEvents');
@@ -2107,7 +1930,11 @@ async function loadEconomicCalendar(force=false){
     const data=await res.json();
     if(!Array.isArray(data.events))throw new Error('Calendar response format was not recognised');
     calendarEvents=data.events;calendarLoaded=true;calendarLastUpdated=data.updatedAt||new Date().toISOString();
-    $('calendarUpdated').textContent=`Updated ${new Date(calendarLastUpdated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · WAT`;
+    const fetchedAt=new Date(calendarLastUpdated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    const rawServerTime=data.serverTime;
+    const sourceDate=rawServerTime?(typeof rawServerTime==='number'?new Date(rawServerTime<1e12?rawServerTime*1000:rawServerTime):new Date(rawServerTime)):null;
+    const sourceTime=sourceDate&&Number.isFinite(sourceDate.getTime())?` · Server clock ${sourceDate.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`:'';
+    $('calendarUpdated').textContent=`Fetched ${fetchedAt} WAT${sourceTime}`;
     renderEconomicCalendar();
   }catch(err){$('calendarUpdated').textContent='Feed unavailable';box.innerHTML=`<div class="cal-empty">Could not load the economic calendar.<br>${safeText(err.message)}<br><br>Try refreshing. Your Biquote price feed is separate and unaffected.</div>`;}
 }
@@ -2160,9 +1987,29 @@ function updateRiskLabel() {
     ? `${pctVal.toFixed(2)}% of balance`
     : `$${cashVal.toFixed(2)} ${cur}`;
 
-  $('teleTarget').textContent = `${cashVal.toFixed(2)} ${cur} (${pctVal.toFixed(2)}%)`;
+  $('teleTarget').textContent = `${cashVal.toFixed(2)} ${cur}`;
+  $('teleTargetPct').textContent = `${pctVal.toFixed(2)}% of balance`;
 }
 
+function updateBrokerSpecStatus() {
+  const saved = store.specs?.[sym()];
+  const btn = $('specStatusBtn');
+  if (!btn) return;
+  let state = 'missing';
+  if (saved) {
+    const n = key => Number(saved[key]);
+    const required = ['tickSize','tickValue','contractSize','step','minVol','maxVol'];
+    const present = required.every(k => saved[k] !== undefined && saved[k] !== null && String(saved[k]).trim() !== '');
+    if (present) {
+      const valid = Number.isFinite(n('tickSize')) && n('tickSize') >= 0 && Number.isFinite(n('tickValue')) && n('tickValue') >= 0 &&
+        ['contractSize','step','minVol','maxVol'].every(k => Number.isFinite(n(k)) && n(k) > 0) && n('maxVol') >= n('minVol') && !!saved.tickCurrency;
+      state = valid ? 'verified' : 'invalid';
+    }
+  }
+  btn.classList.remove('verified','missing','invalid');
+  btn.classList.add(state);
+  $('specStatusText').textContent = `Broker specs · ${state.charAt(0).toUpperCase()+state.slice(1)}`;
+}
 function updateSpecSummary() {
   $('sumTickSize').textContent = $('tickSize').value || '—';
   $('sumTickVal').textContent = $('tickValue').value ? `${$('tickValue').value} ${$('tickCurrency').value}` : '—';
@@ -2170,6 +2017,7 @@ function updateSpecSummary() {
   $('sumStep').textContent = $('step').value || '0.01';
   $('sumMinMax').textContent = `${$('minVol').value || '0.01'} - ${$('maxVol').value || '100'}`;
   $('sumCur').textContent = $('tickCurrency').value || 'USD';
+  updateBrokerSpecStatus();
 }
 
 function updateSlGauge() {
@@ -2282,8 +2130,9 @@ function refreshFavorites() {
   const cur = sym();
   const isFav = (store.favorites || []).includes(cur);
   const isCustomSaved = isCustomSavedSymbol(cur);
-  $('favoriteBtn').textContent = isFav ? '★ Saved' : '☆ Save';
+  $('favoriteBtn').textContent = isFav ? '✓ In My Instruments' : '＋ Save to My Instruments';
   $('favoriteBtn').classList.toggle('saved', isFav);
+  $('favoriteBtn').classList.toggle('hidden', BUILTIN_SYMBOLS.includes(cur));
   $('deleteActiveCustomBtn').classList.toggle('hidden', !isCustomSaved);
   $('tempBadge').classList.toggle('hidden', isSavedInLibrary(cur));
   renderFavorites();
@@ -2299,9 +2148,10 @@ function updateSelectedLabel() {
     const parts = opt.textContent.split('—');
     $('selectedGroup').textContent = parts[1] ? parts[1].trim() : (cat?.name || 'Instrument');
   } else if (cat) {
-    $('selectedGroup').textContent = isSavedInLibrary(curSym) ? cat.name : `${cat.name} · Tap Save to keep`;
+    $('selectedGroup').textContent = isSavedInLibrary(curSym) ? cat.name : `${cat.name} · Tap Save to add to My Instruments`;
   } else {
-    $('selectedGroup').textContent = isSavedInLibrary(curSym) ? 'Saved Pair' : 'One-Time Pair · Tap Save to keep';
+    const knownKind = classifyInstrumentForImpact(curSym);
+    $('selectedGroup').textContent = knownKind === 'unknown' ? 'Unclassified Symbol · Category not inferred' : `${knownKind.charAt(0).toUpperCase()+knownKind.slice(1)} · ${isSavedInLibrary(curSym) ? 'Saved' : 'One-time use'}`;
   }
 }
 
@@ -2309,7 +2159,9 @@ function instrumentGroup(pair) {
   if (CATALOG[pair]) return CATALOG[pair].name;
   if (['XAUUSD','XAGUSD','XPTUSD','XPDUSD'].includes(pair)) return 'Metals';
   if (['US30','NAS100','US500','UK100','JPN225','GER40'].includes(pair)) return 'Indices';
-  return isForexSymbol(pair) ? 'Forex Pair' : 'Crypto / CFD';
+  if (isForexSymbol(pair)) return 'Forex Pair';
+  const kind = classifyInstrumentForImpact(pair);
+  return kind === 'unknown' ? 'Unclassified Symbol' : kind.charAt(0).toUpperCase()+kind.slice(1);
 }
 
 function renderFavorites() {
@@ -2322,15 +2174,15 @@ function renderFavorites() {
     return `
     <div class="list-row">
       <div style="cursor:pointer;flex:1" data-open-fav="${pair}">
-        <b>${isFav ? '★ ' : ''}${pair}</b>
+        <b>${pair}</b>
         <div class="list-sub">${instrumentGroup(pair)} · Tap to load</div>
       </div>
       <div style="display:flex;gap:6px">
-        ${isFav ? `<button class="btn-ghost" data-unfav="${pair}" type="button" style="padding:5px 9px;font-size:11.5px">Unpin</button>` : ''}
+        ${isFav ? `<button class="btn-ghost" data-unfav="${pair}" type="button" style="padding:5px 9px;font-size:11.5px">Remove</button>` : ''}
         ${isCustom ? `<button class="btn-danger-ghost" data-del-saved="${pair}" type="button">Delete</button>` : ''}
       </div>
     </div>`;
-  }).join('') : '<div class="empty">No saved pairs yet. Search any pair and tap "☆ Save" to pin it here.</div>';
+  }).join('') : '<div class="empty">No saved pairs yet. Search any pair and tap "＋ Save" to add it here.</div>';
   root.querySelectorAll('[data-open-fav]').forEach(b => b.onclick = () => { selectInstrument(b.dataset.openFav, false); showTab('calc'); });
   root.querySelectorAll('[data-unfav]').forEach(b => b.onclick = () => toggleFavorite(b.dataset.unfav));
   root.querySelectorAll('[data-del-saved]').forEach(b => b.onclick = () => deleteCustomSymbol(b.dataset.delSaved));
@@ -2371,8 +2223,14 @@ function loadSpec() {
 }
 
 function showTab(t) {
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  document.querySelectorAll('.tab').forEach(b => {
+    const active = b.dataset.tab === t;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
   ['calc','specs','history','calendar'].forEach(x => $(x).classList.toggle('hidden', x !== t));
+  const riskModeActive = document.querySelector('[data-calc-mode="risk"]')?.classList.contains('active') || false;
+  $('heroCard').classList.toggle('hidden', t !== 'calc' || riskModeActive);
   if (t === 'specs') renderSpecs();
   if (t === 'history') renderHistory();
   if (t === 'calendar' && !calendarLoaded) loadEconomicCalendar();
@@ -2426,7 +2284,9 @@ function toggleDrawer(forceOpen) {
   $('drawerToggleBtn').setAttribute('aria-expanded', String(open));
 }
 $('drawerToggleBtn').onclick = () => toggleDrawer();
-$('quickSpecsBtn').onclick = () => { showTab('calc'); toggleDrawer(); };
+$('quickSpecsBtn').onclick = () => { showTab('specs'); toggleDrawer(true); };
+$('backToCalcBtn').onclick = () => showTab('calc');
+$('specStatusBtn').onclick = () => { showTab('specs'); toggleDrawer(true); };
 
 function getCycleList() {
   const custom = (store.customPairs || []).map(p => p.symbol);
@@ -2447,7 +2307,15 @@ $('nextInst').onclick = () => {
 
 $('favoriteBtn').onclick = () => {
   const pair = currentSelection();
-  if (pair) toggleFavorite(pair);
+  if (!pair) return;
+  if (classifyInstrumentForImpact(pair) === 'unknown' && !getCustomPairConfig(pair)?.category) {
+    $('pickerBackdrop').classList.add('open');
+    $('instrumentSearch').value = pair;
+    renderPicker(pair);
+    $('customInstrumentCategory')?.focus();
+    return;
+  }
+  toggleFavorite(pair);
 };
 
 const pickerItems = [...$('symbol').options].filter(o => o.value).map(o => ({
@@ -2501,7 +2369,7 @@ function renderPicker(query = '') {
           <strong>${k}</strong>
           <small>${v.name}</small>
         </div>
-        <button type="button" class="mkt-btn" style="padding:3px 7px;font-size:10px" data-save-use="${k}">+ Save</button>
+        <button type="button" class="mkt-btn" style="padding:3px 7px;font-size:10px" data-save-use="${k}">Save</button>
       </div>
     `).join('') + '</div>';
   }
@@ -2520,25 +2388,33 @@ function renderPicker(query = '') {
 
   if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
     const catInfo = CATALOG[qClean];
-    const desc = catInfo ? catInfo.name : (isForexSymbol(qClean) ? `${qClean.slice(0,3)} / ${qClean.slice(3,6)} Pair` : 'Custom Symbol');
+    const inferredKind = classifyInstrumentForImpact(qClean);
+    const customConfig = getCustomPairConfig(qClean);
+    const savedCategory = String(customConfig?.category || customConfig?.kind || '').toLowerCase();
+    const categoryNames = {forex:'Forex',metal:'Metals',index:'Indices',crypto:'Crypto',energy:'Commodities'};
+    const categoryUI = inferredKind !== 'unknown'
+      ? `<div class="category-hint">Detected category · <b>${categoryNames[inferredKind] || inferredKind}</b></div>`
+      : `<label class="custom-category-label" for="customInstrumentCategory">CATEGORY REQUIRED TO SAVE</label><select id="customInstrumentCategory" class="ctrl custom-category-select"><option value="">Choose asset category</option><option value="forex" ${savedCategory==='forex'?'selected':''}>Forex</option><option value="metal" ${savedCategory==='metal'?'selected':''}>Metals</option><option value="index" ${savedCategory==='index'?'selected':''}>Indices</option><option value="crypto" ${savedCategory==='crypto'?'selected':''}>Crypto</option><option value="energy" ${savedCategory==='energy'?'selected':''}>Commodities / Energy</option><option value="unknown">Other / Unmapped</option></select>`;
+    const desc = catInfo ? catInfo.name : (inferredKind !== 'unknown' ? `${categoryNames[inferredKind] || inferredKind} · Detected` : 'Custom Symbol · Category unknown');
 
     html += `
       <div class="online-match-card">
         <div class="online-match-head">
           <div>
             <strong style="font-size:14px;color:var(--txt)">${qClean}</strong>
-            <div style="font-size:11px;color:#93c5fd">${desc} · Manual Entry Price</div>
+            <div style="font-size:11px;color:var(--muted)">${desc} · Manual Entry Price</div>
           </div>
         </div>
+        ${categoryUI}
         <div class="online-match-actions">
           <button type="button" class="mkt-btn" style="flex:1;padding:7px 10px" data-use-once="${qClean}">Use Once</button>
-          <button type="button" class="btn-ghost" style="flex:1;padding:7px 10px;font-size:11.5px" data-save-use="${qClean}">☆ Save &amp; Use</button>
+          <button type="button" class="btn-ghost" style="flex:1;padding:7px 10px;font-size:11.5px" data-save-use="${qClean}">Save to My Instruments &amp; Use</button>
         </div>
       </div>`;
   }
 
   if (customList.length) {
-    html += '<div class="picker-group">Saved Custom Pairs</div><div class="instrument-grid">' + customList.map(p => `
+    html += '<div class="picker-group">MY INSTRUMENTS</div><div class="instrument-grid">' + customList.map(p => `
       <div class="instrument-option ${p.symbol === sym() ? 'selected' : ''}" data-pick="${p.symbol}">
         <div style="min-width:0">
           <strong>${p.symbol}</strong>
@@ -2550,7 +2426,7 @@ function renderPicker(query = '') {
   }
 
   if (!q && favs.length) {
-    html += '<div class="picker-group">★ Favourites</div><div class="instrument-grid">' + favs.map(v => {
+    html += '<div class="picker-group">MY INSTRUMENTS</div><div class="instrument-grid">' + favs.map(v => {
       const x = pickerItems.find(i => i.value === v) || { value: v, group: instrumentGroup(v) };
       const isCustom = !BUILTIN_SYMBOLS.includes(v);
       return `<div class="instrument-option selected" data-pick="${v}">
@@ -2593,7 +2469,14 @@ function renderPicker(query = '') {
   $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn => {
     btn.onclick = e => {
       e.stopPropagation();
-      selectInstrument(btn.dataset.saveUse, true);
+      const symbol = btn.dataset.saveUse;
+      let category = classifyInstrumentForImpact(symbol);
+      if (category === 'unknown') {
+        const chosen = $('customInstrumentCategory')?.value || '';
+        if (!chosen) { alert('Choose the asset category before saving this instrument.'); $('customInstrumentCategory')?.focus(); return; }
+        category = chosen;
+      }
+      selectInstrument(symbol, true, category);
     };
   });
   $('instrumentChoices').querySelectorAll('[data-del-opt]').forEach(btn => {
@@ -2638,14 +2521,14 @@ async function searchBiquoteLibrary(query) {
   }
 }
 
-function selectInstrument(v, persistCustom = false) {
+function selectInstrument(v, persistCustom = false, category = '') {
   const clean = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!clean) return;
   $('pickerBackdrop').classList.remove('open');
   activeSymbol = clean;
 
   if (persistCustom) {
-    saveSymbolToLibrary(clean, true);
+    saveSymbolToLibrary(clean, true, category);
   }
 
   const option = [...$('symbol').options].find(o => o.value === clean);
@@ -2702,7 +2585,7 @@ $('saveSpec').onclick = () => {
   }
   if (Number(s.maxVol) < Number(s.minVol)) return alert('Maximum volume must be greater than or equal to minimum volume.');
   store.specs[sym()] = s;
-  try { save(); } catch (e) { return alert('Could not save: browser storage is blocked.'); }
+  try { save(); updateBrokerSpecStatus(); } catch (e) { return alert('Could not save: browser storage is blocked.'); }
   alert('Saved ' + sym() + ' broker specifications on this device.');
 };
 
@@ -2820,7 +2703,8 @@ async function runCalculation(silent = false) {
     ? `Rounded up from ${rawLotText}. This volume exceeds your target risk; review before placing the trade.`
     : `Rounded up from ${rawLotText} to the nearest valid broker volume step.`;
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
-  $('teleTarget').textContent = `${cash.toFixed(2)} ${cur} (${riskPct.toFixed(2)}%)`;
+  $('teleTarget').textContent = `${cash.toFixed(2)} ${cur}`;
+  $('teleTargetPct').textContent = `${riskPct.toFixed(2)}% of balance`;
   $('teleLoss').textContent = `${actual.toFixed(2)} ${cur}`;
   updateSlGauge();
 
@@ -2872,6 +2756,81 @@ async function runCalculation(silent = false) {
 
 $('calculate').onclick = () => runCalculation(false);
 
+
+function setCalcMode(mode) {
+  const riskMode = mode === 'risk';
+  $('positionSizeContent').classList.toggle('hidden', riskMode);
+  $('riskCheckContent').classList.toggle('hidden', !riskMode);
+  $('heroCard').classList.toggle('hidden', riskMode);
+  document.querySelectorAll('[data-calc-mode]').forEach(btn => {
+    const active = btn.dataset.calcMode === (riskMode ? 'risk' : 'size');
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  if (riskMode) {
+    $('riskCheckSymbol').value = sym();
+    $('riskCheckDirection').value = $('direction').value || 'long';
+    $('riskCheckCurrency').textContent = $('currency').value;
+    const balance = Number($('balance').value) || 0;
+    const riskInput = Number($('risk').value) || 0;
+    const target = $('riskMode').value === 'cash' ? riskInput : balance * riskInput / 100;
+    if (!$('riskCheckTarget').dataset.userEdited) $('riskCheckTarget').value = target > 0 ? target.toFixed(2) : '';
+    const hasSpecs = !!store.specs?.[$('riskCheckSymbol').value.trim().toUpperCase()];
+    $('riskCheckSpecState').textContent = hasSpecs ? 'Saved · verify status' : 'Not saved';
+  }
+}
+document.querySelectorAll('[data-calc-mode]').forEach(btn => btn.addEventListener('click', () => setCalcMode(btn.dataset.calcMode)));
+$('riskCheckTarget').addEventListener('input', () => { $('riskCheckTarget').dataset.userEdited = '1'; });
+$('currency').addEventListener('change', () => { $('riskCheckCurrency').textContent = $('currency').value; });
+$('riskCheckSymbol').addEventListener('input', () => {
+  const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const exists = !!store.specs?.[symbol];
+  $('riskCheckSpecState').textContent = exists ? 'Saved · validate on check' : 'Not saved';
+});
+async function runRiskCheck() {
+  const output = $('riskCheckResult');
+  const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const direction = $('riskCheckDirection').value;
+  const lots = Number($('riskCheckLots').value);
+  const target = Number($('riskCheckTarget').value);
+  const entry = Number($('riskCheckEntry').value);
+  const sl = Number($('riskCheckSL').value);
+  const accountCurrency = $('currency').value;
+  const spec = store.specs?.[symbol];
+  const fail = message => { output.innerHTML = `<div class="risk-check-empty">${escapeHTML(message)}</div>`; };
+  if (!symbol || !Number.isFinite(lots) || lots <= 0 || !Number.isFinite(target) || target <= 0 || !Number.isFinite(entry) || !Number.isFinite(sl) || entry <= 0 || sl <= 0 || entry === sl) {
+    fail('Complete the symbol, actual lot size, intended risk, entry and stop-loss with valid positive values.'); return;
+  }
+  if ((direction === 'long' && sl >= entry) || (direction === 'short' && sl <= entry)) {
+    fail(`For ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'}, the stop-loss must be ${direction === 'long' ? 'below' : 'above'} the entry.`); return;
+  }
+  if (!spec) {
+    $('riskCheckSpecState').textContent = 'Missing';
+    fail(`No saved broker specifications exist for ${symbol}. Open Settings → Broker Contract Specifications, select ${symbol}, enter the exact values from your MT5 broker and save them before verifying risk.`); return;
+  }
+  const ts = Number(spec.tickSize), tv = Number(spec.tickValue), contract = Number(spec.contractSize), step = Number(spec.step), min = Number(spec.minVol), max = Number(spec.maxVol), tickCurrency = String(spec.tickCurrency || '').toUpperCase();
+  const specValid = [ts,tv,contract,step,min,max].every(Number.isFinite) && ts >= 0 && tv >= 0 && contract > 0 && step > 0 && min > 0 && max >= min && !!tickCurrency;
+  if (!specValid) { $('riskCheckSpecState').textContent = 'Invalid'; fail(`Saved broker specifications for ${symbol} are incomplete or invalid. Review them in Settings before relying on this check.`); return; }
+  $('riskCheckSpecState').textContent = 'Valid saved specs';
+  const volumeSteps = lots / step;
+  const volumeValid = lots >= min - 1e-9 && lots <= max + 1e-9 && Math.abs(volumeSteps - Math.round(volumeSteps)) < 1e-6;
+  let fx;
+  try { fx = await getFxRate(tickCurrency, accountCurrency); }
+  catch (err) { fail(`Currency conversion unavailable: ${err.message} Risk has not been confirmed.`); return; }
+  const riskPerLot = ts > 0 ? (Math.abs(entry-sl)/ts) * (tv > 0 ? tv : ts*contract) * fx.rate : Math.abs(entry-sl) * contract * fx.rate;
+  const actual = lots * riskPerLot;
+  if (!(riskPerLot > 0) || !Number.isFinite(actual)) { fail('The saved specification values do not produce a valid monetary risk. Check the tick size, tick value and contract size.'); return; }
+  const difference = actual - target;
+  const tolerance = Math.max(0.01, target * 0.02);
+  const state = !volumeValid ? 'invalid' : difference > tolerance ? 'exceeds' : difference < -tolerance ? 'below' : 'match';
+  const label = state === 'match' ? 'RISK MATCHES TARGET' : state === 'exceeds' ? 'ACTUAL RISK EXCEEDS TARGET' : state === 'below' ? 'ACTUAL RISK IS BELOW TARGET' : 'VOLUME DOES NOT MATCH BROKER RULES';
+  const differenceText = `${difference > 0 ? '+' : difference < 0 ? '−' : ''}${Math.abs(difference).toFixed(2)} ${accountCurrency} ${difference > 0 ? 'over' : difference < 0 ? 'under' : 'difference'}`;
+  const volumeNote = volumeValid ? '' : `<p class="note">The entered lot size does not align with this broker’s minimum, maximum or volume step. Verify the selected symbol and specifications.</p>`;
+  output.innerHTML = `<div class="risk-result-card ${state === 'invalid' ? 'exceeds' : state}"><div class="risk-result-status">${label}</div><div class="risk-result-values"><div><span>ESTIMATED MT5 STOP-LOSS RISK</span><strong>${actual.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div><div><span>INTENDED RISK</span><strong>${target.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div></div><div class="risk-result-difference">Difference: ${escapeHTML(differenceText)}</div><p class="note">${escapeHTML(symbol)} · ${lots} lots · ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'} · Conversion: 1 ${escapeHTML(tickCurrency)} = ${fx.rate.toPrecision(7)} ${escapeHTML(accountCurrency)} (${escapeHTML(fx.source)})</p>${volumeNote}</div>`;
+}
+$('runRiskCheck').addEventListener('click', runRiskCheck);
+
+
 function renderSpecs() {
   const entries = Object.entries(store.specs || {});
   $('specList').innerHTML = entries.length ? entries.map(([s, v]) => `
@@ -2890,7 +2849,7 @@ function renderSpecs() {
   $('specList').querySelectorAll('[data-edit-spec]').forEach(btn => {
     btn.onclick = () => {
       selectInstrument(btn.dataset.editSpec, false);
-      showTab('calc');
+      showTab('specs');
       toggleDrawer(true);
     };
   });
@@ -2946,446 +2905,5 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
 </script>
 <script src="select-ui.js"></script>
-
-<nav class="ef-bottom-nav" role="navigation" aria-label="Primary navigation">
-  <button type="button" class="ef-nav-btn active" data-ef-tab="calc">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/></svg>
-    <span>Calculator</span>
-  </button>
-  <button type="button" class="ef-nav-btn" data-ef-tab="history">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-    <span>History</span>
-  </button>
-  <button type="button" class="ef-nav-btn" data-ef-tab="calendar">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-    <span>Calendar</span>
-  </button>
-</nav>
-
-<script>
-(function(){
-  const FLAG_MAP = { USD:'🇺🇸', EUR:'🇪🇺', GBP:'🇬🇧', JPY:'🇯🇵', CHF:'🇨🇭', AUD:'🇦🇺', NZD:'🇳🇿', CAD:'🇨🇦' };
-  const efConnDot = document.getElementById('efConnDot');
-  function syncConnDot(){
-    if (!efConnDot) return;
-    efConnDot.classList.toggle('offline', !navigator.onLine);
-    efConnDot.title = navigator.onLine ? 'Online' : 'Offline';
-  }
-  window.addEventListener('online', syncConnDot);
-  window.addEventListener('offline', syncConnDot);
-  syncConnDot();
-
-  // 3-item bottom nav
-  const navBtns = [...document.querySelectorAll('.ef-nav-btn')];
-  function activateEfTab(tabName){
-    if (typeof showTab === 'function') showTab(tabName);
-    navBtns.forEach(b => b.classList.toggle('active', b.dataset.efTab === tabName));
-  }
-  navBtns.forEach(btn => btn.addEventListener('click', () => activateEfTab(btn.dataset.efTab)));
-
-  // Header Settings gear button -> opens Broker Specs / Settings view
-  const gearBtn = document.getElementById('efSettingsBtn');
-  if (gearBtn) gearBtn.addEventListener('click', () => {
-    if (typeof showTab === 'function') showTab('specs');
-    navBtns.forEach(b => b.classList.remove('active'));
-  });
-
-  // Missing-spec pulsing pill
-  function syncSpecPill(){
-    const pill = document.getElementById('efSpecPill');
-    const txt = document.getElementById('efSpecPillText');
-    if (!pill || !txt) return;
-    const missing = typeof fields !== 'undefined' && fields.some(k => {
-      const el = document.getElementById(k);
-      return !el || String(el.value).trim() === '';
-    });
-    pill.classList.toggle('is-ok', !missing);
-    txt.textContent = missing ? 'SPEC REQUIRED · TAP TO CONFIGURE' : 'SPEC VERIFIED';
-  }
-  setInterval(syncSpecPill, 1200);
-  const specPillEl = document.getElementById('efSpecPill');
-  if (specPillEl) specPillEl.addEventListener('click', () => {
-    if (typeof showTab === 'function') showTab('specs');
-    if (typeof toggleDrawer === 'function') toggleDrawer(true);
-    navBtns.forEach(b => b.classList.remove('active'));
-  });
-
-  // Position Size | Risk Check animated switch
-  const modeSwitch = document.getElementById('efModeSwitch');
-  const posBtn = document.getElementById('efModePosBtn');
-  const rcBtn = document.getElementById('efModeRcBtn');
-  const rcPanel = document.getElementById('efRiskCheckPanel');
-  function setMode(isRc){
-    modeSwitch?.classList.toggle('is-risk-check', isRc);
-    posBtn?.classList.toggle('active', !isRc);
-    rcBtn?.classList.toggle('active', isRc);
-    posBtn?.setAttribute('aria-selected', String(!isRc));
-    rcBtn?.setAttribute('aria-selected', String(isRc));
-    rcPanel?.classList.toggle('hidden', !isRc);
-    if (isRc) {
-      // Pre-fill from current calculator inputs without overwriting user edits
-      if (!document.getElementById('rcEntry').value && document.getElementById('entry')?.value)
-        document.getElementById('rcEntry').value = document.getElementById('entry').value;
-      if (!document.getElementById('rcSl').value && document.getElementById('sl')?.value)
-        document.getElementById('rcSl').value = document.getElementById('sl').value;
-      if (!document.getElementById('rcIntendedRisk').value) {
-        const bal = +document.getElementById('balance')?.value || 0;
-        const r = +document.getElementById('risk')?.value || 0;
-        const mode = document.getElementById('riskMode')?.value;
-        const intended = mode === 'cash' ? r : (bal * r / 100);
-        if (intended > 0) document.getElementById('rcIntendedRisk').value = intended.toFixed(2);
-      }
-    }
-  }
-  posBtn?.addEventListener('click', () => setMode(false));
-  rcBtn?.addEventListener('click', () => setMode(true));
-
-  // Risk Check verification using the exact existing broker specification engine
-  document.getElementById('rcVerifyBtn')?.addEventListener('click', async () => {
-    const outActual = document.getElementById('rcActualOut');
-    const outInt = document.getElementById('rcIntendedOut');
-    const outDiff = document.getElementById('rcDiffOut');
-    const badge = document.getElementById('rcStatusBadge');
-    const missingSpec = fields.some(k => !document.getElementById(k) || String(document.getElementById(k).value).trim() === '');
-    if (missingSpec) {
-      badge.className = 'ef-rc-badge under';
-      badge.textContent = 'SPECIFICATION REQUIRED.';
-      outActual.textContent = '—';
-      outDiff.textContent = '—';
-      return;
-    }
-    const dir = document.getElementById('rcDirection').value;
-    const lots = +document.getElementById('rcLots').value;
-    const entry = +document.getElementById('rcEntry').value;
-    const sl = +document.getElementById('rcSl').value;
-    const intended = +document.getElementById('rcIntendedRisk').value;
-    const ts = +document.getElementById('tickSize').value;
-    const tvIn = +document.getElementById('tickValue').value;
-    const contract = +document.getElementById('contractSize').value;
-    const tcur = document.getElementById('tickCurrency').value;
-    const cur = document.getElementById('currency').value;
-    if ([lots,entry,sl,intended].some(x => !Number.isFinite(x) || x <= 0) || entry === sl) {
-      badge.className = 'ef-rc-badge over';
-      badge.textContent = 'CHECK TRADE INPUTS.';
-      return;
-    }
-    if ((dir === 'long' && sl >= entry) || (dir === 'short' && sl <= entry)) {
-      badge.className = 'ef-rc-badge over';
-      badge.textContent = 'STOP-LOSS WRONG SIDE.';
-      return;
-    }
-    let fxRate = 1;
-    try { const fx = await getFxRate(tcur, cur); fxRate = fx.rate; } catch (_) {}
-    let riskPerLot = ts > 0
-      ? (Math.abs(entry - sl) / ts) * (tvIn === 0 ? ts * contract : tvIn) * fxRate
-      : Math.abs(entry - sl) * contract * fxRate;
-    const actualRisk = lots * riskPerLot;
-    const diff = actualRisk - intended;
-    outActual.textContent = `${actualRisk.toFixed(2)} ${cur}`;
-    outInt.textContent = `${intended.toFixed(2)} ${cur}`;
-    outDiff.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)} ${cur}`;
-    if (Math.abs(diff) <= Math.max(0.50, intended * 0.02)) {
-      badge.className = 'ef-rc-badge match';
-      badge.textContent = 'RISK MATCH CONFIRMED.';
-    } else if (diff > 0) {
-      badge.className = 'ef-rc-badge over';
-      badge.textContent = 'RISK EXCEEDS TARGET.';
-    } else {
-      badge.className = 'ef-rc-badge under';
-      badge.textContent = 'RISK BELOW TARGET.';
-    }
-  });
-
-  // Add accurate currency flags to calendar currency filter chips
-  document.querySelectorAll('#calendarCurrencyFilters .cal-chip').forEach(btn => {
-    const code = btn.dataset.currency;
-    if (code && FLAG_MAP[code] && !btn.textContent.includes(FLAG_MAP[code])) {
-      btn.textContent = `${FLAG_MAP[code]} ${code}`;
-    }
-  });
-
-  // Format Settings metadata panel cleanly inside #specs
-  const specsSec = document.getElementById('specs');
-  if (specsSec && !document.getElementById('efSettingsInfo')) {
-    const div = document.createElement('div');
-    div.className = 'ef-settings-meta';
-    div.id = 'efSettingsInfo';
-    div.innerHTML = '<h3>Application Information</h3><p><strong>EL_FUEGO</strong> · Built to Execute.<br>Local storage, offline calculations, Biquote live feed and Economic Calendar integrations preserved.</p>';
-    specsSec.appendChild(div);
-  }
-})();
-</script>
-
-
-<div class="ef-settings-backdrop" id="efSettingsModal" role="dialog" aria-modal="true" aria-label="EL_FUEGO Settings">
-  <div class="ef-settings-sheet">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-      <div>
-        <div style="font-size:15px;font-weight:700;color:var(--ef-gold-hi)">Settings &amp; Specifications</div>
-        <div style="font-size:11px;color:var(--ef-muted)">Broker specs, account profiles, risk &amp; instruments</div>
-      </div>
-      <button type="button" class="btn-ghost" id="efCloseSettingsBtn" style="padding:6px 12px;">Close</button>
-    </div>
-    <div class="ef-settings-tabs" role="tablist">
-      <button type="button" class="ef-stab active" data-stab="specs">Broker Specs</button>
-      <button type="button" class="ef-stab" data-stab="instruments">My Instruments</button>
-      <button type="button" class="ef-stab" data-stab="risk">Risk &amp; Account</button>
-      <button type="button" class="ef-stab" data-stab="data">Data &amp; Cache</button>
-    </div>
-    <div id="efStabSpecs" class="ef-stab-panel">
-      <div class="panel" id="specsDrawer">
-      <button class="drawer-toggle" id="drawerToggleBtn" type="button" aria-expanded="false">
-        <span class="panel-title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
-          BROKER CONTRACT SPECIFICATIONS
-        </span>
-        <span class="chev-rot">⌄</span>
-      </button>
-
-      <div class="drawer-summary num" id="specSummary">
-        <span>Tick Size: <b id="sumTickSize">—</b></span>
-        <span>Tick Value: <b id="sumTickVal">—</b></span>
-        <span>Contract: <b id="sumContract">1</b></span>
-        <span>Step: <b id="sumStep">0.01</b></span>
-        <span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
-        <span>Profit Cur: <b id="sumCur">USD</b></span>
-      </div>
-
-      <div class="drawer-body hidden" id="drawerBody">
-        <div class="grid-2">
-          <div class="field"><label for="tickSize">Tick size</label><input id="tickSize" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.01"></div>
-          <div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input id="tickValue" class="ctrl num" type="number" step="any" placeholder="e.g. 1.00"></div>
-          <div class="field"><label for="tickCurrency">Tick value currency</label>
-            <select id="tickCurrency" data-select-title="MT5 profit currency">
-              <option>USD</option><option>JPY</option><option>EUR</option><option>GBP</option>
-              <option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
-            </select>
-          </div>
-          <div class="field"><label for="contractSize">Contract size</label><input id="contractSize" class="ctrl num" type="number" step="any" value="1"></div>
-          <div class="field"><label for="step">Volume step</label><input id="step" class="ctrl num" type="number" step="any" value="0.01"></div>
-          <div class="field"><label for="minVol">Minimum volume</label><input id="minVol" class="ctrl num" type="number" step="any" value="0.01"></div>
-          <div class="field full"><label for="maxVol">Maximum volume</label><input id="maxVol" class="ctrl num" type="number" step="any" value="100"></div>
-        </div>
-        <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
-        <div class="spec-actions">
-          <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
-          <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
-        </div>
-      </div>
-    </div>
-    </div>
-    <div id="efStabInstruments" class="ef-stab-panel hidden">
-      <div style="font-size:12px;color:var(--ef-muted);margin-bottom:8px;">Categorized instruments (Forex, Metals, Indices, Crypto). Temporary selection does not clutter saved lists.</div>
-      <div class="ef-cat-pills" id="efCategoryFilterPills">
-        <button type="button" class="ef-cat-pill active" data-cat="All">All</button>
-        <button type="button" class="ef-cat-pill" data-cat="Forex">Forex</button>
-        <button type="button" class="ef-cat-pill" data-cat="Metals">Metals</button>
-        <button type="button" class="ef-cat-pill" data-cat="Indices">Indices</button>
-        <button type="button" class="ef-cat-pill" data-cat="Crypto">Crypto</button>
-      </div>
-      <div id="efMyInstrumentsList" style="display:flex;flex-direction:column;gap:6px;"></div>
-    </div>
-    <div id="efStabRisk" class="ef-stab-panel hidden">
-      <p class="note">Account profile and risk alert thresholds sync automatically with the calculator engine.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <button type="button" class="btn-ghost" id="efThemeToggleProxy">Toggle Dark / Light Theme</button>
-      </div>
-    </div>
-    <div id="efStabData" class="ef-stab-panel hidden">
-      <p class="note">Local storage key: <code>mt5ps_v1</code>. Existing specs, history, and custom instruments are preserved.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <button type="button" class="btn-ghost" id="efExportStoreBtn">Export JSON Backup</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<script id="ef-v2-correction-pass">
-(function(){
-  const CURRENCY_FLAGS = {
-    USD:'🇺🇸', EUR:'🇪🇺', GBP:'🇬🇧', JPY:'🇯🇵', CAD:'🇨🇦',
-    CHF:'🇨🇭', AUD:'🇦🇺', NZD:'🇳🇿', CNY:'🇨🇳', NGN:'🇳🇬',
-    XAU:'🥇', XAG:'🥈', BTC:'₿', ETH:'Ξ'
-  };
-  function flagFor(code){
-    const c = String(code || '').trim().toUpperCase();
-    return CURRENCY_FLAGS[c] || '🌐';
-  }
-
-  // 1. Inject currency flags inside every economic news event row (upcoming & historical)
-  function injectCalendarFlags(){
-    const calRoot = document.getElementById('calendar');
-    if (!calRoot) return;
-    const targets = calRoot.querySelectorAll('[data-currency], .cal-currency, .event-currency, .cal-event-ccy, .cal-row .ccy');
-    targets.forEach(el => {
-      if (el.closest('#calendarCurrencyFilters')) return;
-      if (el.dataset.efFlagInjected === '1') return;
-      const code = (el.dataset.currency || el.textContent || '').trim().toUpperCase().slice(0,3);
-      if (!CURRENCY_FLAGS[code]) return;
-      const span = document.createElement('span');
-      span.className = 'ef-cal-flag';
-      span.setAttribute('aria-hidden', 'true');
-      span.textContent = flagFor(code);
-      el.prepend(span);
-      el.dataset.efFlagInjected = '1';
-    });
-  }
-
-  // 2. Category inference for custom/searched instruments (no forced favourites)
-  function inferCategory(symbol){
-    const s = String(symbol || '').toUpperCase();
-    if (/^(XAU|XAG|XPT|XPD|GOLD|SILVER)/.test(s)) return 'Metals';
-    if (/^(US30|NAS100|SPX500|GER40|UK100|JPN225|USTEC|US500)/.test(s)) return 'Indices';
-    if (/(BTC|ETH|SOL|XRP|ADA|DOGE|LTC|BNB|AVAX)/.test(s)) return 'Crypto';
-    return 'Forex';
-  }
-  window.efInferInstrumentCategory = inferCategory;
-
-  // 3. Settings modal wiring & compact spec status sync
-  const settingsModal = document.getElementById('efSettingsModal');
-  const openBtn = document.getElementById('openSettingsBtn');
-  const closeBtn = document.getElementById('efCloseSettingsBtn');
-  const specBar = document.getElementById('efSpecStatusBar');
-
-  function openSettings(tabName){
-    if (!settingsModal) return;
-    settingsModal.classList.add('open');
-    if (tabName) switchSettingsTab(tabName);
-    renderMyInstruments();
-  }
-  function closeSettings(){
-    if (!settingsModal) return;
-    settingsModal.classList.remove('open');
-  }
-  function switchSettingsTab(tabName){
-    settingsModal.querySelectorAll('.ef-stab').forEach(b => b.classList.toggle('active', b.dataset.stab === tabName));
-    const map = { specs:'efStabSpecs', instruments:'efStabInstruments', risk:'efStabRisk', data:'efStabData' };
-    Object.entries(map).forEach(([k, id]) => {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('hidden', k !== tabName);
-    });
-  }
-
-  if (openBtn) openBtn.addEventListener('click', () => openSettings('specs'));
-  if (closeBtn) closeBtn.addEventListener('click', closeSettings);
-  if (specBar) {
-    specBar.addEventListener('click', () => openSettings('specs'));
-    specBar.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSettings('specs'); } });
-  }
-  if (settingsModal) {
-    settingsModal.addEventListener('click', e => { if (e.target === settingsModal) closeSettings(); });
-    settingsModal.querySelectorAll('.ef-stab').forEach(btn => {
-      btn.addEventListener('click', () => switchSettingsTab(btn.dataset.stab));
-    });
-  }
-
-  // Theme proxy & export
-  const themeProxy = document.getElementById('efThemeToggleProxy');
-  if (themeProxy) themeProxy.addEventListener('click', () => {
-    const t = document.getElementById('themeToggle');
-    if (t) t.click();
-  });
-  const exportBtn = document.getElementById('efExportStoreBtn');
-  if (exportBtn) exportBtn.addEventListener('click', () => {
-    const raw = localStorage.getItem('mt5ps_v1') || '{}';
-    const blob = new Blob([raw], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'el-fuego-mt5ps-backup.json';
-    a.click(); URL.revokeObjectURL(url);
-  });
-
-  // Render categorized My Instruments inside Settings
-  let activeCatFilter = 'All';
-  function renderMyInstruments(){
-    const listEl = document.getElementById('efMyInstrumentsList');
-    if (!listEl) return;
-    let st = {};
-    try { st = JSON.parse(localStorage.getItem('mt5ps_v1') || '{}'); } catch(_){}
-    const customs = Array.isArray(st.customPairs) ? st.customPairs : [];
-    const favs = Array.isArray(st.favorites) ? st.favorites : [];
-    const merged = new Map();
-    customs.forEach(item => {
-      const sym = typeof item === 'string' ? item : item.symbol;
-      if (!sym) return;
-      merged.set(sym, { symbol: sym, category: (item && item.category) || inferCategory(sym) });
-    });
-    favs.forEach(sym => {
-      if (!merged.has(sym)) merged.set(sym, { symbol: sym, category: inferCategory(sym) });
-    });
-    const rows = Array.from(merged.values()).filter(r => activeCatFilter === 'All' || r.category === activeCatFilter);
-    if (!rows.length) {
-      listEl.innerHTML = '<div class="note">No instruments in this category yet. Search in the picker to select temporarily or save explicitly.</div>';
-      return;
-    }
-    listEl.innerHTML = rows.map(r => `
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--ef-elevated);border:1px solid var(--ef-border);">
-        <div><strong class="ef-mono">${r.symbol}</strong> <span style="font-size:11px;color:var(--ef-gold);margin-left:6px;">${r.category}</span></div>
-        <button type="button" class="btn-ghost" data-ef-use-sym="${r.symbol}" style="padding:4px 9px;font-size:11px;">Use</button>
-      </div>
-    `).join('');
-    listEl.querySelectorAll('[data-ef-use-sym]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sym = btn.dataset.efUseSym;
-        const symInput = document.getElementById('symbol') || document.getElementById('pairSelect');
-        if (symInput) { symInput.value = sym; symInput.dispatchEvent(new Event('change', { bubbles: true })); }
-        closeSettings();
-      });
-    });
-  }
-  const catPills = document.getElementById('efCategoryFilterPills');
-  if (catPills) {
-    catPills.addEventListener('click', e => {
-      const btn = e.target.closest('.ef-cat-pill');
-      if (!btn) return;
-      activeCatFilter = btn.dataset.cat || 'All';
-      catPills.querySelectorAll('.ef-cat-pill').forEach(b => b.classList.toggle('active', b === btn));
-      renderMyInstruments();
-    });
-  }
-
-  // Sync compact specification status indicator
-  function syncSpecStatus(){
-    const dot = document.getElementById('efSpecDot');
-    const lbl = document.getElementById('efSpecStatusLabel');
-    if (!dot || !lbl) return;
-    const tickSize = Number((document.getElementById('tickSize') || {}).value);
-    const tickValue = Number((document.getElementById('tickValue') || {}).value);
-    const contractSize = Number((document.getElementById('contractSize') || {}).value);
-    dot.classList.remove('verified', 'invalid');
-    if (tickSize > 0 && tickValue > 0 && contractSize > 0) {
-      dot.classList.add('verified');
-      lbl.textContent = 'VERIFIED';
-    } else if (tickSize < 0 || tickValue < 0) {
-      dot.classList.add('invalid');
-      lbl.textContent = 'INVALID SPECIFICATION';
-    } else {
-      lbl.textContent = 'SPECIFICATION REQUIRED';
-    }
-  }
-
-  // Connectivity indicator sync
-  function syncConnDot(){
-    const dot = document.getElementById('statusDot');
-    if (!dot) return;
-    dot.classList.toggle('offline', !navigator.onLine);
-  }
-
-  window.addEventListener('online', syncConnDot);
-  window.addEventListener('offline', syncConnDot);
-  const obs = new MutationObserver(() => { injectCalendarFlags(); syncSpecStatus(); });
-  obs.observe(document.body, { childList: true, subtree: true });
-  document.addEventListener('DOMContentLoaded', () => {
-    injectCalendarFlags();
-    syncSpecStatus();
-    syncConnDot();
-  });
-  injectCalendarFlags();
-  syncSpecStatus();
-  syncConnDot();
-})();
-</script>
-
 </body>
 </html>
