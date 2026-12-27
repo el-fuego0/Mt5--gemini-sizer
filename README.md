@@ -79,3 +79,8 @@ Risk Check requires saved and valid broker specifications for the exact instrume
 - `CHANGELOG-V28-REDESIGN.txt` lists the redesign, preserved integrations and validation performed.
 - The calendar Worker and upstream provider may cache the source calendar. A user refresh does not guarantee that an upstream event's actual value has been published yet. The interface therefore keeps elapsed releases in `Awaiting Actual` until a meaningful actual value is present.
 - Risk Check uses only saved broker specifications for the exact instrument; inferred calculator defaults are not treated as broker verification.
+
+
+## v30 correction build
+
+This build applies the black/obsidian and champagne-gold visual correction, visible History navigation icon, compact account input sizing, static Settings specification editor with explicit instrument selection, Settings back navigation, and compact calendar currency/impact filters. Calendar rows use impact-coloured folder icons and country flags; past-week range selection was removed. The existing Biquote and economic-calendar Worker integrations and `mt5ps_v1` local storage contract are retained.

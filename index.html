@@ -964,6 +964,68 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
 .tele-sub{display:block;color:#D4AF37;font:600 9px var(--mono);margin-top:2px}
 
 .category-hint{margin-top:7px;padding:7px 9px;border:1px solid rgba(212,175,55,.16);border-radius:8px;background:rgba(212,175,55,.06);font-size:9px;color:var(--muted)}.category-hint b{color:#F3D27A}.custom-category-label{display:block;margin:10px 0 5px;color:#D4AF37;font-size:9px}.custom-category-select{min-height:38px!important;margin-bottom:9px;font-size:11px!important}
+
+/* v29 refinement: neutral obsidian/champagne UI, compact broker fields and calendar folders */
+:root{--bg:#09090B;--surface:#121215;--surface-2:#19191E;--surface-3:#202026;--line:rgba(255,255,255,.075);--line-strong:rgba(255,255,255,.13);--muted:#A1A1AA;--txt:#F4F4F5;--green:#D4AF37;--green-dim:#292313;--blue:#D4AF37;--amber:#D4AF37;--red:#E11D48;--red-dim:#32151d;--sans:"Manrope",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+body{background:#09090B;color:var(--txt);padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+.wrap{padding-bottom:30px}
+.brand-icon{background:transparent;border:0;padding:0;object-fit:contain}
+.status-pill{background:#121215;border-color:var(--line)}
+.status-dot{background:#10B981;box-shadow:none}.status-dot.offline{background:#D4AF37;box-shadow:none}
+.tab.active{color:#F3D27A;background:rgba(212,175,55,.09);box-shadow:none}
+.panel{background:#121215;border-color:var(--line);box-shadow:none;border-radius:13px}
+.panel-title svg{color:#D4AF37}
+.input-combo,input.ctrl,select.ctrl,.pill-box,.sl-distance-readout,.seg-bar,.risk-box{background:#19191E!important;border:1px solid rgba(255,255,255,.08)!important;color:#F4F4F5!important;border-radius:9px}
+.input-combo{min-height:48px;padding:0 12px}
+.input-combo input,.input-combo select{min-height:46px;font-size:15px}
+.input-combo:has(#balance){background:#19191E!important;border-color:rgba(255,255,255,.08)!important}
+.field label{font-size:10px;letter-spacing:.65px;color:#A1A1AA}
+input.ctrl,select.ctrl{min-height:44px;padding:10px 12px}
+input:focus,select:focus,.input-combo:focus-within{outline:none;border-color:rgba(212,175,55,.6)!important;box-shadow:0 0 0 2px rgba(212,175,55,.08)!important}
+button,select{transition:none!important;animation:none!important}
+.modal-sheet,.cal-detail-sheet{background:#141418!important;border:1px solid rgba(212,175,55,.18)!important;box-shadow:0 18px 50px #000b!important;animation:none!important}
+.modal-backdrop,.cal-detail-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.calendar-hero{background:#121215;border:1px solid var(--line);border-radius:13px}
+.calendar-kicker,.settings-eyebrow{color:#D4AF37}
+.calendar-day{background:#17171b;border:1px solid var(--line);border-radius:7px}
+.calendar-event,.calendar-event.event-live,.calendar-event.event-live-window,.calendar-event.event-awaiting,.calendar-event.event-result,.calendar-event.event-updated{border:0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 4px;margin:0}
+.calendar-event.event-live .cal-impact.high,.calendar-event.event-live-window .cal-impact.high{box-shadow:none}
+.cal-currency{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent!important;border:0!important;padding:0;min-width:42px;color:#F4F4F5}
+.cal-currency strong{font-size:11px;font-weight:900;letter-spacing:.3px;color:#F4F4F5}
+.cal-flag{font-size:17px;line-height:1}
+.cal-folder{width:22px;height:19px;fill:#9CA3AF;stroke:none}
+.cal-folder.impact-folder-high{fill:#E11D48}.cal-folder.impact-folder-medium{fill:#F97316}.cal-folder.impact-folder-low{fill:#EAB308}.cal-folder.impact-folder-holiday{fill:#9CA3AF}
+.cal-impact.high{background:#E11D48;box-shadow:none;animation:livePulse 1.35s steps(2,end) infinite}.cal-impact.medium{background:#F97316;box-shadow:none}.cal-impact.low{background:#EAB308;box-shadow:none}.cal-impact.holiday{background:#9CA3AF;box-shadow:none}
+.calendar-event.event-live .cal-impact.high,.calendar-event.event-live-window .cal-impact.high{animation:livePulse 1.35s steps(2,end) infinite}
+@keyframes livePulse{50%{opacity:.25}}
+.cal-info-btn{border:1px solid rgba(212,175,55,.22);background:#1d1a12;color:#F3D27A;border-radius:7px;padding:6px 9px;font:800 9px var(--sans);letter-spacing:.3px}
+.cal-insight{display:none!important}
+.cal-detail-backdrop{display:none;position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.78);align-items:flex-end;justify-content:center;padding:12px}
+.cal-detail-backdrop.open{display:flex}
+.cal-detail-sheet{width:min(540px,100%);max-height:82dvh;overflow:auto;border-radius:16px;padding:16px}
+.cal-detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-detail-head h2{font:800 19px var(--sans);margin:4px 0 0}
+.cal-detail-close{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#202026;color:#F4F4F5;font-size:24px}
+.cal-detail-sheet .cal-insight{display:block!important;border:0;background:transparent;padding:0;margin:0}
+.cal-detail-sheet .cal-insight p{font-size:12px;line-height:1.6;color:#D4D4D8;padding:9px 0;border-bottom:1px solid var(--line)}
+.cal-detail-sheet .cal-insight b{color:#F3D27A}
+.spec-instrument-select{padding:12px 0 8px}.spec-instrument-select select{width:100%}
+.settings-heading{align-items:flex-start}
+.settings-heading h1{color:#F4F4F5}
+@media(max-width:390px){.wrap{padding-left:12px;padding-right:12px}.input-combo{min-height:46px}.input-combo input,.input-combo select{min-height:44px}}
+
+/* v30 — final EL_FUEGO black / champagne system and structural corrections */
+:root{color-scheme:dark;--bg:#09090B;--surface:#121215;--surface-2:#18181D;--surface-3:#222228;--line:rgba(255,255,255,.075);--line-strong:rgba(212,175,55,.30);--muted:#A1A1AA;--txt:#F4F4F5;--green:#D4AF37;--green-dim:#282316;--red:#E11D48;--red-dim:#35151f;--amber:#F97316;--blue:#A1A1AA;--sans:"Manrope",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;padding:12px 13px 112px}.brand-icon{width:42px;height:42px;border-radius:11px;padding:0;background:#09090B;border:1px solid rgba(212,175,55,.24);object-fit:cover}.brand-tagline{color:#D4AF37;letter-spacing:1.8px}.status-pill{background:#121215;border-color:var(--line);color:#A1A1AA}.status-dot{background:#10B981}.topbar{margin-bottom:12px}.hero-card{background:#15140f!important;border:1px solid rgba(212,175,55,.20)!important;box-shadow:0 8px 22px #0005!important}.hero-card.is-error{background:#211318!important;border-color:#E11D4855!important}.hero-kicker,.panel-title{color:#D4D4D8}.hero-lots{color:#F3D27A!important}
+.tabs{position:fixed;z-index:900;left:50%;bottom:0;transform:translateX(-50%);width:min(540px,100%);grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(255,255,255,.09);border-radius:15px 15px 0 0;background:#121215}.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:5px 3px;color:#92929B;font-size:10px;font-weight:800;transition:none!important}.tab svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:1}.tab.active{background:transparent;color:#F3D27A;box-shadow:none}.tab.active svg{color:#D4AF37;filter:drop-shadow(0 0 5px rgba(212,175,55,.25))}.tab:not(.active) svg{color:#8A8A93}
+.panel{background:#121215!important;border:1px solid var(--line)!important;border-radius:13px;box-shadow:none!important;padding:12px}.grid-2{gap:9px}.field label{font-size:10px;letter-spacing:.35px;color:#A1A1AA;font-weight:750}.input-combo{min-height:44px!important;padding:0 10px!important;background:#18181D!important;border:1px solid rgba(255,255,255,.085)!important;border-radius:9px!important}.input-combo input,.input-combo select{min-height:42px!important;font-size:14px!important;font-weight:700!important}#balance{font-size:14px!important;font-weight:700!important;min-height:42px!important;letter-spacing:0!important}.account-grid #balance,.account-grid #riskMode{min-height:42px!important;font-size:14px!important}.account-grid .input-combo{min-height:44px!important;border-color:rgba(255,255,255,.085)!important}.input-combo:has(#balance){background:#18181D!important;border-color:rgba(255,255,255,.085)!important}input.ctrl,select.ctrl{background:#18181D!important;border:1px solid rgba(255,255,255,.085)!important;color:#F4F4F5!important;border-radius:9px!important;min-height:42px;padding:9px 11px}input:focus,select:focus,.input-combo:focus-within{outline:none!important;border-color:rgba(212,175,55,.55)!important;box-shadow:0 0 0 2px rgba(212,175,55,.07)!important}
+.seg-bar,.calc-mode-switch{background:#101014!important;border-color:var(--line)!important}.seg-btn.active,.calc-mode-btn.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.32)!important;color:#F3D27A!important;box-shadow:none!important}.primary-cta{background:#D4AF37!important;color:#17130a!important;border:1px solid #E7C65D!important;box-shadow:none!important}.btn-ghost,.quote-refresh,.cal-control,.cal-chip,.icon-btn{background:#18181D!important;border:1px solid var(--line)!important;color:#D4D4D8!important;box-shadow:none!important}.btn-ghost:hover,.quote-refresh:hover{border-color:rgba(212,175,55,.35)!important;color:#F3D27A!important}
+.modal-sheet,.cal-detail-sheet{background:#141418!important;border:1px solid rgba(212,175,55,.22)!important;color:#F4F4F5!important;box-shadow:0 18px 50px #000b!important;animation:none!important}.modal-backdrop,.cal-detail-backdrop{background:rgba(0,0,0,.82)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.modal-sheet input,.modal-sheet select,.cal-detail-sheet input,.cal-detail-sheet select{background:#1A1A20!important;border-color:var(--line)!important;color:#F4F4F5!important}.cal-detail-sheet .cal-insight p{color:#D4D4D8;border-bottom:1px solid var(--line)}.cal-detail-sheet .cal-insight b{color:#F3D27A}button,select,.modal-sheet,.cal-detail-sheet{transition:none!important;animation:none!important}
+.settings-heading{align-items:center!important}.settings-back{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#18181D;color:#D4D4D8;font:800 11px var(--sans)}.settings-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#specsDrawer .drawer-toggle{pointer-events:none;cursor:default}#specsDrawer .drawer-toggle .chev-rot{display:none}#specsDrawer .drawer-body{display:block!important}#specsDrawer .drawer-summary{margin-bottom:10px}.spec-instrument-select{padding:8px 0 12px}.spec-instrument-select select{width:100%;font-weight:800!important;border-color:rgba(212,175,55,.25)!important}#specsDrawer .panel-title:after{content:" · SELECT SYMBOL BELOW";font-size:8px;color:#D4AF37;letter-spacing:.55px}.spec-status{background:#151515!important;border-color:var(--line)!important}
+.calendar-hero{background:#121215!important;border:1px solid var(--line)!important;border-radius:12px}.calendar-kicker,.settings-eyebrow{color:#D4AF37!important}.calendar-controls{gap:6px;margin:9px 0}.cal-control{font-size:10px;padding:7px 9px}.cal-control.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.35)!important;color:#F3D27A!important}.calendar-filter-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:#18181D;color:#D4D4D8;text-align:left;font:800 10px var(--sans)}.calendar-filter-toggle>span:first-child{display:flex;align-items:center;gap:7px}.calendar-filter-toggle svg{width:17px;height:17px;fill:none;stroke:#D4AF37;stroke-width:1.8;stroke-linecap:round}.calendar-filter-toggle #calendarFilterSummary{font-size:8px;color:#A1A1AA;font-weight:600;text-align:right}.calendar-advanced-filters{padding:8px 9px 10px;margin:0 0 10px;background:#101014;border:1px solid var(--line);border-radius:9px}.cal-filter-label{font-size:9px;color:#A1A1AA;font-weight:800;letter-spacing:.65px;margin:5px 0}.cal-chip-row{gap:5px}.cal-chip{padding:6px 8px!important;font-size:9px!important}.cal-chip.active{background:#211d12!important;border-color:#6e5720!important;color:#F3D27A!important}.cal-chip.impact-high.active{background:#2a151b!important;border-color:#7b2638!important;color:#FB7185!important}.cal-chip.impact-medium.active{background:#2a1c12!important;border-color:#85410e!important;color:#FB923C!important}.cal-chip.impact-low.active{background:#28220f!important;border-color:#76600c!important;color:#FACC15!important}
+.calendar-day{background:#17171B!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}.calendar-event,.calendar-event.high-impact,.calendar-event.medium-impact,.calendar-event.event-live,.calendar-event.event-live-window,.calendar-event.event-awaiting,.calendar-event.event-result,.calendar-event.event-updated{border:0!important;border-bottom:1px solid rgba(255,255,255,.075)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 3px!important;margin:0!important}.cal-currency{display:flex;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;min-width:74px!important;padding:0!important;background:transparent!important;border:0!important}.cal-folder{width:17px!important;height:15px!important;flex:none;fill:#9CA3AF;stroke:none}.cal-folder.impact-folder-high{fill:#E11D48!important}.cal-folder.impact-folder-medium{fill:#F97316!important}.cal-folder.impact-folder-low{fill:#EAB308!important}.cal-folder.impact-folder-holiday{fill:#9CA3AF!important}.cal-flag{font-size:15px!important;line-height:1}.cal-currency strong{font-size:10px!important;font-weight:900!important;letter-spacing:.2px;color:#F4F4F5!important}.cal-event-title{color:#F4F4F5!important;font-weight:750}.cal-event-meta{gap:6px}.impact-label.impact-high{color:#FB7185!important}.impact-label.impact-medium{color:#FB923C!important}.impact-label.impact-low{color:#FACC15!important}.impact-label.impact-holiday{color:#9CA3AF!important}.cal-impact.high{background:#E11D48!important;box-shadow:none!important;animation:livePulse 1.4s steps(2,end) infinite!important}.cal-impact.medium{background:#F97316!important;box-shadow:none!important;animation:none!important}.cal-impact.low{background:#EAB308!important;box-shadow:none!important;animation:none!important}.cal-impact.holiday{background:#9CA3AF!important;box-shadow:none!important;animation:none!important}.event-state{animation:none!important}.cal-insight{display:none!important}.cal-info-btn{background:#1d1a12!important;border:1px solid rgba(212,175,55,.25)!important;color:#F3D27A!important;border-radius:7px;padding:6px 9px;font:800 9px var(--sans)}.cal-values{color:#A1A1AA}.cal-values b{color:#F4F4F5!important}.calendar-toolbar{margin-top:10px}
+@keyframes livePulse{50%{opacity:.24}}.brand-icon{position:relative;animation:brandSweep 7s ease-in-out infinite}.tab[data-tab="calc"] svg{animation:iconSweep 7s ease-in-out infinite}@keyframes brandSweep{0%,72%,100%{filter:none}80%{filter:brightness(1.45) drop-shadow(0 0 5px rgba(212,175,55,.42))}88%{filter:none}}@keyframes iconSweep{0%,72%,100%{filter:none}80%{filter:brightness(1.6) drop-shadow(0 0 6px rgba(212,175,55,.6))}88%{filter:none}}@media(prefers-reduced-motion:reduce){.brand-icon,.tab[data-tab="calc"] svg,.cal-impact.high{animation:none!important}}@media(max-width:390px){.wrap{padding-left:11px;padding-right:11px}.grid-2{gap:8px}.input-combo{min-height:44px!important}}
+
 </style>
 </head>
 <body>
@@ -1028,7 +1090,7 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
 
   <nav class="tabs" role="tablist" aria-label="Main navigation">
     <button class="tab active" data-tab="calc" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"/></svg><span>Calculator</span></button>
-    <button class="tab" data-tab="history" type="button" id="historyTabBtn" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7v5h5M5.5 12a7 7 0 1 0 2-5L4 10"/><path d="M12 8v4l3 2"/></svg><span>History</span></button>
+    <button class="tab" data-tab="history" type="button" id="historyTabBtn" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v12h14V8M9 12h6M9 16h6"/><path d="M3 6h18"/></svg><span>History</span></button>
     <button class="tab" data-tab="calendar" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/></svg><span>Calendar</span></button>
   </nav>
 
@@ -1228,7 +1290,7 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
   </section>
 
   <section id="specs" class="hidden settings-view">
-    <div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button class="btn-ghost" id="backToCalcBtn" type="button">Done</button></div>
+    <div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button class="settings-back" id="backToCalcBtn" type="button" aria-label="Return to Calculator" title="Return to Calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6M9 12h11"/></svg><span>Back</span></button></div>
     <div class="panel settings-theme-panel">
       <div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☀</span></button>
@@ -1242,6 +1304,11 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
         <span class="chev-rot">⌄</span>
       </button>
 
+      <div class="spec-instrument-select field">
+        <label for="specInstrumentSelect">INSTRUMENT BEING EDITED</label>
+        <select id="specInstrumentSelect" class="ctrl" aria-label="Choose instrument for broker specifications"></select>
+        <p class="note">Choose the exact pair, index or token first. The values below will be saved only for that symbol.</p>
+      </div>
       <div class="drawer-summary num" id="specSummary">
         <span>Tick Size: <b id="sumTickSize">—</b></span>
         <span>Tick Value: <b id="sumTickVal">—</b></span>
@@ -1301,7 +1368,7 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
       <div class="panel-head"><h2 class="panel-title">EVENT FILTERS</h2><span class="calendar-status" id="calendarCount">— events</span></div>
       <div class="calendar-controls" id="calendarRangeControls">
         <button type="button" class="cal-control active" data-range="today">Today</button>
-        <button type="button" class="cal-control" data-range="7days">7 Days</button>
+        <button type="button" class="cal-control" data-range="7days">Next 7 Days</button>
         <button type="button" class="cal-control" data-range="month" id="monthRangeBtn">Month / Week</button>
       </div>
       <div class="month-week-picker hidden" id="monthWeekPicker">
@@ -1314,6 +1381,8 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
         <div class="month-week-grid" id="calendarMonthGrid"></div>
         <div class="month-picker-foot" id="selectedWeekLabel">Select a week to view its economic releases.</div>
       </div>
+      <button type="button" class="calendar-filter-toggle" id="calendarFilterToggle" aria-expanded="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10m-7 7h4"/></svg> Currency &amp; impact filters</span><span id="calendarFilterSummary">All supported currencies · High / Medium / Low</span></button>
+      <div id="calendarAdvancedFilters" class="calendar-advanced-filters hidden">
       <div class="cal-filter-label">Impact</div>
       <div class="cal-chip-row" id="calendarImpactFilters">
         <button type="button" class="cal-chip impact-high active" data-impact="high">High</button>
@@ -1332,6 +1401,7 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
         <button type="button" class="cal-chip active" data-currency="NZD">NZD</button>
         <button type="button" class="cal-chip active" data-currency="CAD">CAD</button>
       </div>
+      </div>
       <div class="calendar-toolbar"><span class="calendar-status" id="calendarUpdated">Not loaded yet</span><button type="button" class="quote-refresh" id="refreshCalendarBtn">↻ Refresh</button></div>
       <div id="calendarEvents"><div class="cal-loading">Open Calendar to load upcoming economic events.</div></div>
       <div class="cal-credit">Calendar data by <a href="https://showmytrades.com/tools/economic-calendar" target="_blank" rel="noopener">ShowMyTrades</a></div>
@@ -1339,6 +1409,13 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
   </section>
 
 </main>
+
+<div class="cal-detail-backdrop" id="calDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="calDetailTitle">
+  <section class="cal-detail-sheet">
+    <div class="cal-detail-head"><div><span class="settings-eyebrow">EL_FUEGO · EVENT BRIEF</span><h2 id="calDetailTitle">Event details</h2></div><button type="button" class="cal-detail-close" id="closeCalDetail" aria-label="Close event details">×</button></div>
+    <div id="calDetailBody"></div>
+  </section>
+</div>
 
 <!-- Centered Search & Instrument Picker -->
 <div class="modal-backdrop" id="pickerBackdrop">
@@ -1743,6 +1820,7 @@ function localDateKey(date){return `${date.getFullYear()}-${String(date.getMonth
 function calendarWeekBounds(start){const end=addCalendarDays(start,7);return {startMs:Date.UTC(start.getFullYear(),start.getMonth(),start.getDate())-3600000,endMs:Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-3600001};}
 function activeCalendarCurrencies(){return [...document.querySelectorAll('#calendarCurrencyFilters [data-currency].active')].map(b=>b.dataset.currency)}
 function activeCalendarImpacts(){return [...document.querySelectorAll('#calendarImpactFilters [data-impact].active')].map(b=>b.dataset.impact)}
+function updateCalendarFilterSummary(){const currencies=activeCalendarCurrencies(),impacts=activeCalendarImpacts();const c=currencies.length===CALENDAR_CURRENCIES.length?'All currencies':currencies.join(', ');const i=impacts.length===4?'All impacts':impacts.map(x=>x==='medium'?'Moderate':x[0].toUpperCase()+x.slice(1)).join(', ');const node=$('calendarFilterSummary');if(node)node.textContent=`${c} · ${i}`;}
 function calendarTime(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Number(ts)*1000))}
 function calendarDate(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(ts)*1000))}
 function safeText(v){return escapeHTML(v==null||v===''?'—':String(v))}
@@ -1868,6 +1946,7 @@ function renderMonthWeekPicker(){
     renderEconomicCalendar();
   }));
 }
+function calendarFlag(currency){const flags={USD:'🇺🇸',EUR:'🇪🇺',GBP:'🇬🇧',JPY:'🇯🇵',CHF:'🇨🇭',AUD:'🇦🇺',NZD:'🇳🇿',CAD:'🇨🇦',CNY:'🇨🇳'};return flags[String(currency||'').toUpperCase()]||'🌐';}
 function renderEconomicCalendar(){
   const currencies=activeCalendarCurrencies(), impacts=activeCalendarImpacts();
   const now=Date.now();
@@ -1881,7 +1960,7 @@ function renderEconomicCalendar(){
   if(calendarRange==='week')({startMs,endMs}=calendarWeekBounds(selectedWeekStart));
   const rows=calendarEvents.filter(e=>{
     const ts=Number(e.ts)*1000;
-    return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=Math.max(startMs,now-6*3600000)&&ts<=endMs;
+    return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=startMs&&ts<=endMs;
   }).sort((a,b)=>Number(a.ts)-Number(b.ts));
   $('calendarCount').textContent=`${rows.length} events`;
   if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another week, adjust the filters or refresh the calendar.</div>';return;}
@@ -1889,7 +1968,8 @@ function renderEconomicCalendar(){
   rows.forEach((ev,idx)=>{
     const day=calendarDate(ev.ts);
     if(day!==lastDay){html+=`<div class="calendar-day"><strong>${safeText(day)}</strong><span>${safeText(calendarTime(ev.ts))} WAT onwards</span></div>`;lastDay=day;}
-    const impact=String(ev.impact||'low').toLowerCase();
+    const rawImpact=String(ev.impact||'low').toLowerCase();
+    const impact=/holiday|bank holiday/.test(rawImpact)?'holiday':rawImpact;
     const eventTs=Number(ev.ts)*1000, elapsed=now-eventTs;
     const providerStatus=String(ev.status||'').toLowerCase();
     const providerLive=/live|active|in.progress|ongoing|current/.test(providerStatus);
@@ -1907,7 +1987,7 @@ function renderEconomicCalendar(){
     const mappedText=mappedSymbols.length?mappedSymbols.join(' · '):'No confidently mapped instruments in your saved or built-in symbol list.';
     const comparison=insight.released?`<p><b>Release:</b> ${safeText(insight.details)}</p>`:`<p><b>Before release:</b> ${safeText(insight.details)}</p>`;
     const insightMarkup=`<div class="cal-insight" id="calInsight${idx}"><p><b>What it measures:</b> ${safeText(insight.measure)}</p><p><b>Why it matters:</b> ${safeText(insight.why)}</p>${comparison}<p><b>Higher:</b> ${safeText(insight.higher)}</p><p><b>Lower:</b> ${safeText(insight.lower)}</p><p><b>In line:</b> ${safeText(insight.good)}</p><p><b>Selected instrument:</b> ${safeText(instrumentNote)}</p><p><b>Instruments that may react:</b> ${safeText(mappedText)}</p><p class="note">These are conditional relationships, not guaranteed trade directions. Check revisions, central-bank context and market positioning.</p></div>`;
-    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}">${safeText(ev.currency)}</div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MEDIUM IMPACT':impact.toUpperCase()}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-controls="calInsight${idx}">INFO</button></div>${insightMarkup}</div></article>`;
+    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><span class="cal-flag">${calendarFlag(ev.currency)}</span><strong>${safeText(ev.currency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MODERATE IMPACT':impact==='low'?'LOW IMPACT':'HOLIDAY'}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-label="Read ${safeText(ev.title)} explanation">ⓘ DETAILS</button></div>${insightMarkup}</div></article>`;
   });
   $('calendarEvents').innerHTML=html;
   $('calendarEvents').querySelectorAll('[data-cal-info]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1957,8 +2037,11 @@ function moveCalendarMonth(delta){
 }
 $('prevCalendarMonth').addEventListener('click',()=>moveCalendarMonth(-1));
 $('nextCalendarMonth').addEventListener('click',()=>moveCalendarMonth(1));
-document.querySelectorAll('#calendarImpactFilters [data-impact],#calendarCurrencyFilters [data-currency]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('active');renderEconomicCalendar();}));
+document.querySelectorAll('#calendarImpactFilters [data-impact],#calendarCurrencyFilters [data-currency]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('active');updateCalendarFilterSummary();renderEconomicCalendar();}));
+updateCalendarFilterSummary();
 $('refreshCalendarBtn').addEventListener('click',()=>loadEconomicCalendar(true));
+const calendarFilterToggle=$('calendarFilterToggle');
+if(calendarFilterToggle)calendarFilterToggle.addEventListener('click',()=>{const panel=$('calendarAdvancedFilters');const open=panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);calendarFilterToggle.setAttribute('aria-expanded',String(open));});
 // Refresh the calendar every 15 minutes while the app is open.
 setInterval(()=>{if(document.visibilityState==='visible'&&calendarLoaded)loadEconomicCalendar(true);},900000);
 
@@ -2560,7 +2643,7 @@ $('instrumentSearch').oninput = e => {
   searchBiquoteLibrary(q);
 };
 
-$('riskMode').onchange = () => { updateRiskLabel(); runCalculation(true); };
+$('riskMode').onchange = () => { persistAccountProfile(); updateRiskLabel(); runCalculation(true); };
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
 $('currency').onchange = () => { updateRiskLabel(); runCalculation(true); };
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
@@ -2898,8 +2981,39 @@ updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
 refreshBiquoteQuote();
+// v29: instrument-scoped broker specification editor and readable calendar detail sheet.
+function populateSpecInstrumentSelect(){
+  const sel=$('specInstrumentSelect'); if(!sel) return;
+  const list=[...new Set([...getCycleList(),...Object.keys(store.specs||{})])].sort();
+  const current=sym();
+  sel.innerHTML=list.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('');
+  if(list.includes(current)) sel.value=current;
+}
+$('specInstrumentSelect').addEventListener('change',e=>{
+  selectInstrument(e.target.value,false);
+  populateSpecInstrumentSelect();
+  toggleDrawer(true);
+});
+const originalRenderSpecs=renderSpecs;
+renderSpecs=function(){originalRenderSpecs();populateSpecInstrumentSelect();};
+const originalShowTab=showTab;
+showTab=function(t){originalShowTab(t);if(t==='specs')populateSpecInstrumentSelect();};
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-cal-info]');
+  if(btn){
+    const insight=btn.closest('.calendar-event')?.querySelector('.cal-insight');
+    if(insight){$('calDetailTitle').textContent=btn.closest('.calendar-event')?.querySelector('.cal-event-title')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}
+  }
+});
+function closeCalendarDetail(){$('calDetailBackdrop').classList.remove('open');}
+$('closeCalDetail').addEventListener('click',closeCalendarDetail);
+$('calDetailBackdrop').addEventListener('click',e=>{if(e.target===$('calDetailBackdrop'))closeCalendarDetail();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail();});
+// Restore the user's last risk input method from the existing persisted account profile.
+if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
+
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=27').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=30').catch(() => {});
 }
 
 
