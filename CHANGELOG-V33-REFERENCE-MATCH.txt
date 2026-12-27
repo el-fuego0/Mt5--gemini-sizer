@@ -1,0 +1,13 @@
+EL_FUEGO Position Size Calculator — v33 Reference Match & Calendar Overlap Fix
+
+- Remodelled the Economic Calendar event-row grid to match the supplied reference screenshot:
+  - Column 1: Time and status pill (56px, scaling cleanly down to 44px on 320px viewports).
+  - Column 2: Impact folder icon + currency code on row 1, country flag centered on row 2 (56px, scaling cleanly to 44px). Eliminates JPY and all currency-code overlap with the event title on mobile widths (320px, 360px, 375px, 390px, 430px).
+  - Column 3: Event title, impact badge, Previous/Forecast/Actual values, and compact info button.
+- Preserved all existing EL_FUEGO branding, colour palette, calculation engine, Biquote price-feed integration, economic-calendar Worker, API endpoints, broker specifications, localStorage keys, trade history, and PWA offline support.
+- Bumped service worker cache key to mt5-position-sizer-v33-reference-match.
+
+Checks completed:
+- HTML duplicate ID audit.
+- File integrity verification across all project files.
+- ZIP archive creation and extraction integrity test.
