@@ -1,0 +1,21 @@
+EL_FUEGO Position Size Calculator — v33 Screenshot-Driven Frontend Reconstruction
+
+What changed in the Economic Calendar frontend:
+- Reconstructed the calendar header, event filters bar, range pills (Today / Next 7 Days / Month / Week), collapsible Currency & impact filters bar, toolbar with timestamp and Refresh pill, and event row cards to match the reference screenshot.
+- Enforced a strict 3-column CSS grid (time | currency+flag | content) across all screen sizes, including narrow mobile widths (320px, 360px, 375px, 390px, 430px), so currency codes (JPY, USD, GBP, EUR, AUD, CAD, CHF, NZD) never overlap or displace long event titles.
+- Styled the orange folder icon + currency code + centered flag column, orange MODERATE IMPACT badge, PREV/FCST/ACT inline metrics, and golden-outlined info button (i).
+
+What changed in the Calculator frontend:
+- Refined dark-gold surface palette, borders, segmented order-type toggle (Market Order / Limit Order), and results card hierarchy to align with the calculator reference screenshot while preserving existing header, logo, slogan, and connected status.
+
+Existing functionality & integrations preserved:
+- All lot-size and position-size calculation formulas.
+- Broker specifications, instrument metadata, and custom instruments.
+- Account data, saved settings, and trade history storage keys.
+- Existing Market/Limit live-price behavior and manual limit price protection.
+- Existing Biquote price-feed API, Cloudflare Worker, and economic-calendar Worker.
+- PWA manifest and service worker (cache key bumped to v33).
+
+Verification note:
+- Browser-based visual screenshot verification could not be executed in this sandbox because headless Chromium/Playwright/Node are not installed.
+- Static HTML/CSS/ZIP integrity checks were executed and passed.
