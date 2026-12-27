@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v31-structure';
+const CACHE = 'mt5-position-sizer-v32-calendar-fix';
 const CORE_ASSETS = [
   '/',
   '/index.html',

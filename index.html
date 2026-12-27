@@ -1062,6 +1062,14 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
 .cal-detail-sheet{padding:18px!important}.cal-detail-head h2{line-height:1.25}.cal-detail-sheet .cal-insight{display:block!important}.cal-detail-sheet .cal-insight p{font-size:12px;line-height:1.65;padding:10px 0}
 @media(max-width:370px){.trade-pills{gap:7px!important}.trade-pills .pill-box{padding:8px!important}.account-grid{gap:7px!important}.price-mode-row.compact-order-mode .price-mode-btn{min-width:58px}}
 
+/* Calendar row geometry: reserve a real currency column so JPY/flags never overlap event text. */
+.calendar-event{grid-template-columns:54px 74px minmax(0,1fr)!important;column-gap:8px!important}
+.cal-currency{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important}
+.cal-event-content{min-width:0!important;width:100%!important;overflow-wrap:anywhere}
+.cal-event-title{min-width:0;overflow-wrap:anywhere}
+@media(max-width:390px){.calendar-event{grid-template-columns:48px 72px minmax(0,1fr)!important;column-gap:7px!important}}
+@media(max-width:370px){.calendar-event{grid-template-columns:44px 68px minmax(0,1fr)!important;column-gap:6px!important}.cal-folder{width:16px!important}.cal-currency{gap:3px!important}.cal-flag{font-size:14px!important}.cal-currency strong{font-size:9px!important}}
+
 </style>
 </head>
 <body>
@@ -2027,10 +2035,7 @@ function renderEconomicCalendar(){
     html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><span class="cal-flag">${calendarFlag(ev.currency)}</span><strong>${safeText(ev.currency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MODERATE IMPACT':impact==='low'?'LOW IMPACT':'HOLIDAY'}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-label="Read ${safeText(ev.title)} explanation">ⓘ</button></div>${insightMarkup}</div></article>`;
   });
   $('calendarEvents').innerHTML=html;
-  $('calendarEvents').querySelectorAll('[data-cal-info]').forEach(btn=>btn.addEventListener('click',()=>{
-    const insight=btn.closest('.calendar-event')?.querySelector('.cal-insight');
-    if(insight){$('calDetailTitle').textContent=btn.closest('.calendar-event')?.querySelector('.cal-event-title')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}
-  }));
+  // Calendar detail buttons use the single delegated document listener below.
 }
 async function loadEconomicCalendar(force=false){
   const box=$('calendarEvents');
@@ -3056,7 +3061,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=31').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
 }
 
 
