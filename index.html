@@ -1026,6 +1026,42 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
 .calendar-day{background:#17171B!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}.calendar-event,.calendar-event.high-impact,.calendar-event.medium-impact,.calendar-event.event-live,.calendar-event.event-live-window,.calendar-event.event-awaiting,.calendar-event.event-result,.calendar-event.event-updated{border:0!important;border-bottom:1px solid rgba(255,255,255,.075)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 3px!important;margin:0!important}.cal-currency{display:flex;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;min-width:74px!important;padding:0!important;background:transparent!important;border:0!important}.cal-folder{width:17px!important;height:15px!important;flex:none;fill:#9CA3AF;stroke:none}.cal-folder.impact-folder-high{fill:#E11D48!important}.cal-folder.impact-folder-medium{fill:#F97316!important}.cal-folder.impact-folder-low{fill:#EAB308!important}.cal-folder.impact-folder-holiday{fill:#9CA3AF!important}.cal-flag{font-size:15px!important;line-height:1}.cal-currency strong{font-size:10px!important;font-weight:900!important;letter-spacing:.2px;color:#F4F4F5!important}.cal-event-title{color:#F4F4F5!important;font-weight:750}.cal-event-meta{gap:6px}.impact-label.impact-high{color:#FB7185!important}.impact-label.impact-medium{color:#FB923C!important}.impact-label.impact-low{color:#FACC15!important}.impact-label.impact-holiday{color:#9CA3AF!important}.cal-impact.high{background:#E11D48!important;box-shadow:none!important;animation:livePulse 1.4s steps(2,end) infinite!important}.cal-impact.medium{background:#F97316!important;box-shadow:none!important;animation:none!important}.cal-impact.low{background:#EAB308!important;box-shadow:none!important;animation:none!important}.cal-impact.holiday{background:#9CA3AF!important;box-shadow:none!important;animation:none!important}.event-state{animation:none!important}.cal-insight{display:none!important}.cal-info-btn{background:#1d1a12!important;border:1px solid rgba(212,175,55,.25)!important;color:#F3D27A!important;border-radius:7px;padding:6px 9px;font:800 9px var(--sans)}.cal-values{color:#A1A1AA}.cal-values b{color:#F4F4F5!important}.calendar-toolbar{margin-top:10px}
 @keyframes livePulse{50%{opacity:.24}}.brand-icon{position:relative;animation:brandSweep 7s ease-in-out infinite}.tab[data-tab="calc"] svg{animation:iconSweep 7s ease-in-out infinite}@keyframes brandSweep{0%,72%,100%{filter:none}80%{filter:brightness(1.45) drop-shadow(0 0 5px rgba(212,175,55,.42))}88%{filter:none}}@keyframes iconSweep{0%,72%,100%{filter:none}80%{filter:brightness(1.6) drop-shadow(0 0 6px rgba(212,175,55,.6))}88%{filter:none}}@media(prefers-reduced-motion:reduce){.brand-icon,.tab[data-tab="calc"] svg,.cal-impact.high{animation:none!important}}@media(max-width:390px){.wrap{padding-left:11px;padding-right:11px}.grid-2{gap:8px}.input-combo{min-height:44px!important}}
 
+
+/* v31 structural refurbishment: retain established EL_FUEGO visual identity */
+#positionSizeContent{display:flex;flex-direction:column;gap:10px}
+#positionSizeContent>.panel{margin:0!important}
+.instrument-panel{padding:11px 12px!important}
+.instrument-panel .instrument-stage{margin:2px 0 8px!important;min-height:54px}
+.instrument-panel .instrument-center{min-width:0;flex:1}
+.instrument-panel .spec-status{width:100%;margin-top:4px}
+.instrument-panel .panel-head{margin-bottom:7px}
+.account-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:end}
+.account-grid>.field{min-width:0}
+.account-grid .input-combo,#riskMode{width:100%;min-width:0;box-sizing:border-box}
+#balance{width:100%;min-width:0}
+.trade-pills{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important}
+.trade-pills .pill-box{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:9px 10px!important}
+.trade-pills .pill-tag{font-size:9px!important;line-height:1.25}
+.trade-pills .pill-box input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.entry-input-wrap{display:flex;align-items:center;gap:5px;min-width:0;width:100%}
+.entry-input-wrap input{flex:1;min-width:0}
+.entry-refresh{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:7px;background:var(--surface-3);color:var(--green);font-size:18px;line-height:1}
+.price-mode-row.compact-order-mode{display:flex!important;align-items:center;justify-content:flex-end;gap:5px;margin:0 0 8px!important;padding:0!important;background:transparent!important;border:0!important}
+.order-mode-label{margin-right:auto;font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--muted)}
+.price-mode-row.compact-order-mode .price-mode-btn{min-width:66px;padding:6px 9px!important;font-size:9px!important;border-radius:7px!important}
+#quoteStrip{display:none!important}
+.rr-readout{grid-column:1/-1}
+#positionSizeContent>.panel:nth-of-type(2) .panel-head{margin-bottom:8px}
+.tab[data-tab="history"] svg{width:25px;height:25px;stroke-width:1.9;filter:drop-shadow(0 1px 1px #000)}
+.tab[data-tab="history"].active svg{filter:drop-shadow(0 0 5px rgba(212,175,55,.32))}
+.calendar-event.event-live,.calendar-event.event-live-window,.calendar-event.event-awaiting,.calendar-event.event-result,.calendar-event.event-updated{border:0!important;border-bottom:1px solid rgba(255,255,255,.075)!important;background:transparent!important;box-shadow:none!important}
+.cal-impact.high,.cal-impact.medium,.cal-impact.low,.cal-impact.holiday{animation:none!important;box-shadow:none!important}
+.cal-event-title .cal-impact{display:none!important}
+.cal-folder.impact-folder-high{fill:#E11D48!important}.cal-folder.impact-folder-medium{fill:#F97316!important}.cal-folder.impact-folder-low{fill:#EAB308!important}.cal-folder.impact-folder-holiday{fill:#9CA3AF!important}
+.cal-info-btn{min-width:30px;min-height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px!important;font-weight:800!important}
+.cal-detail-sheet{padding:18px!important}.cal-detail-head h2{line-height:1.25}.cal-detail-sheet .cal-insight{display:block!important}.cal-detail-sheet .cal-insight p{font-size:12px;line-height:1.65;padding:10px 0}
+@media(max-width:370px){.trade-pills{gap:7px!important}.trade-pills .pill-box{padding:8px!important}.account-grid{gap:7px!important}.price-mode-row.compact-order-mode .price-mode-btn{min-width:58px}}
+
 </style>
 </head>
 <body>
@@ -1090,7 +1126,7 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
 
   <nav class="tabs" role="tablist" aria-label="Main navigation">
     <button class="tab active" data-tab="calc" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"/></svg><span>Calculator</span></button>
-    <button class="tab" data-tab="history" type="button" id="historyTabBtn" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v12h14V8M9 12h6M9 16h6"/><path d="M3 6h18"/></svg><span>History</span></button>
+    <button class="tab" data-tab="history" type="button" id="historyTabBtn" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 1 1 3.5 13"/><path d="M3.2 4.8v4.4h4.4"/><path d="M12 7.2v5.1l3.4 2"/></svg><span>History</span></button>
     <button class="tab" data-tab="calendar" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/></svg><span>Calendar</span></button>
   </nav>
 
@@ -1100,6 +1136,18 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
       <button type="button" class="calc-mode-btn" data-calc-mode="risk" role="tab" aria-selected="false">Risk Check</button>
     </div>
     <div id="positionSizeContent">
+    <div class="panel instrument-panel" id="instrumentPanel">
+      <div class="panel-head"><h2 class="panel-title">INSTRUMENT</h2><span class="account-status" id="instrumentSpecMini">BROKER SPECS</span></div>
+      <div class="instrument-stage">
+        <button class="nav-arrow" id="prevInst" type="button" aria-label="Previous instrument">‹</button>
+        <button class="instrument-center" id="openPicker" type="button">
+          <span class="instrument-sym"><span id="selectedSymbol">XAUUSD</span> <span id="tempBadge" class="temp-tag hidden">ONE-TIME</span> <span style="font-size:12px;color:var(--muted);font-weight:600">⌄</span></span>
+          <span class="instrument-desc" id="selectedGroup">Gold Spot vs USD · Tap to search</span>
+        </button>
+        <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
+      </div>
+      <button class="spec-status missing" id="specStatusBtn" type="button" aria-label="Open broker specification settings"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span class="spec-status-arrow">›</span></button>
+    </div>
     <div class="panel">
       <div class="panel-head">
         <h2 class="panel-title">
@@ -1123,16 +1171,19 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
         </div>
 
         <div class="field">
-          <label for="riskMode">RISK INPUT MODE</label>
-          <select id="riskMode" data-select-title="Risk input method">
-            <option value="percent">Percentage (%)</option>
-            <option value="cash">Cash Amount</option>
-          </select>
+          <label for="risk">RISK AMOUNT</label>
+          <div class="input-combo risk-entry-combo">
+            <input id="risk" class="num" type="number" min="0.00000001" step="any" value="1" aria-label="Risk amount">
+            <select id="riskMode" data-select-title="Risk input method" aria-label="Risk input mode">
+              <option value="percent">%</option>
+              <option value="cash">Cash</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <div class="field">
-        <label id="riskLabel">Risk Selector</label>
+        <label id="riskLabel">RISK PRESETS</label>
         <div class="seg-bar" id="presetBar">
           <button class="seg-btn num" data-risk="0.25" type="button">0.25%</button>
           <button class="seg-btn num" data-risk="0.5" type="button">0.50%</button>
@@ -1142,11 +1193,8 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
         </div>
 
         <div class="risk-readout">
-          <div class="risk-box">
-            <input id="risk" class="num" type="number" min="0.00000001" step="any" value="1">
-            <span id="riskUnitBadge">%</span>
-          </div>
           <span class="risk-eq num" id="riskEquivalent">$50.00 USD</span>
+          <span id="riskUnitBadge" class="hidden">%</span>
         </div>
       </div>
       <details class="risk-alert-disclosure">
@@ -1171,15 +1219,7 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
         </div>
       </div>
 
-      <div class="instrument-stage">
-        <button class="nav-arrow" id="prevInst" type="button" aria-label="Previous instrument">‹</button>
-        <button class="instrument-center" id="openPicker" type="button">
-          <span class="instrument-sym"><span id="selectedSymbol">XAUUSD</span> <span id="tempBadge" class="temp-tag hidden">ONE-TIME</span> <span style="font-size:12px;color:var(--muted);font-weight:600">⌄</span></span>
-          <span class="instrument-desc" id="selectedGroup">Gold Spot vs USD · Tap to search</span>
-        </button>
-        <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
-      </div>
-      <button class="spec-status missing" id="specStatusBtn" type="button" aria-label="Open broker specification settings"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span class="spec-status-arrow">›</span></button>
+
 
       <select id="symbol" class="hidden" aria-hidden="true">
         <optgroup label="Metals">
@@ -1213,10 +1253,16 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
       </select>
 
 
-      <div class="price-mode-row" aria-label="Entry pricing mode">
-        <button type="button" class="price-mode-btn active" id="marketModeBtn">MARKET · BIQUOTE</button>
-        <button type="button" class="price-mode-btn" id="limitModeBtn">LIMIT · MANUAL</button>
-      </div>
+      <div class="price-mode-row compact-order-mode" aria-label="Entry order type"><span class="order-mode-label">ORDER TYPE</span><div class="pill-box long" id="dirPill">
+          <span class="pill-tag">Direction:</span>
+          <button type="button" class="dir-toggle" id="dirToggleBtn">BUY / LONG</button>
+          <select id="direction" class="hidden" aria-hidden="true">
+            <option value="long">Buy / Long</option>
+            <option value="short">Sell / Short</option>
+          </select>
+        </div>
+
+        <button type="button" class="price-mode-btn active" id="marketModeBtn">MARKET</button><button type="button" class="price-mode-btn" id="limitModeBtn">LIMIT</button></div>
       <div class="quote-strip" id="quoteStrip">
         <div class="quote-topline"><strong>Market reference · Biquote</strong><span class="quote-status" id="quoteStatus">Connecting…</span></div>
         <div class="quote-pair">
@@ -1227,18 +1273,9 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
         <strong id="quoteHeadline" class="hidden">Waiting for Biquote price…</strong>
       </div>
       <div class="trade-pills">
-        <div class="pill-box long" id="dirPill">
-          <span class="pill-tag">Direction:</span>
-          <button type="button" class="dir-toggle" id="dirToggleBtn">BUY / LONG</button>
-          <select id="direction" class="hidden" aria-hidden="true">
-            <option value="long">Buy / Long</option>
-            <option value="short">Sell / Short</option>
-          </select>
-        </div>
-
         <div class="pill-box">
           <span class="pill-tag" id="entryLabelTag">Entry Price:</span>
-          <input id="entry" class="num" type="number" step="any" placeholder="Market or limit entry price">
+          <span class="entry-input-wrap"><input id="entry" class="num" type="number" step="any" placeholder="Market price"><button type="button" class="entry-refresh" id="entryRefreshBtn" aria-label="Refresh market price" title="Refresh market price">↻</button></span>
         </div>
 
         <div class="pill-box sl-box">
@@ -1925,7 +1962,7 @@ function renderMonthWeekPicker(){
   for(let w=0;w<6;w++){
     const weekStart=addCalendarDays(gridStart,w*7);
     const weekEnd=addCalendarDays(weekStart,6);
-    const disabled=localDateKey(weekEnd)<todayKey||localDateKey(weekStart)>localDateKey(maxDate);
+    const disabled=localDateKey(weekStart)<localDateKey(mondayStart(new Date()))||localDateKey(weekStart)>localDateKey(mondayStart(maxDate));
     const active=localDateKey(weekStart)===localDateKey(selectedWeekStart);
     html+=`<button type="button" class="month-week-row ${active?'active':''}" data-week-start="${localDateKey(weekStart)}" ${disabled?'disabled':''} aria-pressed="${active}">`;
     for(let d=0;d<7;d++){
@@ -1957,7 +1994,7 @@ function renderEconomicCalendar(){
   }
   let startMs=now-6*3600000,endMs=now+86400000;
   if(calendarRange==='7days')endMs=now+7*86400000;
-  if(calendarRange==='week')({startMs,endMs}=calendarWeekBounds(selectedWeekStart));
+  if(calendarRange==='week'){({startMs,endMs}=calendarWeekBounds(selectedWeekStart));const todayStart=new Date();todayStart.setHours(0,0,0,0);startMs=Math.max(startMs,todayStart.getTime());}
   const rows=calendarEvents.filter(e=>{
     const ts=Number(e.ts)*1000;
     return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=startMs&&ts<=endMs;
@@ -1987,15 +2024,12 @@ function renderEconomicCalendar(){
     const mappedText=mappedSymbols.length?mappedSymbols.join(' · '):'No confidently mapped instruments in your saved or built-in symbol list.';
     const comparison=insight.released?`<p><b>Release:</b> ${safeText(insight.details)}</p>`:`<p><b>Before release:</b> ${safeText(insight.details)}</p>`;
     const insightMarkup=`<div class="cal-insight" id="calInsight${idx}"><p><b>What it measures:</b> ${safeText(insight.measure)}</p><p><b>Why it matters:</b> ${safeText(insight.why)}</p>${comparison}<p><b>Higher:</b> ${safeText(insight.higher)}</p><p><b>Lower:</b> ${safeText(insight.lower)}</p><p><b>In line:</b> ${safeText(insight.good)}</p><p><b>Selected instrument:</b> ${safeText(instrumentNote)}</p><p><b>Instruments that may react:</b> ${safeText(mappedText)}</p><p class="note">These are conditional relationships, not guaranteed trade directions. Check revisions, central-bank context and market positioning.</p></div>`;
-    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><span class="cal-flag">${calendarFlag(ev.currency)}</span><strong>${safeText(ev.currency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MODERATE IMPACT':impact==='low'?'LOW IMPACT':'HOLIDAY'}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-label="Read ${safeText(ev.title)} explanation">ⓘ DETAILS</button></div>${insightMarkup}</div></article>`;
+    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><span class="cal-flag">${calendarFlag(ev.currency)}</span><strong>${safeText(ev.currency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MODERATE IMPACT':impact==='low'?'LOW IMPACT':'HOLIDAY'}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-label="Read ${safeText(ev.title)} explanation">ⓘ</button></div>${insightMarkup}</div></article>`;
   });
   $('calendarEvents').innerHTML=html;
   $('calendarEvents').querySelectorAll('[data-cal-info]').forEach(btn=>btn.addEventListener('click',()=>{
-    const panel=$(`calInsight${btn.dataset.calInfo}`);
-    const open=!panel.classList.contains('open');
-    panel.classList.toggle('open',open);
-    btn.setAttribute('aria-expanded',String(open));
-    btn.textContent=open?'CLOSE':'INFO';
+    const insight=btn.closest('.calendar-event')?.querySelector('.cal-insight');
+    if(insight){$('calDetailTitle').textContent=btn.closest('.calendar-event')?.querySelector('.cal-event-title')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}
   }));
 }
 async function loadEconomicCalendar(force=false){
@@ -2053,7 +2087,8 @@ function escapeHTML(value) {
 
 function updateHistoryBadge() {
   const count = (store.history || []).length;
-  $('historyTabBtn').textContent = count ? `History (${count})` : 'History';
+  const label = $('historyTabBtn').querySelector('span');
+  if (label) label.textContent = count ? `History (${count})` : 'History';
 }
 
 function updateRiskLabel() {
@@ -2981,6 +3016,14 @@ updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
 refreshBiquoteQuote();
+
+// v31: compact entry workflow; Biquote remains active in the background.
+$('entryRefreshBtn').addEventListener('click',()=>{if(entryMode==='market'){const b=$('refreshQuoteBtn');if(b)b.click();}else{refreshBiquoteQuote();}});
+function syncEntryModeLabel(){const market=$('marketModeBtn').classList.contains('active');$('entry').placeholder=market?'Market price':'Enter limit price';$('entryLabelTag').textContent=market?'Market Entry Price:':'Limit Entry Price:';}
+$('marketModeBtn').addEventListener('click',()=>setTimeout(syncEntryModeLabel,0));
+$('limitModeBtn').addEventListener('click',()=>setTimeout(syncEntryModeLabel,0));
+syncEntryModeLabel();
+
 // v29: instrument-scoped broker specification editor and readable calendar detail sheet.
 function populateSpecInstrumentSelect(){
   const sel=$('specInstrumentSelect'); if(!sel) return;
@@ -3013,7 +3056,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=30').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=31').catch(() => {});
 }
 
 
