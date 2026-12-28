@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v34-refinement';
+const CACHE = 'mt5-position-sizer-v36-theme-instrument-risk';
 const CORE_ASSETS = [
   '/',
   '/index.html',

@@ -1337,6 +1337,88 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #positionSizeContent #calculate{margin-top:12px;}
 #positionSizeContent .quote-strip{display:none!important;}
 @media(max-width:360px){#positionSizeContent .b-instrument-line{grid-template-columns:100px minmax(0,1fr);gap:6px;}#positionSizeContent .b-quick button{padding:0 9px;font-size:10px;}#positionSizeContent .b-fields{column-gap:9px;row-gap:10px;}#positionSizeContent .b-input-combo input{padding:0 9px;font-size:14px;}}
+
+/* v36 visual consistency: one token system for both themes */
+:root{--ef-accent:#D4AF37;--ef-accent-soft:rgba(212,175,55,.12);--ef-control:#18181D;--ef-control-border:#34343C;--ef-text:#F4F4F5;--ef-muted:#A1A1AA;--ef-overlay:#141418;}
+:root[data-theme="light"]{--ef-accent:#9A7418;--ef-accent-soft:#F5EEDB;--ef-control:#FFFFFF;--ef-control-border:#D9DEE5;--ef-text:#202A35;--ef-muted:#667384;--ef-overlay:#FFFFFF;--bg:#F3F5F7;--surface:#FFFFFF;--surface-2:#F6F7F9;--surface-3:#ECEFF2;--line:#D9DEE5;--line-strong:#C7CFD8;--muted:#667384;--txt:#202A35;--green:#9A7418;--green-dim:#F5EEDB;--amber:#9A7418;}
+:root[data-theme="dark"]{--bg:#09090B;--surface:#121215;--surface-2:#18181D;--surface-3:#202027;--line:#303038;--line-strong:#41414B;--muted:#A1A1AA;--txt:#F4F4F5;--green:#D4AF37;--green-dim:rgba(212,175,55,.12);--amber:#D4AF37;}
+body{background:var(--bg)!important;color:var(--txt)!important;}
+button,input,select,textarea{accent-color:var(--ef-accent);}
+input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo:focus-within{outline:none!important;border-color:var(--ef-accent)!important;box-shadow:0 0 0 2px var(--ef-accent-soft)!important;}
+.panel,.modal-sheet,.cal-detail-sheet,.picker-sheet,.calendar-hero,.calendar-advanced-filters{color:var(--txt);}
+#positionSizeContent .b-input-combo,#positionSizeContent .b-symbol-select,#positionSizeContent .b-quick{background:var(--ef-control)!important;border-color:var(--ef-control-border)!important;color:var(--ef-text)!important;}
+#positionSizeContent .b-input-combo input,#positionSizeContent .b-input-combo select{color:var(--ef-text)!important;}
+#positionSizeContent .b-input-combo select{border-left:0!important;max-width:110px;padding:0 10px 0 6px;color:var(--ef-accent)!important;font-weight:750;}
+#positionSizeContent .b-quick{border:0!important;background:transparent!important;gap:6px;overflow-x:auto;}
+#positionSizeContent .b-quick button{height:auto;min-height:38px;padding:0 10px;border:1px solid var(--ef-control-border)!important;border-radius:8px;background:var(--ef-control)!important;color:var(--ef-muted)!important;font-size:10px;}
+#positionSizeContent .b-quick button.active{border-color:var(--ef-accent)!important;background:var(--ef-accent-soft)!important;color:var(--ef-accent)!important;}
+#positionSizeContent .b-symbol-select{min-height:44px;padding:8px 28px 8px 11px;font-size:14px;}
+#positionSizeContent .b-symbol-select small,#positionSizeContent .b-spec-mini{display:none!important;}
+#positionSizeContent .b-instrument-line{grid-template-columns:minmax(112px,.72fr) minmax(0,2.3fr);gap:8px;}
+#positionSizeContent .b-label-row{margin-bottom:6px;}
+#positionSizeContent .b-spec-status{padding-top:5px;font-size:10px;}
+#positionSizeContent .b-risk-presets,#positionSizeContent #customRiskBtn{display:none!important;}
+#positionSizeContent .b-risk-equivalent{font-size:9px;min-height:11px;}
+#positionSizeContent .b-currency-label{float:right;font-size:8px;letter-spacing:.07em;color:var(--ef-muted);}
+#positionSizeContent .b-balance-combo select{max-width:58px!important;min-width:52px;border-left:0!important;padding:0 4px!important;font-size:10px!important;background:transparent!important;color:var(--ef-muted)!important;}
+#positionSizeContent .b-risk-field{position:relative;}
+#positionSizeContent .b-risk-history{position:absolute;z-index:30;left:0;right:0;top:100%;margin-top:4px;padding:7px;display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--ef-control-border);border-radius:9px;background:var(--ef-overlay);box-shadow:0 10px 28px #0003;}
+#positionSizeContent .b-risk-history.hidden{display:none!important;}
+#positionSizeContent .b-risk-history button{padding:6px 9px;border:1px solid var(--ef-control-border);border-radius:7px;background:var(--ef-control);color:var(--ef-text);font-size:10px;font-weight:700;}
+#positionSizeContent .b-risk-history button:active{border-color:var(--ef-accent);color:var(--ef-accent);}
+:root[data-theme="light"] .tabs{background:rgba(255,255,255,.97)!important;border-top-color:#D9DEE5!important;box-shadow:0 -8px 24px rgba(25,38,52,.08)!important;}
+:root[data-theme="light"] .tab{color:#718092!important;}
+:root[data-theme="light"] .tab.active{color:#8A6717!important;}
+:root[data-theme="light"] .tab.active svg{color:#9A7418!important;filter:none!important;}
+:root[data-theme="light"] .calendar-day{background:transparent!important;color:var(--txt)!important;border-bottom-color:var(--line)!important;}
+:root[data-theme="light"] .calendar-event{background:transparent!important;border-bottom-color:var(--line)!important;}
+:root[data-theme="light"] .calendar-event .cal-event-title,:root[data-theme="light"] .calendar-event .cal-currency strong{color:var(--txt)!important;}
+:root[data-theme="light"] .calendar-event.event-live .cal-event-title,:root[data-theme="light"] .calendar-event.event-live-window .cal-event-title{color:#806018!important;}
+:root[data-theme="light"] .cal-info-btn{background:transparent!important;color:#806018!important;border-color:transparent!important;}
+:root[data-theme="light"] .cal-control,:root[data-theme="light"] .cal-chip,:root[data-theme="light"] .calendar-filter-toggle{background:#F6F7F9!important;color:#536273!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .cal-control.active,:root[data-theme="light"] .cal-chip.active{background:#F5EEDB!important;color:#806018!important;border-color:#DCCB9D!important;}
+:root[data-theme="light"] .modal-sheet,:root[data-theme="light"] .cal-detail-sheet,:root[data-theme="light"] .instrument-option,:root[data-theme="light"] .bq-result{background:#FFFFFF!important;color:#202A35!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .instrument-option small,:root[data-theme="light"] .bq-result small{color:#667384!important;}
+:root[data-theme="light"] .instrument-option.selected{background:#F5EEDB!important;border-color:#DCCB9D!important;color:#6F5418!important;}
+:root[data-theme="light"] .modal-sheet input,:root[data-theme="light"] .modal-sheet select,:root[data-theme="light"] .cal-detail-sheet input,:root[data-theme="light"] .cal-detail-sheet select{background:#F6F7F9!important;color:#202A35!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .calendar-hero{background:#FFFFFF!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .calendar-kicker,:root[data-theme="light"] .settings-eyebrow{color:#8A6717!important;}
+:root[data-theme="light"] .cal-expanded-values{border-top-color:#D9DEE5!important;}
+:root[data-theme="light"] .cal-expanded-values strong{color:#202A35!important;}
+:root[data-theme="light"] .b-spec-status{color:var(--muted)!important;}
+:root[data-theme="light"] .b-spec-status.verified .spec-status-dot{background:#9A7418!important;}
+:root[data-theme="light"] .hero-card{color:#202A35;}
+:root[data-theme="light"] .hero-card .hero-kicker,:root[data-theme="light"] .hero-card .tele-label{color:#667384!important;}
+:root[data-theme="light"] .hero-card .tele-val{color:#202A35!important;}
+@media(max-width:390px){#positionSizeContent .b-instrument-line{grid-template-columns:minmax(104px,.72fr) minmax(0,2fr);gap:6px;}#positionSizeContent .b-quick button{padding:0 8px;font-size:9px;}#positionSizeContent .b-fields{column-gap:9px;row-gap:9px;}#positionSizeContent .b-input-combo{min-height:44px;}#positionSizeContent .b-input-combo input,#positionSizeContent .b-input-combo select{height:42px;font-size:13px!important;}}
+
+
+:root[data-theme="light"] .modal-backdrop,:root[data-theme="light"] .cal-detail-backdrop{background:rgba(30,42,54,.34)!important;}
+:root[data-theme="light"] .modal-sheet,:root[data-theme="light"] .cal-detail-sheet,:root[data-theme="light"] #specsDrawer,:root[data-theme="light"] .settings-view .panel{background:#FFFFFF!important;color:#202A35!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .drawer-toggle,:root[data-theme="light"] .drawer-body,:root[data-theme="light"] .spec-instrument-select,:root[data-theme="light"] .spec-instrument-select .ctrl{background:#FFFFFF!important;color:#202A35!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .modal-sheet button,:root[data-theme="light"] .cal-detail-sheet button,:root[data-theme="light"] .instrument-option button{color:inherit;}
+:root[data-theme="light"] .month-week-row{background:#F6F7F9!important;border-color:#D9DEE5!important;color:#526174!important;}
+:root[data-theme="light"] .month-week-row.active{background:#F5EEDB!important;border-color:#DCCB9D!important;color:#806018!important;}
+:root[data-theme="light"] .month-day.outside{color:#AAB3BE!important;}
+:root[data-theme="light"] .calendar-filter-toggle #calendarFilterSummary,:root[data-theme="light"] .calendar-status,:root[data-theme="light"] .calendar-sub{color:#667384!important;}
+:root[data-theme="light"] .cal-empty,:root[data-theme="light"] .cal-loading,:root[data-theme="light"] .calendar-stale-note{color:#667384!important;}
+:root[data-theme="light"] .settings-heading h1,:root[data-theme="light"] .settings-heading p,:root[data-theme="light"] .panel-title{color:#202A35!important;}
+:root[data-theme="light"] .btn-ghost,:root[data-theme="light"] .icon-btn,:root[data-theme="light"] .settings-back{background:#F6F7F9!important;color:#526174!important;border-color:#D9DEE5!important;}
+:root[data-theme="light"] .primary-cta{background:#9A7418!important;color:#FFFFFF!important;border-color:#9A7418!important;}
+:root[data-theme="light"] .b-risk-history{background:#FFFFFF!important;border-color:#D9DEE5!important;box-shadow:0 10px 28px rgba(25,38,52,.14)!important;}
+:root[data-theme="light"] .b-risk-history button{background:#F6F7F9!important;border-color:#D9DEE5!important;color:#202A35!important;}
+
+
+:root[data-theme="dark"] .instrument-option.selected{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.58)!important;color:#F3D27A!important;}
+:root[data-theme="dark"] .cal-control.active,:root[data-theme="dark"] .cal-chip.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.42)!important;color:#F3D27A!important;}
+:root[data-theme="dark"] .calc-mode-btn.active,:root[data-theme="dark"] .seg-btn.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.42)!important;color:#F3D27A!important;}
+:root[data-theme="dark"] .modal-sheet,:root[data-theme="dark"] .cal-detail-sheet,:root[data-theme="dark"] .picker-sheet{background:#141418!important;color:#F4F4F5!important;border-color:#39343A!important;}
+:root[data-theme="dark"] .modal-sheet input,:root[data-theme="dark"] .modal-sheet select,:root[data-theme="dark"] .cal-detail-sheet input,:root[data-theme="dark"] .cal-detail-sheet select{background:#1B1B21!important;color:#F4F4F5!important;border-color:#34343C!important;}
+:root[data-theme="dark"] .calendar-filter-toggle,:root[data-theme="dark"] .calendar-advanced-filters{background:#151519!important;border-color:#303038!important;color:#D4D4D8!important;}
+:root[data-theme="dark"] .quick-instruments button.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.45)!important;color:#F3D27A!important;}
+:root[data-theme="dark"] .month-week-row.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.45)!important;color:#F3D27A!important;}
+:root[data-theme="dark"] .input-combo,:root[data-theme="dark"] input.ctrl,:root[data-theme="dark"] select.ctrl{background:#18181D!important;color:#F4F4F5!important;border-color:#34343C!important;}
+
 </style>
 </head>
 <body>
@@ -1373,18 +1455,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </div>
 <div id="positionSizeContent"><div class="b-screen">
 <div class="b-instrument-block">
-<div class="b-label-row"><span class="b-label">INSTRUMENT</span><span class="b-spec-mini" id="instrumentSpecMini">BROKER SPECS</span></div>
+<div class="b-label-row"><span class="b-label">INSTRUMENT</span></div>
 <div class="b-instrument-line">
-<button aria-label="Choose instrument" class="b-symbol-select" id="openPicker" type="button"><span id="selectedSymbol">XAUUSD</span><span class="temp-tag hidden" id="tempBadge">ONE-TIME</span><span class="b-chevron">⌄</span><small id="selectedGroup">Gold Spot vs USD</small></button>
-<div aria-label="Quick instruments" class="b-quick" id="quickInstruments">
-<button data-quick-symbol="BTCUSD" type="button">BTCUSD</button><button data-quick-symbol="EURUSD" type="button">EURUSD</button><button data-quick-symbol="GBPUSD" type="button">GBPUSD</button><button data-quick-symbol="USDCAD" type="button">USDCAD</button>
-</div>
+<button aria-label="Choose instrument" class="b-symbol-select" id="openPicker" type="button"><span id="selectedSymbol">XAUUSD</span><span class="b-chevron">⌄</span><small id="selectedGroup" class="hidden">Gold Spot vs USD</small></button>
+<div aria-label="Recently used instruments" class="b-quick" id="quickInstruments"></div>
 </div>
 <button class="b-spec-status" id="specStatusBtn" type="button"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span>›</span></button>
 </div>
 <div class="b-fields">
-<div class="b-field"><label for="balance">ACCOUNT BALANCE</label><div class="b-input-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><select data-compact="1" data-select-title="Account currency" id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
-<div class="b-field"><label for="risk">RISK</label><div class="b-input-combo"><input class="num" id="risk" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" id="riskMode"><option value="percent">%</option><option value="cash">Cash</option></select></div><div class="b-risk-presets" id="presetBar"><button class="active" data-risk="1" type="button">1%</button><button data-risk="0.25" type="button">0.25%</button><button data-risk="0.5" type="button">0.5%</button><button data-risk="2" type="button">2%</button><button id="customRiskBtn" type="button">Custom</button></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
+<div class="b-field"><label for="balance">ACCOUNT BALANCE <span class="b-currency-label">CURRENCY</span></label><div class="b-input-combo b-balance-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><select aria-label="Account currency" data-compact="1" data-select-title="Account currency" id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
+<div class="b-field b-risk-field"><label for="risk">RISK</label><div class="b-input-combo"><input class="num" id="risk" autocomplete="off" inputmode="decimal" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" data-compact="1" data-select-title="Risk input mode" id="riskMode"><option value="percent">Percent</option><option value="cash">Amount</option></select></div><div class="b-risk-history hidden" id="riskHistory" role="listbox" aria-label="Previously used risk values"></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
 <div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
 <div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
 <div class="b-field b-field-wide"><label for="tp">TAKE PROFIT <span>OPTIONAL</span></label><div class="b-input-combo"><input class="num" id="tp" placeholder="Target price (optional)" step="any" type="number"/><span class="b-rr" id="rrBadge">Enter TP + SL</span></div></div>
@@ -2109,7 +2189,7 @@ function renderMonthWeekPicker(){
     const [y,m,d]=btn.dataset.weekStart.split('-').map(Number);
     selectedWeekStart=new Date(y,m-1,d);
     calendarRange='week';
-    document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x.dataset.range==='month'));
+    document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x.dataset.range==='week'));
     renderMonthWeekPicker();
     renderEconomicCalendar();
   }));
@@ -2141,7 +2221,12 @@ function renderEconomicCalendar(){
     return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=startMs&&ts<=endMs;
   }).sort((a,b)=>Number(a.ts)-Number(b.ts));
   $('calendarCount').textContent=`${rows.length} events`;
-  if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching releases in this period. Try another week or adjust the filters.</div>';return;}
+  if(!rows.length){
+    const requestedStart=calendarRange==='week'?calendarWeekBounds(selectedWeekStart).startMs:calendarRange==='7days'?now-6*3600000:now-6*3600000;
+    const requestedEnd=calendarRange==='week'?calendarWeekBounds(selectedWeekStart).endMs:now+7*86400000;
+    const historicalOnly=requestedEnd<now-6*3600000;
+    $('calendarEvents').innerHTML=`<div class="cal-empty">${historicalOnly?'Historical releases are not available from the connected calendar feed. It provides only the previous six hours and the next 30 days.':'No matching releases in this period. Try another week or adjust the filters.'}</div>`;return;
+  }
   let html='',lastDay='';
   rows.forEach((ev,idx)=>{
     const day=calendarDate(ev.ts);
@@ -2210,7 +2295,7 @@ function moveCalendarMonth(delta){
   }
   renderMonthWeekPicker();
   calendarRange='week';
-  document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x.dataset.range==='month'));
+  document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x.dataset.range==='week'));
   renderEconomicCalendar();
 }
 $('prevCalendarMonth').addEventListener('click',()=>moveCalendarMonth(-1));
@@ -2247,7 +2332,7 @@ function updateRiskLabel() {
 
   $('riskEquivalent').textContent = mode === 'cash'
     ? `${pctVal.toFixed(2)}% of balance`
-    : `$${cashVal.toFixed(2)} ${cur}`;
+    : `${cashVal.toFixed(2)} ${cur}`;
 
   $('teleTarget').textContent = `${cashVal.toFixed(2)} ${cur}`;
   $('teleTargetPct').textContent = `${pctVal.toFixed(2)}% of balance`;
@@ -2394,8 +2479,9 @@ function refreshFavorites() {
   const saveBtn = $('favoriteBtn');
   if (saveBtn) saveBtn.classList.add('hidden');
   $('deleteActiveCustomBtn').classList.toggle('hidden', !isCustomSaved);
-  $('tempBadge').classList.toggle('hidden', isSavedInLibrary(cur));
+  const badge=$('tempBadge'); if(badge) badge.classList.add('hidden');
   updateSelectedLabel();
+  refreshQuickInstruments();
 }
 
 function updateSelectedLabel() {
@@ -2403,16 +2489,14 @@ function updateSelectedLabel() {
   const cat = CATALOG[curSym];
   $('selectedSymbol').textContent = curSym;
   document.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.classList.toggle('active',btn.dataset.quickSymbol===curSym));
-  const opt = [...$('symbol').options].find(o => o.value === curSym);
-  if (opt) {
-    const parts = opt.textContent.split('—');
-    $('selectedGroup').textContent = parts[1] ? parts[1].trim() : (cat?.name || 'Instrument');
-  } else if (cat) {
-    $('selectedGroup').textContent = isSavedInLibrary(curSym) ? cat.name : `${cat.name}`;
-  } else {
-    const knownKind = classifyInstrumentForImpact(curSym);
-    $('selectedGroup').textContent = knownKind === 'unknown' ? 'Unclassified Symbol · Category not inferred' : `${knownKind.charAt(0).toUpperCase()+knownKind.slice(1)} · ${isSavedInLibrary(curSym) ? 'Saved' : 'One-time use'}`;
-  }
+  const group=$('selectedGroup');
+  if(group) group.textContent='';
+}
+function refreshQuickInstruments(){
+  const host=$('quickInstruments'); if(!host) return;
+  const recent=[...new Set([sym(),...(store.recentSymbols||[]).filter(Boolean)])].slice(0,5);
+  host.innerHTML=recent.map(symbol=>`<button type="button" data-quick-symbol="${escapeHTML(symbol)}" class="${symbol===sym()?'active':''}">${escapeHTML(symbol)}</button>`).join('');
+  host.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.addEventListener('click',()=>selectInstrument(btn.dataset.quickSymbol,false)));
 }
 
 function instrumentGroup(pair) {
@@ -2466,31 +2550,27 @@ $('brandHomeBtn').addEventListener('click',()=>{showTab('calc');setCalcMode('siz
 $('footerYear').textContent=String(new Date().getFullYear());
 document.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.addEventListener('click',()=>{selectInstrument(btn.dataset.quickSymbol,false);document.querySelectorAll('[data-quick-symbol]').forEach(x=>x.classList.toggle('active',x===btn));}));
 
-document.querySelectorAll('[data-risk]').forEach(b => b.onclick = () => {
-  $('risk').value = b.dataset.risk;
-  document.querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  updateRiskLabel();
-  runCalculation(true);
-});
-$('customRiskBtn').onclick = () => {
-  document.querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
-  $('customRiskBtn').classList.add('active');
-  $('risk').focus();
-  $('risk').select();
-};
-$('risk').oninput = () => {
-  const val = String(+$('risk').value);
-  let matched = false;
-  document.querySelectorAll('[data-risk]').forEach(b => {
-    const isMatch = String(+b.dataset.risk) === val && $('riskMode').value === 'percent';
-    b.classList.toggle('active', isMatch);
-    if (isMatch) matched = true;
-  });
-  $('customRiskBtn').classList.toggle('active', !matched);
-  updateRiskLabel();
-  runCalculation(true);
-};
+// Manual risk entry with a compact history of values used on this device.
+const RISK_HISTORY_KEY='mt5ps_recent_risk_values_v1';
+function readRiskHistory(){try{const v=JSON.parse(localStorage.getItem(RISK_HISTORY_KEY)||'{}');return Array.isArray(v[$('riskMode').value])?v[$('riskMode').value]:[]}catch(_){return [];}}
+function renderRiskHistory(){
+  const box=$('riskHistory'); if(!box)return;
+  const mode=$('riskMode').value,unit=mode==='percent'?'%':` ${$('currency').value}`;
+  const values=readRiskHistory().filter(v=>Number.isFinite(Number(v))&&Number(v)>0).slice(0,6);
+  box.innerHTML=values.length?values.map(v=>`<button type="button" role="option" data-risk-history="${escapeHTML(String(v))}">${escapeHTML(String(v))}${unit}</button>`).join(''):'<span class="risk-history-empty">Previous values appear here as you use them.</span>';
+  box.querySelectorAll('[data-risk-history]').forEach(btn=>btn.addEventListener('click',()=>{ $('risk').value=btn.dataset.riskHistory; box.classList.add('hidden'); updateRiskLabel();runCalculation(true);persistAccountProfile();}));
+}
+function saveRiskHistory(){
+  const value=Number($('risk').value); if(!Number.isFinite(value)||value<=0)return;
+  let all={};try{all=JSON.parse(localStorage.getItem(RISK_HISTORY_KEY)||'{}')||{};}catch(_){}
+  const mode=$('riskMode').value;all[mode]=[String(value),...(Array.isArray(all[mode])?all[mode].filter(v=>String(v)!==String(value)):[])].slice(0,6);
+  try{localStorage.setItem(RISK_HISTORY_KEY,JSON.stringify(all));}catch(_){}
+}
+$('risk').onfocus=()=>{renderRiskHistory();$('riskHistory').classList.remove('hidden');};
+$('risk').onblur=()=>{setTimeout(()=>{$('riskHistory')?.classList.add('hidden');},160);saveRiskHistory();};
+$('risk').oninput=()=>{updateRiskLabel();runCalculation(true);};
+$('risk').onchange=()=>{saveRiskHistory();persistAccountProfile();};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.b-risk-field'))$('riskHistory')?.classList.add('hidden');});
 
 $('dirToggleBtn').onclick = () => {
   const next = $('direction').value === 'long' ? 'short' : 'long';
@@ -2576,6 +2656,10 @@ function renderPicker(query = '') {
     : [];
 
   let html = '';
+  if(!q){
+    const recent=[...new Set([sym(),...(store.recentSymbols||[]).filter(Boolean)])].slice(0,8);
+    if(recent.length) html += '<div class="picker-group">RECENTLY USED</div><div class="instrument-grid">' + recent.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div style="min-width:0"><strong>${escapeHTML(symbol)}</strong><small>${escapeHTML(instrumentGroup(symbol))}</small></div></button>`).join('') + '</div>';
+  }
 
   if (catalogMatches.length) {
     html += `<div class="picker-group">Matching Instruments</div><div class="instrument-grid">` + catalogMatches.map(([k, v]) => `
@@ -2732,6 +2816,8 @@ function selectInstrument(v, persistCustom = false, category = '') {
   if(pickerTarget==='risk'){ $('riskCheckSymbol').value=clean; $('riskCheckSpecState').textContent=store.specs?.[clean]?'Saved · validate on check':'Not saved'; pickerTarget='calculator'; return; }
   pickerTarget='calculator';
   activeSymbol = clean;
+  store.recentSymbols=[clean,...(store.recentSymbols||[]).filter(x=>x!==clean)].slice(0,8);
+  save();
 
   if (persistCustom) {
     saveSymbolToLibrary(clean, true, category);
@@ -2743,6 +2829,7 @@ function selectInstrument(v, persistCustom = false, category = '') {
   loadSpec();
   applyAutoDefaultsForSymbol(clean);
   refreshFavorites();
+  refreshQuickInstruments();
 
   manualEntryOverride = false;
   $('entry').value = '';
@@ -2767,7 +2854,7 @@ $('instrumentSearch').oninput = e => {
   searchBiquoteLibrary(q);
 };
 
-$('riskMode').onchange = () => { persistAccountProfile(); updateRiskLabel(); runCalculation(true); };
+$('riskMode').onchange = () => { $('riskHistory')?.classList.add('hidden'); persistAccountProfile(); updateRiskLabel(); runCalculation(true); };
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
 $('currency').onchange = () => { updateRiskLabel(); runCalculation(true); };
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
@@ -3157,7 +3244,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=34').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
 }
 
 
