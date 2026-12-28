@@ -666,12 +666,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* Light theme — coordinated surfaces, text, controls, calendar and modals */
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#f1f4f8;--surface:#ffffff;--surface-2:#f4f7fa;--surface-3:#e8eef4;
-  --line:#d8e0e8;--line-strong:#b8c6d4;--muted:#657487;--txt:#182433;
-  --green:#087f5b;--green-dim:#dff4eb;--red:#c73545;--red-dim:#fae7e9;
-  --amber:#9a6200;--blue:#2563a6;
+  --bg:#f5f3ed;--surface:#fffefa;--surface-2:#f4f1e9;--surface-3:#ebe6d9;
+  --line:#ded8c9;--line-strong:#c8bea9;--muted:#716d62;--txt:#26241f;
+  --green:#287a5d;--green-dim:#e3f0e8;--red:#b83b49;--red-dim:#f7e7e8;
+  --amber:#94701e;--blue:#94701e;
 }
-:root[data-theme="light"] body{background:radial-gradient(circle at 50% -10%,#dce9f5 0%,transparent 48%),var(--bg);color:var(--txt)}
+:root[data-theme="light"] body{background:var(--bg);color:var(--txt)}
 :root[data-theme="light"] .status-pill{background:#fff;color:#526174}
 :root[data-theme="light"] .brand-icon{box-shadow:0 4px 12px #20354a22}
 :root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#e1f4eb,#f5fbf8);border-color:#a8d8c4}
@@ -686,7 +686,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 :root[data-theme="light"] .panel-title{color:#314257}
 :root[data-theme="light"] .input-combo,:root[data-theme="light"] input.ctrl,:root[data-theme="light"] .pill-box,:root[data-theme="light"] .sl-distance-readout,:root[data-theme="light"] .seg-bar,:root[data-theme="light"] .risk-box{background:#f5f8fb;border-color:#d5dfe8;color:#182433}
 :root[data-theme="light"] input,:root[data-theme="light"] select{color:#182433}
-:root[data-theme="light"] .input-combo:has(#balance){background:#eaf1f7;border-color:#b7c8d8}
+:root[data-theme="light"] .input-combo:has(#balance){background:#f4f1e9;border-color:#ded8c9}
 :root[data-theme="light"] .seg-btn{color:#657487}
 :root[data-theme="light"] .seg-btn.active{background:#dff4eb;border-color:#9bd2bc;color:#087f5b}
 :root[data-theme="light"] .instrument-stage{background:linear-gradient(180deg,#e8eff6,#f6f9fc);border-color:#d1dce6}
@@ -706,7 +706,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 :root[data-theme="light"] .calendar-kicker,:root[data-theme="light"] .calendar-sub{color:#617287}
 :root[data-theme="light"] .cal-control,:root[data-theme="light"] .cal-chip{background:#f5f8fb;border-color:#d5dfe8;color:#526174}
 :root[data-theme="light"] .cal-control.active{background:#e0f3eb;color:#087f5b;border-color:#a7d7c3}
-:root[data-theme="light"] .cal-chip.active{background:#e4f1f8;color:#244f70;border-color:#aac6d8}
+:root[data-theme="light"] .cal-chip.active{background:#f2ead5;color:#6f5518;border-color:#d6c18d}
 :root[data-theme="light"] .cal-chip.impact-high.active{background:#fbe7e9;color:#b83242;border-color:#e2aab1}
 :root[data-theme="light"] .cal-chip.impact-medium.active{background:#fff3dd;color:#8c5a00;border-color:#e7c98f}
 :root[data-theme="light"] .calendar-day{background:#edf2f7;border-color:#d6e0e9;color:#33465b}
@@ -1214,6 +1214,40 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 :root[data-theme="light"] .switch-track{background:#DCE2E8;border-color:#C8D1DA}:root[data-theme="light"] .switch-track i{background:#fff}
 :root[data-theme="light"] .switch-control input:checked+.switch-track{background:#F3E7C4;border-color:#CBAA59}:root[data-theme="light"] .switch-control input:checked+.switch-track i{background:#A57A16}
 
+
+/* v34 refinement: eliminate excess UI, align controls, restore disclosures */
+#specsDrawer .drawer-toggle{pointer-events:auto!important;cursor:pointer!important;width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left}
+#specsDrawer .drawer-toggle .chev-rot{display:inline-block!important;transition:transform .18s ease}
+#specsDrawer.drawer-open .drawer-toggle .chev-rot{transform:rotate(180deg)}
+#specsDrawer .drawer-body{display:block!important}
+#specsDrawer .drawer-body.hidden{display:none!important}
+#specsDrawer .drawer-summary{margin-bottom:0}
+.entry-mode-hint{display:none!important}
+#currency{background:transparent!important;color:var(--txt)!important;border:0!important;box-shadow:none!important;accent-color:var(--amber)!important}
+.input-combo:has(#balance){background:var(--surface-2)!important;border-color:var(--line-strong)!important}
+.account-grid .input-combo{background:var(--surface-2)!important}
+.account-guidance{display:none!important}
+#positionSizeContent{gap:8px!important}
+#positionSizeContent>.panel{padding:10px!important;border-radius:11px!important}
+#positionSizeContent .panel-head{margin-bottom:6px!important}
+.instrument-panel{padding:9px 10px!important}
+.trade-pills{gap:7px!important}
+.trade-pills .pill-box{padding:8px!important}
+.risk-symbol-control{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:7px;align-items:center}
+#riskCheckSymbol{cursor:pointer}
+:root[data-theme="light"] .input-combo,:root[data-theme="light"] input.ctrl,:root[data-theme="light"] select.ctrl,:root[data-theme="light"] .btn-ghost,:root[data-theme="light"] .icon-btn{background:#fffefa!important;color:#26241f!important;border-color:#ded8c9!important;box-shadow:none!important}
+:root[data-theme="light"] .input-combo:has(#balance){background:#f4f1e9!important}
+:root[data-theme="light"] .input-combo select{background:transparent!important;color:#26241f!important}
+:root[data-theme="light"] .tab.active,:root[data-theme="light"] .seg-btn.active,:root[data-theme="light"] .calc-mode-btn.active{background:#f2ead5!important;color:#725819!important;border-color:#d6c18d!important}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .settings-view .panel{background:#fffefa!important;border-color:#ded8c9!important;box-shadow:none!important}
+:root[data-theme="light"] .instrument-stage{background:#f4f1e9!important;border-color:#ded8c9!important}
+:root[data-theme="light"] .calendar-hero{background:#fffefa!important;border-color:#ded8c9!important;color:#26241f!important}
+:root[data-theme="light"] .cal-control.active,:root[data-theme="light"] .cal-chip.active{background:#f2ead5!important;color:#725819!important;border-color:#d6c18d!important}
+:root[data-theme="light"] .calendar-day{background:#eee9dd!important;border-color:#ded8c9!important;color:#3d392f!important}
+:root[data-theme="light"] .instrument-option.selected{background:#f2ead5!important;border-color:#d6c18d!important;color:#5e4a19!important}
+:root[data-theme="light"] .quote-chip{background:#fffefa!important;border-color:#ded8c9!important;color:#26241f!important}
+:root[data-theme="light"] .primary-cta{background:#d4af37!important;color:#211b0b!important;border-color:#c5a02c!important}
+@media(max-width:390px){#positionSizeContent>.panel{padding:9px!important}.grid-2{gap:7px!important}.account-grid{gap:7px!important}}
 </style>
 </head>
 <body>
@@ -1278,7 +1312,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <span class="account-status" id="accountSavedStatus">PROFILE SETTINGS</span>
       </div>
 
-      <div class="account-guidance"><span class="account-guidance-mark">✓</span><span class="account-guidance-copy"><strong>ACCOUNT CHECK · BEFORE YOU SIZE</strong><small>Verify balance, currency and risk mode before every calculation.</small></span><span class="account-guidance-tag">REVIEW</span></div>
       <div class="grid-2 account-grid" style="margin-bottom:12px">
         <div class="field">
           <label for="balance">CURRENT ACCOUNT BALANCE</label>
@@ -1336,7 +1369,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         </h2>
         <div style="display:flex;align-items:center;gap:6px">
           <button class="btn-danger-ghost hidden" id="deleteActiveCustomBtn" type="button" title="Remove this custom pair from saved library">Delete</button>
-          <button class="fav-star-inline" id="favoriteBtn" type="button" title="Save to My Instruments" aria-label="Save instrument">＋ Save</button>
         </div>
       </div>
 
@@ -1397,7 +1429,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <div class="pill-box">
           <span class="pill-tag" id="entryLabelTag">Entry Price:</span>
           <span class="entry-input-wrap"><input id="entry" class="num" type="number" step="any" placeholder="Market price"><button type="button" class="entry-refresh" id="entryRefreshBtn" aria-label="Refresh market price" title="Refresh market price">↻</button></span>
-          <small class="entry-mode-hint" id="entryModeHint" aria-live="polite">Market order assumed · indicative price</small>
         </div>
 
         <div class="pill-box sl-box">
@@ -1470,7 +1501,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
       <div class="panel">
         <div class="grid-2">
-          <div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input id="riskCheckSymbol" class="ctrl" type="text" list="riskCheckSymbolOptions" autocomplete="off" spellcheck="false" placeholder="Search built-in or saved instrument"><datalist id="riskCheckSymbolOptions"></datalist><button type="button" class="btn-ghost" id="riskCheckPickSymbol" aria-label="Search instruments">⌕</button></div></div>
+          <div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input id="riskCheckSymbol" class="ctrl" type="text" autocomplete="off" spellcheck="false" placeholder="Choose instrument" readonly aria-label="Selected instrument"><button type="button" class="btn-ghost" id="riskCheckPickSymbol" aria-label="Search instruments">⌕</button></div></div>
           <div class="field"><label for="riskCheckDirection">DIRECTION</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
           <div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input id="riskCheckLots" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.25"></div>
           <div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input id="riskCheckTarget" class="ctrl num" type="number" min="0" step="any" placeholder="Amount in account currency"></div>
@@ -1655,7 +1686,7 @@ const key = 'mt5ps_v1';
 
 let store = JSON.parse(localStorage.getItem(key) || '{"specs":{},"history":[],"customPairs":[],"favorites":[]}');
 store.customPairs = store.customPairs || [];
-store.favorites = store.favorites || [];
+store.favorites = []; // v34: favourites removed; customPairs is the only user instrument library.
 store.specs = store.specs || {};
 store.settings = store.settings || {};
 if (!Number.isFinite(Number(store.settings.riskAlertThreshold))) store.settings.riskAlertThreshold = 0.8;
@@ -1687,7 +1718,7 @@ applyTheme(document.documentElement.dataset.theme || 'dark');
 $('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 $('autoUpdateEntryPrice').checked=store.settings.autoUpdateEntryPrice;
 $('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';
-$('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpdateEntryPrice=$('autoUpdateEntryPrice').checked;save();$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';if(entryMode==='market'){$('entryModeHint').textContent=store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh';$('entryModeHint').classList.remove('manual');if(store.settings.autoUpdateEntryPrice&&currentQuote&&!manualEntryOverride)setEntryFromQuote();}});
+$('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpdateEntryPrice=$('autoUpdateEntryPrice').checked;save();$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';if(entryMode==='market'){if(store.settings.autoUpdateEntryPrice&&currentQuote&&!manualEntryOverride)setEntryFromQuote();}});
 
 function persistAccountProfile() {
   store.settings.accountProfile = {
@@ -1809,11 +1840,11 @@ function getCustomPairConfig(symbol) {
 }
 
 function isSavedInLibrary(symbol) {
-  return BUILTIN_SYMBOLS.includes(symbol) || !!getCustomPairConfig(symbol) || (store.favorites || []).includes(symbol);
+  return BUILTIN_SYMBOLS.includes(symbol) || !!getCustomPairConfig(symbol);
 }
 
 function isCustomSavedSymbol(symbol) {
-  return !BUILTIN_SYMBOLS.includes(symbol) && (!!getCustomPairConfig(symbol) || (store.favorites || []).includes(symbol));
+  return !BUILTIN_SYMBOLS.includes(symbol) && !!getCustomPairConfig(symbol);
 }
 
 function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
@@ -1824,9 +1855,7 @@ function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
     if (category) existing.category = category;
     store.customPairs = [existing, ...(store.customPairs || []).filter(p => p.symbol !== clean)].slice(0, 40);
   }
-  if (alsoFavorite && !(store.favorites || []).includes(clean)) {
-    store.favorites.push(clean);
-  }
+  // v34: custom instruments only; no favourites layer.
   save();
   refreshFavorites();
   if(typeof refreshRiskCheckSymbolOptions==='function')refreshRiskCheckSymbolOptions();
@@ -1835,7 +1864,6 @@ function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
 function deleteCustomSymbol(symbol) {
   const clean = String(symbol || '').trim().toUpperCase();
   store.customPairs = (store.customPairs || []).filter(p => p.symbol !== clean);
-  store.favorites = (store.favorites || []).filter(f => f !== clean);
   if (store.specs && store.specs[clean]) delete store.specs[clean];
   save();
   if(typeof refreshRiskCheckSymbolOptions==='function')refreshRiskCheckSymbolOptions();
@@ -1986,7 +2014,7 @@ function setEntryMode(mode) {
   $('limitModeBtn').classList.toggle('active', mode === 'limit');
   $('entry').placeholder = mode === 'market' ? 'Market price' : 'Manual entry price';
   $('entryLabelTag').textContent = mode === 'market' ? 'Entry Price:' : 'Manual Entry Price:';
-  if($('entryModeHint')){ $('entryModeHint').textContent=mode==='market'?(store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh'):'Manual entry · treated as limit price; updates paused'; $('entryModeHint').classList.toggle('manual',mode==='limit'); }
+  
   if (mode === 'limit') {
     currentQuote = null;
     $('entry').value = '';
@@ -2004,8 +2032,6 @@ $('entry').addEventListener('input', () => {
   if (entryMode === 'market') {
     entryMode='limit';manualEntryOverride=true;
     $('entryLabelTag').textContent='Manual Entry Price:';
-    $('entryModeHint').textContent='Manual entry · treated as limit price; updates paused';
-    $('entryModeHint').classList.add('manual');
     $('marketModeBtn').classList.remove('active');$('limitModeBtn').classList.add('active');
   }
 });
@@ -2108,7 +2134,7 @@ function relevantInstrumentNote(currency) {
   return `${current}: the event may influence this instrument indirectly through currency, yield or risk sentiment; no fixed price direction is assumed.`;
 }
 function mapEventInstruments(currency, eventType) {
-  const known = [...new Set([...(BUILTIN_SYMBOLS || []), ...(store.customPairs || []).map(x => x.symbol), ...(store.favorites || []), sym()])];
+  const known = [...new Set([...(BUILTIN_SYMBOLS || []), ...(store.customPairs || []).map(x => x.symbol), sym()])];
   const mapped = [];
   const add = symbol => { if (symbol && !mapped.includes(symbol)) mapped.push(symbol); };
   known.forEach(symbol => {
@@ -2440,14 +2466,11 @@ function applyAutoDefaultsForSymbol(cleanSym) {
 
 function refreshFavorites() {
   const cur = sym();
-  const isFav = (store.favorites || []).includes(cur);
   const isCustomSaved = isCustomSavedSymbol(cur);
-  $('favoriteBtn').textContent = isFav ? '✓ In My Instruments' : '＋ Save to My Instruments';
-  $('favoriteBtn').classList.toggle('saved', isFav);
-  $('favoriteBtn').classList.toggle('hidden', BUILTIN_SYMBOLS.includes(cur));
+  const saveBtn = $('favoriteBtn');
+  if (saveBtn) saveBtn.classList.add('hidden');
   $('deleteActiveCustomBtn').classList.toggle('hidden', !isCustomSaved);
   $('tempBadge').classList.toggle('hidden', isSavedInLibrary(cur));
-  renderFavorites();
   updateSelectedLabel();
 }
 
@@ -2461,7 +2484,7 @@ function updateSelectedLabel() {
     const parts = opt.textContent.split('—');
     $('selectedGroup').textContent = parts[1] ? parts[1].trim() : (cat?.name || 'Instrument');
   } else if (cat) {
-    $('selectedGroup').textContent = isSavedInLibrary(curSym) ? cat.name : `${cat.name} · Tap Save to add to My Instruments`;
+    $('selectedGroup').textContent = isSavedInLibrary(curSym) ? cat.name : `${cat.name}`;
   } else {
     const knownKind = classifyInstrumentForImpact(curSym);
     $('selectedGroup').textContent = knownKind === 'unknown' ? 'Unclassified Symbol · Category not inferred' : `${knownKind.charAt(0).toUpperCase()+knownKind.slice(1)} · ${isSavedInLibrary(curSym) ? 'Saved' : 'One-time use'}`;
@@ -2477,42 +2500,8 @@ function instrumentGroup(pair) {
   return kind === 'unknown' ? 'Unclassified Symbol' : kind.charAt(0).toUpperCase()+kind.slice(1);
 }
 
-function renderFavorites() {
-  const root = $('favoritesList');
-  if (!root) return;
-  const combined = [...new Set([...(store.favorites || []), ...(store.customPairs || []).map(p => p.symbol)])];
-  root.innerHTML = combined.length ? combined.map(pair => {
-    const isFav = (store.favorites || []).includes(pair);
-    const isCustom = !BUILTIN_SYMBOLS.includes(pair);
-    return `
-    <div class="list-row">
-      <div style="cursor:pointer;flex:1" data-open-fav="${pair}">
-        <b>${pair}</b>
-        <div class="list-sub">${instrumentGroup(pair)} · Tap to load</div>
-      </div>
-      <div style="display:flex;gap:6px">
-        ${isFav ? `<button class="btn-ghost" data-unfav="${pair}" type="button" style="padding:5px 9px;font-size:11.5px">Remove</button>` : ''}
-        ${isCustom ? `<button class="btn-danger-ghost" data-del-saved="${pair}" type="button">Delete</button>` : ''}
-      </div>
-    </div>`;
-  }).join('') : '<div class="empty">No saved pairs yet. Search any pair and tap "＋ Save" to add it here.</div>';
-  root.querySelectorAll('[data-open-fav]').forEach(b => b.onclick = () => { selectInstrument(b.dataset.openFav, false); showTab('calc'); });
-  root.querySelectorAll('[data-unfav]').forEach(b => b.onclick = () => toggleFavorite(b.dataset.unfav));
-  root.querySelectorAll('[data-del-saved]').forEach(b => b.onclick = () => deleteCustomSymbol(b.dataset.delSaved));
-}
-
-function toggleFavorite(pair) {
-  store.favorites = store.favorites || [];
-  const i = store.favorites.indexOf(pair);
-  if (i >= 0) {
-    store.favorites.splice(i, 1);
-  } else {
-    saveSymbolToLibrary(pair, true);
-    return;
-  }
-  save();
-  refreshFavorites();
-}
+function renderFavorites() { /* v34: favourites removed; customPairs are managed in the instrument picker. */ }
+function toggleFavorite(pair) { saveSymbolToLibrary(pair, false); }
 
 $('deleteActiveCustomBtn').onclick = () => {
   const cur = sym();
@@ -2621,19 +2610,6 @@ $('nextInst').onclick = () => {
   selectInstrument(list[nextIdx], false);
 };
 
-$('favoriteBtn').onclick = () => {
-  const pair = currentSelection();
-  if (!pair) return;
-  if (classifyInstrumentForImpact(pair) === 'unknown' && !getCustomPairConfig(pair)?.category) {
-    $('pickerBackdrop').classList.add('open');
-    $('instrumentSearch').value = pair;
-    renderPicker(pair);
-    $('customInstrumentCategory')?.focus();
-    return;
-  }
-  toggleFavorite(pair);
-};
-
 const pickerItems = [...$('symbol').options].filter(o => o.value).map(o => ({
   value: o.value,
   label: o.textContent,
@@ -2667,7 +2643,6 @@ function renderPicker(query = '') {
   const qRaw = query.trim();
   const q = qRaw.toLowerCase();
   const qClean = qRaw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const favs = store.favorites || [];
   const customList = (store.customPairs || []).filter(p => p.symbol.toLowerCase().includes(q));
   const localList = pickerItems.filter(x => (x.value + ' ' + x.label + ' ' + x.group).toLowerCase().includes(q));
 
@@ -2739,17 +2714,6 @@ function renderPicker(query = '') {
         <button type="button" class="opt-del-btn" data-del-opt="${p.symbol}" title="Delete ${p.symbol}">×</button>
       </div>
     `).join('') + '</div>';
-  }
-
-  if (!q && favs.length) {
-    html += '<div class="picker-group">MY INSTRUMENTS</div><div class="instrument-grid">' + favs.map(v => {
-      const x = pickerItems.find(i => i.value === v) || { value: v, group: instrumentGroup(v) };
-      const isCustom = !BUILTIN_SYMBOLS.includes(v);
-      return `<div class="instrument-option selected" data-pick="${v}">
-        <div style="min-width:0"><strong>★ ${v}</strong><small>${x.group}</small></div>
-        ${isCustom ? `<button type="button" class="opt-del-btn" data-del-opt="${v}" title="Delete ${v}">×</button>` : ''}
-      </div>`;
-    }).join('') + '</div>';
   }
 
   const groups = [...new Set(localList.map(x => x.group))];
@@ -3107,14 +3071,15 @@ function setCalcMode(mode) {
 }
 document.querySelectorAll('[data-calc-mode]').forEach(btn => btn.addEventListener('click', () => setCalcMode(btn.dataset.calcMode)));
 $('riskCheckTarget').addEventListener('input', () => { $('riskCheckTarget').dataset.userEdited = '1'; });
-$('riskCheckPickSymbol').addEventListener('click',()=>{pickerTarget='risk';$('pickerBackdrop').classList.add('open');$('instrumentSearch').value='';biquoteSearchResults=[];biquoteSearchQuery='';renderPicker('');requestAnimationFrame(()=>$('instrumentSearch').focus());});
+function openRiskInstrumentPicker(){pickerTarget='risk';$('pickerBackdrop').classList.add('open');$('instrumentSearch').value='';biquoteSearchResults=[];biquoteSearchQuery='';renderPicker('');requestAnimationFrame(()=>$('instrumentSearch').focus());}
+$('riskCheckPickSymbol').addEventListener('click',openRiskInstrumentPicker);$('riskCheckSymbol').addEventListener('click',openRiskInstrumentPicker);
 $('currency').addEventListener('change', () => { $('riskCheckCurrency').textContent = $('currency').value; });
 $('riskCheckSymbol').addEventListener('input', () => {
   const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   const exists = !!store.specs?.[symbol];
   $('riskCheckSpecState').textContent = exists ? 'Saved · validate on check' : 'Not saved';
 });
-function refreshRiskCheckSymbolOptions(){const options=[...new Set([...BUILTIN_SYMBOLS,...(store.customPairs||[]).map(x=>x.symbol),...(store.favorites||[])])];$('riskCheckSymbolOptions').innerHTML=options.map(x=>`<option value="${escapeHTML(x)}"></option>`).join('');}
+function refreshRiskCheckSymbolOptions(){ /* Search is handled by the shared instrument picker. */ }
 refreshRiskCheckSymbolOptions();
 async function runRiskCheck() {
   const output = $('riskCheckResult');
@@ -3232,8 +3197,8 @@ updateHistoryBadge();
 refreshBiquoteQuote();
 
 // v31: compact entry workflow; Biquote remains active in the background.
-$('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';resetHeroIdle();setEntryMode('market');$('entryModeHint').textContent=store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh';$('entryModeHint').classList.remove('manual');});
-function syncEntryModeLabel(){const market=entryMode==='market';$('entry').placeholder=market?'Market price':'Manual entry price';$('entryLabelTag').textContent=market?'Entry Price:':'Manual Entry Price:';if($('entryModeHint')){$('entryModeHint').textContent=market?(store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh'):'Manual entry · treated as limit price; updates paused';$('entryModeHint').classList.toggle('manual',!market);}}
+$('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';resetHeroIdle();setEntryMode('market');});
+function syncEntryModeLabel(){const market=entryMode==='market';$('entry').placeholder=market?'Market price':'Manual entry price';$('entryLabelTag').textContent=market?'Entry Price:':'Manual Entry Price:';}
 syncEntryModeLabel();
 
 // v29: instrument-scoped broker specification editor and readable calendar detail sheet.
@@ -3268,7 +3233,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=34').catch(() => {});
 }
 
 
