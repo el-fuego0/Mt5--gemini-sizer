@@ -1,16 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090B">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#09090B" name="theme-color"/>
 <title>EL_FUEGO · Position Size Calculator</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="manifest.json" rel="manifest"/>
+<link href="icon-192.png" rel="icon" type="image/png"/>
+<link href="icon-192.png" rel="apple-touch-icon"/>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mt5ps_theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <style>
 :root{
@@ -1021,7 +1022,7 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
 .panel{background:#121215!important;border:1px solid var(--line)!important;border-radius:13px;box-shadow:none!important;padding:12px}.grid-2{gap:9px}.field label{font-size:10px;letter-spacing:.35px;color:#A1A1AA;font-weight:750}.input-combo{min-height:44px!important;padding:0 10px!important;background:#18181D!important;border:1px solid rgba(255,255,255,.085)!important;border-radius:9px!important}.input-combo input,.input-combo select{min-height:42px!important;font-size:14px!important;font-weight:700!important}#balance{font-size:14px!important;font-weight:700!important;min-height:42px!important;letter-spacing:0!important}.account-grid #balance,.account-grid #riskMode{min-height:42px!important;font-size:14px!important}.account-grid .input-combo{min-height:44px!important;border-color:rgba(255,255,255,.085)!important}.input-combo:has(#balance){background:#18181D!important;border-color:rgba(255,255,255,.085)!important}input.ctrl,select.ctrl{background:#18181D!important;border:1px solid rgba(255,255,255,.085)!important;color:#F4F4F5!important;border-radius:9px!important;min-height:42px;padding:9px 11px}input:focus,select:focus,.input-combo:focus-within{outline:none!important;border-color:rgba(212,175,55,.55)!important;box-shadow:0 0 0 2px rgba(212,175,55,.07)!important}
 .seg-bar,.calc-mode-switch{background:#101014!important;border-color:var(--line)!important}.seg-btn.active,.calc-mode-btn.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.32)!important;color:#F3D27A!important;box-shadow:none!important}.primary-cta{background:#D4AF37!important;color:#17130a!important;border:1px solid #E7C65D!important;box-shadow:none!important}.btn-ghost,.quote-refresh,.cal-control,.cal-chip,.icon-btn{background:#18181D!important;border:1px solid var(--line)!important;color:#D4D4D8!important;box-shadow:none!important}.btn-ghost:hover,.quote-refresh:hover{border-color:rgba(212,175,55,.35)!important;color:#F3D27A!important}
 .modal-sheet,.cal-detail-sheet{background:#141418!important;border:1px solid rgba(212,175,55,.22)!important;color:#F4F4F5!important;box-shadow:0 18px 50px #000b!important;animation:none!important}.modal-backdrop,.cal-detail-backdrop{background:rgba(0,0,0,.82)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.modal-sheet input,.modal-sheet select,.cal-detail-sheet input,.cal-detail-sheet select{background:#1A1A20!important;border-color:var(--line)!important;color:#F4F4F5!important}.cal-detail-sheet .cal-insight p{color:#D4D4D8;border-bottom:1px solid var(--line)}.cal-detail-sheet .cal-insight b{color:#F3D27A}button,select,.modal-sheet,.cal-detail-sheet{transition:none!important;animation:none!important}
-.settings-heading{align-items:center!important}.settings-back{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#18181D;color:#D4D4D8;font:800 11px var(--sans)}.settings-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#specsDrawer .drawer-toggle{pointer-events:auto;cursor:pointer}#specsDrawer .drawer-toggle .chev-rot{display:inline-block}#specsDrawer .drawer-body{display:none!important}#specsDrawer .drawer-body:not(.hidden){display:block!important}#specsDrawer .drawer-summary{margin-bottom:10px}.spec-instrument-select{padding:8px 0 12px}.spec-instrument-select select{width:100%;font-weight:800!important;border-color:rgba(212,175,55,.25)!important}#specsDrawer .panel-title:after{content:none}.spec-status{background:#151515!important;border-color:var(--line)!important}
+.settings-heading{align-items:center!important}.settings-back{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#18181D;color:#D4D4D8;font:800 11px var(--sans)}.settings-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#specsDrawer .drawer-toggle{pointer-events:none;cursor:default}#specsDrawer .drawer-toggle .chev-rot{display:none}#specsDrawer .drawer-body{display:block!important}#specsDrawer .drawer-summary{margin-bottom:10px}.spec-instrument-select{padding:8px 0 12px}.spec-instrument-select select{width:100%;font-weight:800!important;border-color:rgba(212,175,55,.25)!important}#specsDrawer .panel-title:after{content:" · SELECT SYMBOL BELOW";font-size:8px;color:#D4AF37;letter-spacing:.55px}.spec-status{background:#151515!important;border-color:var(--line)!important}
 .calendar-hero{background:#121215!important;border:1px solid var(--line)!important;border-radius:12px}.calendar-kicker,.settings-eyebrow{color:#D4AF37!important}.calendar-controls{gap:6px;margin:9px 0}.cal-control{font-size:10px;padding:7px 9px}.cal-control.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.35)!important;color:#F3D27A!important}.calendar-filter-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:#18181D;color:#D4D4D8;text-align:left;font:800 10px var(--sans)}.calendar-filter-toggle>span:first-child{display:flex;align-items:center;gap:7px}.calendar-filter-toggle svg{width:17px;height:17px;fill:none;stroke:#D4AF37;stroke-width:1.8;stroke-linecap:round}.calendar-filter-toggle #calendarFilterSummary{font-size:8px;color:#A1A1AA;font-weight:600;text-align:right}.calendar-advanced-filters{padding:8px 9px 10px;margin:0 0 10px;background:#101014;border:1px solid var(--line);border-radius:9px}.cal-filter-label{font-size:9px;color:#A1A1AA;font-weight:800;letter-spacing:.65px;margin:5px 0}.cal-chip-row{gap:5px}.cal-chip{padding:6px 8px!important;font-size:9px!important}.cal-chip.active{background:#211d12!important;border-color:#6e5720!important;color:#F3D27A!important}.cal-chip.impact-high.active{background:#2a151b!important;border-color:#7b2638!important;color:#FB7185!important}.cal-chip.impact-medium.active{background:#2a1c12!important;border-color:#85410e!important;color:#FB923C!important}.cal-chip.impact-low.active{background:#28220f!important;border-color:#76600c!important;color:#FACC15!important}
 .calendar-day{background:#17171B!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}.calendar-event,.calendar-event.high-impact,.calendar-event.medium-impact,.calendar-event.event-live,.calendar-event.event-live-window,.calendar-event.event-awaiting,.calendar-event.event-result,.calendar-event.event-updated{border:0!important;border-bottom:1px solid rgba(255,255,255,.075)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 3px!important;margin:0!important}.cal-currency{display:flex;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;min-width:74px!important;padding:0!important;background:transparent!important;border:0!important}.cal-folder{width:17px!important;height:15px!important;flex:none;fill:#9CA3AF;stroke:none}.cal-folder.impact-folder-high{fill:#E11D48!important}.cal-folder.impact-folder-medium{fill:#F97316!important}.cal-folder.impact-folder-low{fill:#EAB308!important}.cal-folder.impact-folder-holiday{fill:#9CA3AF!important}.cal-flag{font-size:15px!important;line-height:1}.cal-currency strong{font-size:10px!important;font-weight:900!important;letter-spacing:.2px;color:#F4F4F5!important}.cal-event-title{color:#F4F4F5!important;font-weight:750}.cal-event-meta{gap:6px}.impact-label.impact-high{color:#FB7185!important}.impact-label.impact-medium{color:#FB923C!important}.impact-label.impact-low{color:#FACC15!important}.impact-label.impact-holiday{color:#9CA3AF!important}.cal-impact.high{background:#E11D48!important;box-shadow:none!important;animation:livePulse 1.4s steps(2,end) infinite!important}.cal-impact.medium{background:#F97316!important;box-shadow:none!important;animation:none!important}.cal-impact.low{background:#EAB308!important;box-shadow:none!important;animation:none!important}.cal-impact.holiday{background:#9CA3AF!important;box-shadow:none!important;animation:none!important}.event-state{animation:none!important}.cal-insight{display:none!important}.cal-info-btn{background:#1d1a12!important;border:1px solid rgba(212,175,55,.25)!important;color:#F3D27A!important;border-radius:7px;padding:6px 9px;font:800 9px var(--sans)}.cal-values{color:#A1A1AA}.cal-values b{color:#F4F4F5!important}.calendar-toolbar{margin-top:10px}
 @keyframes livePulse{50%{opacity:.24}}.brand-icon{position:relative;animation:brandSweep 7s ease-in-out infinite}.tab[data-tab="calc"] svg{animation:iconSweep 7s ease-in-out infinite}@keyframes brandSweep{0%,72%,100%{filter:none}80%{filter:brightness(1.45) drop-shadow(0 0 5px rgba(212,175,55,.42))}88%{filter:none}}@keyframes iconSweep{0%,72%,100%{filter:none}80%{filter:brightness(1.6) drop-shadow(0 0 6px rgba(212,175,55,.6))}88%{filter:none}}@media(prefers-reduced-motion:reduce){.brand-icon,.tab[data-tab="calc"] svg,.cal-impact.high{animation:none!important}}@media(max-width:390px){.wrap{padding-left:11px;padding-right:11px}.grid-2{gap:8px}.input-combo{min-height:44px!important}}
@@ -1248,423 +1249,358 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 :root[data-theme="light"] .quote-chip{background:#fffefa!important;border-color:#ded8c9!important;color:#26241f!important}
 :root[data-theme="light"] .primary-cta{background:#d4af37!important;color:#211b0b!important;border-color:#c5a02c!important}
 @media(max-width:390px){#positionSizeContent>.panel{padding:9px!important}.grid-2{gap:7px!important}.account-grid{gap:7px!important}}
+
+/* v35 calculator home: rebuilt as a single compact form surface, based on reference 1000756981 */
+#positionSizeContent{width:100%;max-width:100%;margin:0 auto;padding:0 0 18px;}
+#positionSizeContent .b-screen{display:flex;flex-direction:column;gap:13px;width:100%;}
+#positionSizeContent .b-instrument-block{padding:0 0 10px;border:0;border-bottom:1px solid var(--line,rgba(255,255,255,.09));background:transparent;box-shadow:none;border-radius:0;}
+#positionSizeContent .b-label-row{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;}
+#positionSizeContent .b-label{font-size:11px;letter-spacing:.09em;font-weight:700;color:var(--muted);}
+#positionSizeContent .b-spec-mini{font-size:10px;color:var(--muted);letter-spacing:.06em;}
+#positionSizeContent .b-instrument-line{display:grid;grid-template-columns:minmax(104px, .7fr) minmax(0,2.5fr);gap:9px;align-items:stretch;}
+#positionSizeContent .b-symbol-select{position:relative;min-width:0;min-height:58px;padding:10px 27px 9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--field-bg,var(--surface-2));color:var(--text);text-align:left;font-weight:750;font-size:15px;display:flex;flex-direction:column;justify-content:center;gap:3px;}
+#positionSizeContent .b-symbol-select small{font-size:9px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#positionSizeContent .b-chevron{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--muted);}
+#positionSizeContent .b-quick{display:flex;align-items:center;min-width:0;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-radius:9px;background:var(--field-bg,var(--surface-2));scrollbar-width:none;}
+#positionSizeContent .b-quick::-webkit-scrollbar{display:none;}
+#positionSizeContent .b-quick button{flex:0 0 auto;padding:0 11px;height:100%;min-height:56px;background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;color:var(--muted);font-size:11px;font-weight:700;}
+#positionSizeContent .b-quick button:last-child{border-right:0;}
+#positionSizeContent .b-quick button.active{color:var(--accent);background:var(--accent-soft,transparent);}
+#positionSizeContent .b-spec-status{display:flex;align-items:center;gap:8px;width:100%;padding:8px 1px 0;border:0;background:transparent;color:var(--muted);font-size:11px;text-align:left;}
+#positionSizeContent .b-spec-status>span:last-child{margin-left:auto;font-size:18px;}
+#positionSizeContent .b-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:13px;row-gap:12px;}
+#positionSizeContent .b-field{min-width:0;display:flex;flex-direction:column;gap:6px;}
+#positionSizeContent .b-field label{font-size:11px;letter-spacing:.015em;color:var(--muted);font-weight:600;margin:0;}
+#positionSizeContent .b-field label span{font-size:9px;letter-spacing:.05em;}
+#positionSizeContent .b-input-combo{display:flex;align-items:center;min-width:0;min-height:51px;border:1px solid var(--line);border-radius:8px;background:var(--field-bg,var(--surface-2));overflow:hidden;}
+#positionSizeContent .b-input-combo input{width:100%;min-width:0;height:49px;padding:0 12px;border:0!important;outline:0;background:transparent!important;color:var(--text)!important;box-shadow:none!important;font-size:15px;font-weight:650;}
+#positionSizeContent .b-input-combo select{flex:0 0 auto;max-width:78px;height:49px;padding:0 9px;border:0!important;border-left:1px solid var(--line)!important;border-radius:0;background:transparent!important;color:var(--text)!important;font-size:13px;}
+#positionSizeContent .b-refresh,#positionSizeContent .b-more{flex:0 0 auto;height:49px;padding:0 12px;border:0;background:transparent;color:var(--muted);font-size:18px;}
+#positionSizeContent .b-more{font-size:9px;font-weight:750;letter-spacing:.04em;white-space:nowrap;}
+#positionSizeContent .b-risk-presets{display:flex;gap:4px;margin-top:2px;overflow-x:auto;scrollbar-width:none;}
+#positionSizeContent .b-risk-presets button{flex:1 0 auto;padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);font-size:10px;font-weight:650;}
+#positionSizeContent .b-risk-presets button.active{border-color:var(--accent);color:var(--accent);}
+#positionSizeContent .b-risk-equivalent{font-size:10px;color:var(--muted);text-align:right;}
+#positionSizeContent .b-field-wide{grid-column:1/-1;}
+#positionSizeContent .b-rr{flex:0 0 auto;padding:0 10px;color:var(--muted);font-size:10px;}
+#positionSizeContent .b-advanced-risk{border-top:1px solid var(--line);padding-top:8px;color:var(--muted);font-size:11px;}
+#positionSizeContent .b-advanced-risk summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;list-style:none;}
+#positionSizeContent .b-advanced-risk summary::-webkit-details-marker{display:none;}
+#positionSizeContent .b-advanced-risk summary span{margin-left:auto;}
+#positionSizeContent .b-advanced-risk .b-field{margin-top:10px;}
+#positionSizeContent .b-advanced-risk input{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--field-bg,var(--surface-2));color:var(--text);}
+#positionSizeContent #heroCard{margin-top:14px;border-radius:10px;}
+#positionSizeContent #calculate{margin-top:12px;}
+#positionSizeContent .quote-strip{display:none!important;}
+@media(max-width:360px){#positionSizeContent .b-instrument-line{grid-template-columns:100px minmax(0,1fr);gap:6px;}#positionSizeContent .b-quick button{padding:0 9px;font-size:10px;}#positionSizeContent .b-fields{column-gap:9px;row-gap:10px;}#positionSizeContent .b-input-combo input{padding:0 9px;font-size:14px;}}
+
+/* v35 calculator home: rebuilt as a single compact form surface, based on reference 1000756981 */
+#positionSizeContent{width:100%;max-width:100%;margin:0 auto;padding:0 0 18px;}
+#positionSizeContent .b-screen{display:flex;flex-direction:column;gap:13px;width:100%;}
+#positionSizeContent .b-instrument-block{padding:0 0 10px;border:0;border-bottom:1px solid var(--line,rgba(255,255,255,.09));background:transparent;box-shadow:none;border-radius:0;}
+#positionSizeContent .b-label-row{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;}
+#positionSizeContent .b-label{font-size:11px;letter-spacing:.09em;font-weight:700;color:var(--muted);}
+#positionSizeContent .b-spec-mini{font-size:10px;color:var(--muted);letter-spacing:.06em;}
+#positionSizeContent .b-instrument-line{display:grid;grid-template-columns:minmax(104px, .7fr) minmax(0,2.5fr);gap:9px;align-items:stretch;}
+#positionSizeContent .b-symbol-select{position:relative;min-width:0;min-height:58px;padding:10px 27px 9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--field-bg,var(--surface-2));color:var(--txt);text-align:left;font-weight:750;font-size:15px;display:flex;flex-direction:column;justify-content:center;gap:3px;}
+#positionSizeContent .b-symbol-select small{font-size:9px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#positionSizeContent .b-chevron{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--muted);}
+#positionSizeContent .b-quick{display:flex;align-items:center;min-width:0;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-radius:9px;background:var(--field-bg,var(--surface-2));scrollbar-width:none;}
+#positionSizeContent .b-quick::-webkit-scrollbar{display:none;}
+#positionSizeContent .b-quick button{flex:0 0 auto;padding:0 11px;height:100%;min-height:56px;background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;color:var(--muted);font-size:11px;font-weight:700;}
+#positionSizeContent .b-quick button:last-child{border-right:0;}
+#positionSizeContent .b-quick button.active{color:var(--green);background:var(--green-dim,transparent);}
+#positionSizeContent .b-spec-status{display:flex;align-items:center;gap:8px;width:100%;padding:8px 1px 0;border:0;background:transparent;color:var(--muted);font-size:11px;text-align:left;}
+#positionSizeContent .b-spec-status>span:last-child{margin-left:auto;font-size:18px;}
+#positionSizeContent .b-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:13px;row-gap:12px;}
+#positionSizeContent .b-field{min-width:0;display:flex;flex-direction:column;gap:6px;}
+#positionSizeContent .b-field label{font-size:11px;letter-spacing:.015em;color:var(--muted);font-weight:600;margin:0;}
+#positionSizeContent .b-field label span{font-size:9px;letter-spacing:.05em;}
+#positionSizeContent .b-input-combo{display:flex;align-items:center;min-width:0;min-height:51px;border:1px solid var(--line);border-radius:8px;background:var(--field-bg,var(--surface-2));overflow:hidden;}
+#positionSizeContent .b-input-combo input{width:100%;min-width:0;height:49px;padding:0 12px;border:0!important;outline:0;background:transparent!important;color:var(--txt)!important;box-shadow:none!important;font-size:15px;font-weight:650;}
+#positionSizeContent .b-input-combo select{flex:0 0 auto;max-width:78px;height:49px;padding:0 9px;border:0!important;border-left:1px solid var(--line)!important;border-radius:0;background:transparent!important;color:var(--txt)!important;font-size:13px;}
+#positionSizeContent .b-refresh,#positionSizeContent .b-more{flex:0 0 auto;height:49px;padding:0 12px;border:0;background:transparent;color:var(--muted);font-size:18px;}
+#positionSizeContent .b-more{font-size:9px;font-weight:750;letter-spacing:.04em;white-space:nowrap;}
+#positionSizeContent .b-risk-presets{display:flex;gap:4px;margin-top:2px;overflow-x:auto;scrollbar-width:none;}
+#positionSizeContent .b-risk-presets button{flex:1 0 auto;padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);font-size:10px;font-weight:650;}
+#positionSizeContent .b-risk-presets button.active{border-color:var(--green);color:var(--green);}
+#positionSizeContent .b-risk-equivalent{font-size:10px;color:var(--muted);text-align:right;}
+#positionSizeContent .b-field-wide{grid-column:1/-1;}
+#positionSizeContent .b-rr{flex:0 0 auto;padding:0 10px;color:var(--muted);font-size:10px;}
+#positionSizeContent .b-advanced-risk{border-top:1px solid var(--line);padding-top:8px;color:var(--muted);font-size:11px;}
+#positionSizeContent .b-advanced-risk summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;list-style:none;}
+#positionSizeContent .b-advanced-risk summary::-webkit-details-marker{display:none;}
+#positionSizeContent .b-advanced-risk summary span{margin-left:auto;}
+#positionSizeContent .b-advanced-risk .b-field{margin-top:10px;}
+#positionSizeContent .b-advanced-risk input{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--field-bg,var(--surface-2));color:var(--txt);}
+#positionSizeContent #heroCard{margin-top:14px;border-radius:10px;}
+#positionSizeContent #calculate{margin-top:12px;}
+#positionSizeContent .quote-strip{display:none!important;}
+@media(max-width:360px){#positionSizeContent .b-instrument-line{grid-template-columns:100px minmax(0,1fr);gap:6px;}#positionSizeContent .b-quick button{padding:0 9px;font-size:10px;}#positionSizeContent .b-fields{column-gap:9px;row-gap:10px;}#positionSizeContent .b-input-combo input{padding:0 9px;font-size:14px;}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="topbar">
-    <button class="brand brand-home" id="brandHomeBtn" type="button" aria-label="Return to calculator">
-      <img src="el-fuego-mark-white.png" alt="EL_FUEGO mark" class="brand-icon">
-      <div class="brand-meta">
-        <span class="brand-title">Position Size Calculator</span>
-        <span class="brand-tagline">BUILT TO EXECUTE.</span>
-      </div>
-    </button>
-    <div class="top-actions">
-      <div class="status-row">
-        <div class="status-pill" aria-live="polite">
-          <span class="status-dot" id="statusDot"></span>
-          <span class="live-txt" id="netBadge">CONNECTED</span>
-        </div>
-      </div>
-      <button class="icon-btn settings-button" id="quickSpecsBtn" type="button" title="Settings" aria-label="Open Settings">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <nav class="tabs" role="tablist" aria-label="Main navigation">
-    <button class="tab active" data-tab="calc" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"/></svg><span>Calculator</span></button>
-    <button class="tab" data-tab="history" type="button" id="historyTabBtn" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 1 1 3.5 13"/><path d="M3.2 4.8v4.4h4.4"/><path d="M12 7.2v5.1l3.4 2"/></svg><span>History</span></button>
-    <button class="tab" data-tab="calendar" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/></svg><span>Calendar</span></button>
-  </nav>
-
-  <section id="calc">
-    <div class="calc-mode-switch" role="tablist" aria-label="Calculator mode">
-      <button type="button" class="calc-mode-btn active" data-calc-mode="size" role="tab" aria-selected="true">Position Size</button>
-      <button type="button" class="calc-mode-btn" data-calc-mode="risk" role="tab" aria-selected="false">Risk Check</button>
-    </div>
-    <div id="positionSizeContent">
-    <div class="input-suite" id="calculatorInputSuite">
-    <div class="panel instrument-panel" id="instrumentPanel">
-      <div class="compact-instrument-meta"><span id="instrumentSpecMini" class="account-status">BROKER SPECS</span></div>
-      <div class="instrument-stage">
-        <button class="nav-arrow" id="prevInst" type="button" aria-label="Previous instrument">‹</button>
-        <button class="instrument-center" id="openPicker" type="button">
-          <span class="instrument-sym"><span id="selectedSymbol">XAUUSD</span> <span id="tempBadge" class="temp-tag hidden">ONE-TIME</span> <span style="font-size:12px;color:var(--muted);font-weight:600">⌄</span></span>
-          <span class="instrument-desc" id="selectedGroup">Gold Spot vs USD · Tap to search</span>
-        </button>
-        <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
-      </div>
-      <div class="quick-instruments" id="quickInstruments" aria-label="Quick instrument selection">
-        <button type="button" data-quick-symbol="BTCUSD">BTCUSD</button>
-        <button type="button" data-quick-symbol="EURUSD">EURUSD</button>
-        <button type="button" data-quick-symbol="GBPUSD">GBPUSD</button>
-        <button type="button" data-quick-symbol="USDCAD">USDCAD</button>
-      </div>
-      <button class="spec-status missing" id="specStatusBtn" type="button" aria-label="Open broker specification settings"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span class="spec-status-arrow">›</span></button>
-    </div>
-    <div class="panel">
-
-
-      <div class="grid-2 account-grid" style="margin-bottom:12px">
-        <div class="field">
-          <label for="balance">CURRENT ACCOUNT BALANCE</label>
-          <div class="input-combo">
-            <input id="balance" class="num" type="number" min="0" step="any" value="5000">
-            <select id="currency" data-compact="1" data-select-title="Account currency">
-              <option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option>
-              <option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="risk">RISK AMOUNT</label>
-          <div class="input-combo risk-entry-combo">
-            <input id="risk" class="num" type="number" min="0.00000001" step="any" value="1" aria-label="Risk amount">
-            <select id="riskMode" data-select-title="Risk input method" aria-label="Risk input mode">
-              <option value="percent">%</option>
-              <option value="cash">Cash</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label id="riskLabel">RISK PRESETS</label>
-        <div class="seg-bar" id="presetBar">
-          <button class="seg-btn num" data-risk="0.25" type="button">0.25%</button>
-          <button class="seg-btn num" data-risk="0.5" type="button">0.50%</button>
-          <button class="seg-btn num active" data-risk="1" type="button">1.00%</button>
-          <button class="seg-btn num" data-risk="2" type="button">2.00%</button>
-          <button class="seg-btn" id="customRiskBtn" type="button">Custom</button>
-        </div>
-
-        <div class="risk-readout">
-          <span class="risk-eq num" id="riskEquivalent">$50.00 USD</span>
-          <span id="riskUnitBadge" class="hidden">%</span>
-        </div>
-      </div>
-      <details class="risk-alert-disclosure">
-        <summary><span>Advanced risk alert</span><span class="risk-alert-current">Alert threshold <b id="riskAlertSummary">0.80%</b></span></summary>
-        <div class="field risk-alert-setting">
-          <label for="riskAlertThreshold">Risk alert threshold (%)</label>
-          <input id="riskAlertThreshold" class="ctrl num" type="number" min="0.05" max="10" step="0.05" value="0.8" inputmode="decimal">
-          <div class="note">A discreet warning appears when the rounded MT5 volume exceeds this account-risk level.</div>
-        </div>
-      </details>
-    </div>
-
-    <div class="panel">
-      <div class="trade-inline-tools"><button class="btn-danger-ghost hidden" id="deleteActiveCustomBtn" type="button" title="Remove this custom pair from saved library">Delete</button></div>
-
-
-
-      <select id="symbol" class="hidden" aria-hidden="true">
-        <optgroup label="Metals">
-          <option value="XAUUSD">XAUUSD — Gold Spot vs USD</option>
-          <option value="XAGUSD">XAGUSD — Silver Spot vs USD</option>
-        </optgroup>
-        <optgroup label="Indices">
-          <option value="US30">US30 — Wall Street / Dow 30</option>
-          <option value="NAS100">NAS100 — US Tech 100 / Nasdaq</option>
-          <option value="US500">US500 — US 500 / S&amp;P 500</option>
-          <option value="JPN225">JPN225 — Japan 225 / Nikkei</option>
-          <option value="GER40">GER40 — Germany 40 / DAX</option>
-        </optgroup>
-        <optgroup label="Forex">
-          <option value="EURUSD">EURUSD — Euro / US Dollar</option>
-          <option value="GBPUSD">GBPUSD — Pound / US Dollar</option>
-          <option value="USDCAD">USDCAD — US Dollar / Canadian Dollar</option>
-          <option value="USDCHF">USDCHF — US Dollar / Swiss Franc</option>
-          <option value="AUDUSD">AUDUSD — Australian Dollar / US Dollar</option>
-          <option value="NZDUSD">NZDUSD — New Zealand Dollar / US Dollar</option>
-          <option value="USDJPY">USDJPY — US Dollar / Japanese Yen</option>
-          <option value="EURJPY">EURJPY — Euro / Japanese Yen</option>
-          <option value="GBPJPY">GBPJPY — Pound / Japanese Yen</option>
-          <option value="EURGBP">EURGBP — Euro / Pound</option>
-          <option value="EURCHF">EURCHF — Euro / Swiss Franc</option>
-          <option value="AUDJPY">AUDJPY — Australian Dollar / Yen</option>
-          <option value="CADJPY">CADJPY — Canadian Dollar / Yen</option>
-          <option value="NZDJPY">NZDJPY — New Zealand Dollar / Yen</option>
-          <option value="GBPCHF">GBPCHF — Pound / Swiss Franc</option>
-        </optgroup>
-      </select>
-
-
-      <div class="price-mode-row compact-order-mode" aria-label="Entry order type"><span class="order-mode-label">ORDER TYPE</span><div class="pill-box long" id="dirPill">
-          <span class="pill-tag">Direction:</span>
-          <button type="button" class="dir-toggle" id="dirToggleBtn">BUY / LONG</button>
-          <select id="direction" class="hidden" aria-hidden="true">
-            <option value="long">Buy / Long</option>
-            <option value="short">Sell / Short</option>
-          </select>
-        </div>
-
-        <button type="button" class="price-mode-btn active" id="marketModeBtn">MARKET</button><button type="button" class="price-mode-btn" id="limitModeBtn">LIMIT</button></div>
-      <div class="quote-strip" id="quoteStrip">
-        <div class="quote-topline"><strong>Market reference · Biquote</strong><span class="quote-status" id="quoteStatus">Connecting…</span></div>
-        <div class="quote-pair">
-          <div class="quote-side bid"><span>BID · SELL</span><strong id="quoteBid">—</strong></div>
-          <div class="quote-side ask"><span>ASK · BUY</span><strong id="quoteAsk">—</strong></div>
-        </div>
-        <div class="quote-bottom"><span class="quote-meta" id="quoteDetails">Indicative feed · not your broker's execution price</span><button type="button" class="quote-refresh" id="refreshQuoteBtn">↻ Refresh</button></div>
-        <strong id="quoteHeadline" class="hidden">Waiting for Biquote price…</strong>
-      </div>
-      <div class="trade-pills">
-        <div class="pill-box">
-          <span class="pill-tag" id="entryLabelTag">Entry Price:</span>
-          <span class="entry-input-wrap"><input id="entry" class="num" type="number" step="any" placeholder="Market price"><button type="button" class="entry-refresh" id="entryRefreshBtn" aria-label="Refresh market price" title="Refresh market price">↻</button></span>
-        </div>
-
-        <div class="pill-box sl-box">
-          <span class="pill-tag">Stop Loss:</span>
-          <input id="sl" class="num" type="number" step="any" placeholder="Stop price">
-        </div>
-
-        <div class="pill-box tp-box">
-          <span class="pill-tag">Take Profit <small>OPTIONAL</small>:</span>
-          <input id="tp" class="num" type="number" step="any" placeholder="Target price (optional)">
-        </div>
-
-        <div class="rr-readout" title="Risk-to-reward is calculated from the current entry, stop-loss and optional take-profit prices.">
-          <span class="rr-readout-title">RISK : REWARD</span>
-          <strong class="rr-readout-value num" id="rrBadge">Enter TP + SL</strong>
-          <small>Updates with the current entry price</small>
-        </div>
-      </div>
-    </div>
-    </div><!-- /calculatorInputSuite: one unified input surface -->
-
-  <section class="hero-card" id="heroCard" aria-live="polite">
-    <div class="hero-top">
-      <div class="hero-kicker">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-        <span id="heroKickerText">RECOMMENDED POSITION SIZE</span>
-      </div>
-      <div class="hero-actions">
-        <button class="copy-pill hidden" id="copyResult" type="button">Copy</button>
-      </div>
-    </div>
-
-    <div class="hero-main">
-      <div class="hero-lots num" id="heroLots">— <small>LOTS</small></div>
-    </div>
-    <div class="hero-submsg hidden" id="heroSubmsg"></div>
-    <div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
-      <div><span class="mt5-volume-label">NEAREST VALID MT5 VOLUME · ROUNDED UP</span><strong class="num" id="mt5RoundedLots">—</strong></div>
-      <span class="mt5-volume-note" id="mt5VolumeNote">Estimated loss uses this executable volume.</span>
-    </div>
-
-    <div class="telemetry-grid">
-      <div class="tele-item">
-        <span class="tele-label">Target Risk:</span>
-        <span class="tele-val num" id="teleTarget">$50.00 USD</span>
-        <span class="tele-sub num" id="teleTargetPct">1.00%</span>
-      </div>
-      <div class="tele-item">
-        <span class="tele-label">Est. Loss @ MT5 Volume:</span>
-        <span class="tele-val num" id="teleLoss">—</span>
-      </div>
-      <div class="tele-item">
-        <span class="tele-label">Risk : Reward:</span>
-        <span class="tele-val num" id="teleRR">Enter TP + SL</span>
-      </div>
-    </div>
-  </section>
-
-    <button class="primary-cta" id="calculate" type="button">
-      <span>CALCULATE POSITION SIZE</span>
-      <span>→</span>
-    </button>
-
-    <p class="note" style="text-align:center">Verify broker contract specs in MT5 before placing orders. Excludes commissions, swaps &amp; slippage.</p>
-    </div>
-
-    <div id="riskCheckContent" class="hidden">
-      <div class="panel risk-check-intro">
-        <div class="panel-head"><h2 class="panel-title">EXECUTED TRADE · RISK VERIFICATION</h2><span class="account-status">POST-ENTRY CHECK</span></div>
-        <p class="risk-check-copy">Enter the volume and prices you actually placed in MT5. This checks the monetary stop-loss risk against your intended amount using the selected instrument’s saved broker specifications.</p>
-      </div>
-      <div class="panel">
-        <div class="grid-2">
-          <div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input id="riskCheckSymbol" class="ctrl" type="text" autocomplete="off" spellcheck="false" placeholder="Choose instrument" readonly aria-label="Selected instrument"><button type="button" class="btn-ghost" id="riskCheckPickSymbol" aria-label="Search instruments">⌕</button></div></div>
-          <div class="field"><label for="riskCheckDirection">DIRECTION</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
-          <div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input id="riskCheckLots" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.25"></div>
-          <div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input id="riskCheckTarget" class="ctrl num" type="number" min="0" step="any" placeholder="Amount in account currency"></div>
-          <div class="field"><label for="riskCheckEntry">ACTUAL ENTRY PRICE</label><input id="riskCheckEntry" class="ctrl num" type="number" min="0" step="any" placeholder="Execution entry"></div>
-          <div class="field"><label for="riskCheckSL">ACTUAL STOP-LOSS</label><input id="riskCheckSL" class="ctrl num" type="number" min="0" step="any" placeholder="Stop-loss price"></div>
-        </div>
-        <div class="risk-check-account"><span>Account currency</span><strong id="riskCheckCurrency">USD</strong><span>Broker specifications</span><strong id="riskCheckSpecState">Not checked</strong></div>
-        <button class="primary-cta" id="runRiskCheck" type="button"><span>VERIFY ACTUAL TRADE RISK</span><span>→</span></button>
-        <div class="risk-check-result" id="riskCheckResult" aria-live="polite"><div class="risk-check-empty">Your risk verification will appear here.</div></div>
-        <p class="note">This is an estimate of stop-loss exposure. Spread, slippage, commissions, swaps, gaps and execution differences can change the realised loss.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="specs" class="hidden settings-view">
-    <div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button class="settings-back" id="backToCalcBtn" type="button" aria-label="Return to Calculator" title="Return to Calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6M9 12h11"/></svg><span>Back</span></button></div>
-    <div class="panel settings-theme-panel">
-      <div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
-      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☀</span></button>
-    </div>
-    <div class="panel entry-auto-setting">
-      <div><h2 class="panel-title">MARKET ENTRY PRICE</h2><p class="note">Allow the indicative quote to update Entry automatically while Market pricing is selected. Manual edits always pause automatic updates.</p></div>
-      <label class="switch-control" for="autoUpdateEntryPrice"><input id="autoUpdateEntryPrice" type="checkbox"><span class="switch-track"><i></i></span><span class="switch-state" id="autoUpdateEntryState">ON</span></label>
-    </div>
-        <div class="panel" id="specsDrawer">
-      <button class="drawer-toggle" id="drawerToggleBtn" type="button" aria-expanded="false">
-        <span class="panel-title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+<header class="topbar">
+<button aria-label="Return to calculator" class="brand brand-home" id="brandHomeBtn" type="button">
+<img alt="EL_FUEGO mark" class="brand-icon" src="el-fuego-mark-white.png"/>
+<div class="brand-meta">
+<span class="brand-title">Position Size Calculator</span>
+<span class="brand-tagline">BUILT TO EXECUTE.</span>
+</div>
+</button>
+<div class="top-actions">
+<div class="status-row">
+<div aria-live="polite" class="status-pill">
+<span class="status-dot" id="statusDot"></span>
+<span class="live-txt" id="netBadge">CONNECTED</span>
+</div>
+</div>
+<button aria-label="Open Settings" class="icon-btn settings-button" id="quickSpecsBtn" title="Settings" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+</button>
+</div>
+</header>
+<nav aria-label="Main navigation" class="tabs" role="tablist">
+<button aria-selected="true" class="tab active" data-tab="calc" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"></path></svg><span>Calculator</span></button>
+<button aria-selected="false" class="tab" data-tab="history" id="historyTabBtn" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4.2 8.2A8.5 8.5 0 1 1 3.5 13"></path><path d="M3.2 4.8v4.4h4.4"></path><path d="M12 7.2v5.1l3.4 2"></path></svg><span>History</span></button>
+<button aria-selected="false" class="tab" data-tab="calendar" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"></path></svg><span>Calendar</span></button>
+</nav>
+<section id="calc">
+<div aria-label="Calculator mode" class="calc-mode-switch" role="tablist">
+<button aria-selected="true" class="calc-mode-btn active" data-calc-mode="size" role="tab" type="button">Position Size</button>
+<button aria-selected="false" class="calc-mode-btn" data-calc-mode="risk" role="tab" type="button">Risk Check</button>
+</div>
+<div id="positionSizeContent"><div class="b-screen">
+<div class="b-instrument-block">
+<div class="b-label-row"><span class="b-label">INSTRUMENT</span><span class="b-spec-mini" id="instrumentSpecMini">BROKER SPECS</span></div>
+<div class="b-instrument-line">
+<button aria-label="Choose instrument" class="b-symbol-select" id="openPicker" type="button"><span id="selectedSymbol">XAUUSD</span><span class="temp-tag hidden" id="tempBadge">ONE-TIME</span><span class="b-chevron">⌄</span><small id="selectedGroup">Gold Spot vs USD</small></button>
+<div aria-label="Quick instruments" class="b-quick" id="quickInstruments">
+<button data-quick-symbol="BTCUSD" type="button">BTCUSD</button><button data-quick-symbol="EURUSD" type="button">EURUSD</button><button data-quick-symbol="GBPUSD" type="button">GBPUSD</button><button data-quick-symbol="USDCAD" type="button">USDCAD</button>
+</div>
+</div>
+<button class="b-spec-status" id="specStatusBtn" type="button"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span>›</span></button>
+</div>
+<div class="b-fields">
+<div class="b-field"><label for="balance">ACCOUNT BALANCE</label><div class="b-input-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><select data-compact="1" data-select-title="Account currency" id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
+<div class="b-field"><label for="risk">RISK</label><div class="b-input-combo"><input class="num" id="risk" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" id="riskMode"><option value="percent">%</option><option value="cash">Cash</option></select></div><div class="b-risk-presets" id="presetBar"><button class="active" data-risk="1" type="button">1%</button><button data-risk="0.25" type="button">0.25%</button><button data-risk="0.5" type="button">0.5%</button><button data-risk="2" type="button">2%</button><button id="customRiskBtn" type="button">Custom</button></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
+<div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
+<div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
+<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT <span>OPTIONAL</span></label><div class="b-input-combo"><input class="num" id="tp" placeholder="Target price (optional)" step="any" type="number"/><span class="b-rr" id="rrBadge">Enter TP + SL</span></div></div>
+</div>
+<details class="b-advanced-risk"><summary>Advanced risk alert <span>Threshold <b id="riskAlertSummary">0.80%</b></span></summary><div class="b-field"><label for="riskAlertThreshold">RISK ALERT THRESHOLD (%)</label><input class="num" id="riskAlertThreshold" inputmode="decimal" max="10" min="0.05" step="0.05" type="number" value="0.8"/></div></details>
+<div aria-hidden="true" class="hidden"><label id="riskLabel">RISK PRESETS</label><div id="dirPill"></div><span id="entryLabelTag">Entry Price:</span><select id="symbol"><option value="XAUUSD">XAUUSD</option></select><select id="direction"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select><button id="marketModeBtn" type="button"></button><button id="limitModeBtn" type="button"></button><div id="quoteStrip"><span id="quoteStatus"></span><strong id="quoteBid"></strong><strong id="quoteAsk"></strong><span id="quoteDetails"></span><button id="refreshQuoteBtn" type="button"></button><strong id="quoteHeadline"></strong></div><button id="prevInst" type="button"></button><button id="nextInst" type="button"></button><button id="deleteActiveCustomBtn" type="button"></button></div>
+</div><section aria-live="polite" class="hero-card" id="heroCard">
+<div class="hero-top">
+<div class="hero-kicker">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2.3" viewbox="0 0 24 24" width="13"><rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="8" x2="10" y1="10" y2="10"></line><line x1="14" x2="16" y1="10" y2="10"></line><line x1="8" x2="10" y1="14" y2="14"></line><line x1="14" x2="16" y1="14" y2="14"></line><line x1="8" x2="16" y1="18" y2="18"></line></svg>
+<span id="heroKickerText">RECOMMENDED POSITION SIZE</span>
+</div>
+<div class="hero-actions">
+<button class="copy-pill hidden" id="copyResult" type="button">Copy</button>
+</div>
+</div>
+<div class="hero-main">
+<div class="hero-lots num" id="heroLots">— <small>LOTS</small></div>
+</div>
+<div class="hero-submsg hidden" id="heroSubmsg"></div>
+<div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
+<div><span class="mt5-volume-label">NEAREST VALID MT5 VOLUME · ROUNDED UP</span><strong class="num" id="mt5RoundedLots">—</strong></div>
+<span class="mt5-volume-note" id="mt5VolumeNote">Estimated loss uses this executable volume.</span>
+</div>
+<div class="telemetry-grid">
+<div class="tele-item">
+<span class="tele-label">Target Risk:</span>
+<span class="tele-val num" id="teleTarget">$50.00 USD</span>
+<span class="tele-sub num" id="teleTargetPct">1.00%</span>
+</div>
+<div class="tele-item">
+<span class="tele-label">Est. Loss @ MT5 Volume:</span>
+<span class="tele-val num" id="teleLoss">—</span>
+</div>
+<div class="tele-item">
+<span class="tele-label">Risk : Reward:</span>
+<span class="tele-val num" id="teleRR">Enter TP + SL</span>
+</div>
+</div>
+</section><button class="primary-cta" id="calculate" type="button">
+<span>CALCULATE POSITION SIZE</span>
+<span>→</span>
+</button></div>
+<div class="hidden" id="riskCheckContent">
+<div class="panel risk-check-intro">
+<div class="panel-head"><h2 class="panel-title">EXECUTED TRADE · RISK VERIFICATION</h2><span class="account-status">POST-ENTRY CHECK</span></div>
+<p class="risk-check-copy">Enter the volume and prices you actually placed in MT5. This checks the monetary stop-loss risk against your intended amount using the selected instrument’s saved broker specifications.</p>
+</div>
+<div class="panel">
+<div class="grid-2">
+<div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input aria-label="Selected instrument" autocomplete="off" class="ctrl" id="riskCheckSymbol" placeholder="Choose instrument" readonly="" spellcheck="false" type="text"/><button aria-label="Search instruments" class="btn-ghost" id="riskCheckPickSymbol" type="button">⌕</button></div></div>
+<div class="field"><label for="riskCheckDirection">DIRECTION</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
+<div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input class="ctrl num" id="riskCheckLots" min="0" placeholder="e.g. 0.25" step="any" type="number"/></div>
+<div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input class="ctrl num" id="riskCheckTarget" min="0" placeholder="Amount in account currency" step="any" type="number"/></div>
+<div class="field"><label for="riskCheckEntry">ACTUAL ENTRY PRICE</label><input class="ctrl num" id="riskCheckEntry" min="0" placeholder="Execution entry" step="any" type="number"/></div>
+<div class="field"><label for="riskCheckSL">ACTUAL STOP-LOSS</label><input class="ctrl num" id="riskCheckSL" min="0" placeholder="Stop-loss price" step="any" type="number"/></div>
+</div>
+<div class="risk-check-account"><span>Account currency</span><strong id="riskCheckCurrency">USD</strong><span>Broker specifications</span><strong id="riskCheckSpecState">Not checked</strong></div>
+<button class="primary-cta" id="runRiskCheck" type="button"><span>VERIFY ACTUAL TRADE RISK</span><span>→</span></button>
+<div aria-live="polite" class="risk-check-result" id="riskCheckResult"><div class="risk-check-empty">Your risk verification will appear here.</div></div>
+<p class="note">This is an estimate of stop-loss exposure. Spread, slippage, commissions, swaps, gaps and execution differences can change the realised loss.</p>
+</div>
+</div>
+</section>
+<section class="hidden settings-view" id="specs">
+<div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button aria-label="Return to Calculator" class="settings-back" id="backToCalcBtn" title="Return to Calculator" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6M9 12h11"></path></svg><span>Back</span></button></div>
+<div class="panel settings-theme-panel">
+<div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
+<button aria-label="Switch to light mode" class="icon-btn theme-toggle" id="themeToggle" title="Switch theme" type="button"><span id="themeIcon">☀</span></button>
+</div>
+<div class="panel entry-auto-setting">
+<div><h2 class="panel-title">MARKET ENTRY PRICE</h2><p class="note">Allow the indicative quote to update Entry automatically while Market pricing is selected. Manual edits always pause automatic updates.</p></div>
+<label class="switch-control" for="autoUpdateEntryPrice"><input id="autoUpdateEntryPrice" type="checkbox"/><span class="switch-track"><i></i></span><span class="switch-state" id="autoUpdateEntryState">ON</span></label>
+</div>
+<div class="panel" id="specsDrawer">
+<button aria-expanded="false" class="drawer-toggle" id="drawerToggleBtn" type="button">
+<span class="panel-title">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="14"><rect height="16" rx="2" width="18" x="3" y="4"></rect><line x1="7" x2="17" y1="9" y2="9"></line><line x1="7" x2="13" y1="13" y2="13"></line></svg>
           BROKER CONTRACT SPECIFICATIONS
         </span>
-        <span class="chev-rot">⌄</span>
-      </button>
-
-      <div class="spec-instrument-select field">
-        <label for="specInstrumentSelect">INSTRUMENT BEING EDITED</label>
-        <select id="specInstrumentSelect" class="ctrl" aria-label="Choose instrument for broker specifications"></select>
-        <p class="note">Choose the exact pair, index or token first. The values below will be saved only for that symbol.</p>
-      </div>
-      <div class="drawer-summary num" id="specSummary">
-        <span>Tick Size: <b id="sumTickSize">—</b></span>
-        <span>Tick Value: <b id="sumTickVal">—</b></span>
-        <span>Contract: <b id="sumContract">1</b></span>
-        <span>Step: <b id="sumStep">0.01</b></span>
-        <span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
-        <span>Profit Cur: <b id="sumCur">USD</b></span>
-      </div>
-
-      <div class="drawer-body hidden" id="drawerBody">
-        <div class="grid-2">
-          <div class="field"><label for="tickSize">Tick size</label><input id="tickSize" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.01"></div>
-          <div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input id="tickValue" class="ctrl num" type="number" step="any" placeholder="e.g. 1.00"></div>
-          <div class="field"><label for="tickCurrency">Tick value currency</label>
-            <select id="tickCurrency" data-select-title="MT5 profit currency">
-              <option>USD</option><option>JPY</option><option>EUR</option><option>GBP</option>
-              <option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
-            </select>
-          </div>
-          <div class="field"><label for="contractSize">Contract size</label><input id="contractSize" class="ctrl num" type="number" step="any" value="1"></div>
-          <div class="field"><label for="step">Volume step</label><input id="step" class="ctrl num" type="number" step="any" value="0.01"></div>
-          <div class="field"><label for="minVol">Minimum volume</label><input id="minVol" class="ctrl num" type="number" step="any" value="0.01"></div>
-          <div class="field full"><label for="maxVol">Maximum volume</label><input id="maxVol" class="ctrl num" type="number" step="any" value="100"></div>
-        </div>
-        <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
-        <div class="spec-actions">
-          <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
-          <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
-        </div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2 class="panel-title">SAVED BROKER SPECIFICATIONS</h2></div>
-      <div id="specList"></div>
-      <p class="note">Stored locally on this device. Only saved specifications are treated as verified in Risk Check.</p>
-    </div>
-    <div class="panel"><h2 class="panel-title">APP INFORMATION</h2><p class="note">EL_FUEGO Position Size Calculator · Built to Execute.</p><p class="note">Your calculator profile, saved instruments, broker specifications and history remain stored locally on this device.</p></div>
-  </section>
-
-  <section id="history" class="hidden">
-    <div class="panel">
-      <div class="panel-head">
-        <h2 class="panel-title">CALCULATION HISTORY</h2>
-        <button class="btn-ghost" id="clearHistory" type="button" style="padding:5px 10px;font-size:11.5px">Clear</button>
-      </div>
-      <div id="historyList"></div>
-    </div>
-  </section>
-
-  <section id="calendar" class="hidden">
-    <div class="calendar-hero">
-      <div class="calendar-kicker">EL_FUEGO'S MARKET DESK</div>
-      <div class="calendar-heading">Economic Calendar</div>
-      <div class="calendar-sub">The releases that matter to your FX pairs · West Africa Time (WAT)</div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><h2 class="panel-title">EVENT FILTERS</h2><span class="calendar-status" id="calendarCount">— events</span></div>
-      <div class="calendar-controls" id="calendarRangeControls">
-        <button type="button" class="cal-control active" data-range="today">Today</button>
-        <button type="button" class="cal-control" data-range="7days">Next 7 Days</button>
-        <button type="button" class="cal-control" data-range="month" id="monthRangeBtn">Month / Week</button>
-      </div>
-      <div class="month-week-picker hidden" id="monthWeekPicker">
-        <div class="month-picker-head">
-          <button type="button" class="month-nav" id="prevCalendarMonth" aria-label="Previous month">‹</button>
-          <strong id="calendarMonthLabel">Month</strong>
-          <button type="button" class="month-nav" id="nextCalendarMonth" aria-label="Next month">›</button>
-        </div>
-        <div class="month-weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
-        <div class="month-week-grid" id="calendarMonthGrid"></div>
-        <div class="month-picker-foot" id="selectedWeekLabel">Select a week to view its economic releases.</div>
-      </div>
-      <button type="button" class="calendar-filter-toggle" id="calendarFilterToggle" aria-expanded="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10m-7 7h4"/></svg> Currency &amp; impact filters</span><span id="calendarFilterSummary">All supported currencies · High / Medium / Low</span></button>
-      <div id="calendarAdvancedFilters" class="calendar-advanced-filters hidden">
-      <div class="cal-filter-label">Impact</div>
-      <div class="cal-chip-row" id="calendarImpactFilters">
-        <button type="button" class="cal-chip impact-high active" data-impact="high"><svg class="filter-folder high" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> High</button>
-        <button type="button" class="cal-chip impact-medium active" data-impact="medium"><svg class="filter-folder medium" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> Medium</button>
-        <button type="button" class="cal-chip impact-low" data-impact="low"><svg class="filter-folder low" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> Low</button>
-        <button type="button" class="cal-chip active" data-impact="holiday"><svg class="filter-folder holiday" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> Holiday</button>
-      </div>
-      <div class="cal-filter-label">Currencies · your supported pairs</div>
-      <div class="cal-chip-row" id="calendarCurrencyFilters">
-        <button type="button" class="cal-chip active" data-currency="USD"><span>🇺🇸</span> USD</button>
-        <button type="button" class="cal-chip active" data-currency="EUR"><span>🇪🇺</span> EUR</button>
-        <button type="button" class="cal-chip active" data-currency="GBP"><span>🇬🇧</span> GBP</button>
-        <button type="button" class="cal-chip active" data-currency="JPY"><span>🇯🇵</span> JPY</button>
-        <button type="button" class="cal-chip active" data-currency="CHF"><span>🇨🇭</span> CHF</button>
-        <button type="button" class="cal-chip active" data-currency="AUD"><span>🇦🇺</span> AUD</button>
-        <button type="button" class="cal-chip active" data-currency="NZD"><span>🇳🇿</span> NZD</button>
-        <button type="button" class="cal-chip active" data-currency="CAD"><span>🇨🇦</span> CAD</button>
-      </div>
-      </div>
-      <div class="calendar-toolbar"><span class="calendar-status" id="calendarUpdated">Not loaded yet</span><button type="button" class="quote-refresh" id="refreshCalendarBtn">↻ Refresh</button></div>
-      <div id="calendarEvents"><div class="cal-loading">Open Calendar to load economic releases.</div></div>
-      <div class="cal-credit">Calendar data by <a href="https://showmytrades.com/tools/economic-calendar" target="_blank" rel="noopener">ShowMyTrades</a></div>
-    </div>
-  </section>
-
-  <footer class="app-footer">© <span id="footerYear">2026</span> EL_FUEGO. All rights reserved.</footer>
-</main>
-
-<div class="cal-detail-backdrop" id="calDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="calDetailTitle">
-  <section class="cal-detail-sheet">
-    <div class="cal-detail-head"><div><span class="settings-eyebrow">EL_FUEGO · EVENT BRIEF</span><h2 id="calDetailTitle">Event details</h2></div><button type="button" class="cal-detail-close" id="closeCalDetail" aria-label="Close event details">×</button></div>
-    <div id="calDetailBody"></div>
-  </section>
+<span class="chev-rot">⌄</span>
+</button>
+<div class="spec-instrument-select field">
+<label for="specInstrumentSelect">INSTRUMENT BEING EDITED</label>
+<select aria-label="Choose instrument for broker specifications" class="ctrl" id="specInstrumentSelect"></select>
+<p class="note">Choose the exact pair, index or token first. The values below will be saved only for that symbol.</p>
 </div>
-
+<div class="drawer-summary num" id="specSummary">
+<span>Tick Size: <b id="sumTickSize">—</b></span>
+<span>Tick Value: <b id="sumTickVal">—</b></span>
+<span>Contract: <b id="sumContract">1</b></span>
+<span>Step: <b id="sumStep">0.01</b></span>
+<span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
+<span>Profit Cur: <b id="sumCur">USD</b></span>
+</div>
+<div class="drawer-body hidden" id="drawerBody">
+<div class="grid-2">
+<div class="field"><label for="tickSize">Tick size</label><input class="ctrl num" id="tickSize" min="0" placeholder="e.g. 0.01" step="any" type="number"/></div>
+<div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input class="ctrl num" id="tickValue" placeholder="e.g. 1.00" step="any" type="number"/></div>
+<div class="field"><label for="tickCurrency">Tick value currency</label>
+<select data-select-title="MT5 profit currency" id="tickCurrency">
+<option>USD</option><option>JPY</option><option>EUR</option><option>GBP</option>
+<option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option>
+</select>
+</div>
+<div class="field"><label for="contractSize">Contract size</label><input class="ctrl num" id="contractSize" step="any" type="number" value="1"/></div>
+<div class="field"><label for="step">Volume step</label><input class="ctrl num" id="step" step="any" type="number" value="0.01"/></div>
+<div class="field"><label for="minVol">Minimum volume</label><input class="ctrl num" id="minVol" step="any" type="number" value="0.01"/></div>
+<div class="field full"><label for="maxVol">Maximum volume</label><input class="ctrl num" id="maxVol" step="any" type="number" value="100"/></div>
+</div>
+<div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
+<div class="spec-actions">
+<button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
+<button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2 class="panel-title">SAVED BROKER SPECIFICATIONS</h2></div>
+<div id="specList"></div>
+<p class="note">Stored locally on this device. Only saved specifications are treated as verified in Risk Check.</p>
+</div>
+<div class="panel"><h2 class="panel-title">APP INFORMATION</h2><p class="note">EL_FUEGO Position Size Calculator · Built to Execute.</p><p class="note">Your calculator profile, saved instruments, broker specifications and history remain stored locally on this device.</p></div>
+</section>
+<section class="hidden" id="history">
+<div class="panel">
+<div class="panel-head">
+<h2 class="panel-title">CALCULATION HISTORY</h2>
+<button class="btn-ghost" id="clearHistory" style="padding:5px 10px;font-size:11.5px" type="button">Clear</button>
+</div>
+<div id="historyList"></div>
+</div>
+</section>
+<section class="hidden" id="calendar">
+<div class="calendar-hero">
+<div class="calendar-kicker">EL_FUEGO'S MARKET DESK</div>
+<div class="calendar-heading">Economic Calendar</div>
+<div class="calendar-sub">The releases that matter to your FX pairs · West Africa Time (WAT)</div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2 class="panel-title">EVENT FILTERS</h2><span class="calendar-status" id="calendarCount">— events</span></div>
+<div class="calendar-controls" id="calendarRangeControls">
+<button class="cal-control active" data-range="today" type="button">Today</button>
+<button class="cal-control" data-range="7days" type="button">Next 7 Days</button>
+<button class="cal-control" data-range="month" id="monthRangeBtn" type="button">Month / Week</button>
+</div>
+<div class="month-week-picker hidden" id="monthWeekPicker">
+<div class="month-picker-head">
+<button aria-label="Previous month" class="month-nav" id="prevCalendarMonth" type="button">‹</button>
+<strong id="calendarMonthLabel">Month</strong>
+<button aria-label="Next month" class="month-nav" id="nextCalendarMonth" type="button">›</button>
+</div>
+<div class="month-weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+<div class="month-week-grid" id="calendarMonthGrid"></div>
+<div class="month-picker-foot" id="selectedWeekLabel">Select a week to view its economic releases.</div>
+</div>
+<button aria-expanded="false" class="calendar-filter-toggle" id="calendarFilterToggle" type="button"><span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16M7 12h10m-7 7h4"></path></svg> Currency &amp; impact filters</span><span id="calendarFilterSummary">All supported currencies · High / Medium / Low</span></button>
+<div class="calendar-advanced-filters hidden" id="calendarAdvancedFilters">
+<div class="cal-filter-label">Impact</div>
+<div class="cal-chip-row" id="calendarImpactFilters">
+<button class="cal-chip impact-high active" data-impact="high" type="button"><svg aria-hidden="true" class="filter-folder high" viewbox="0 0 24 20"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"></path></svg> High</button>
+<button class="cal-chip impact-medium active" data-impact="medium" type="button"><svg aria-hidden="true" class="filter-folder medium" viewbox="0 0 24 20"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"></path></svg> Medium</button>
+<button class="cal-chip impact-low" data-impact="low" type="button"><svg aria-hidden="true" class="filter-folder low" viewbox="0 0 24 20"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"></path></svg> Low</button>
+<button class="cal-chip active" data-impact="holiday" type="button"><svg aria-hidden="true" class="filter-folder holiday" viewbox="0 0 24 20"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"></path></svg> Holiday</button>
+</div>
+<div class="cal-filter-label">Currencies · your supported pairs</div>
+<div class="cal-chip-row" id="calendarCurrencyFilters">
+<button class="cal-chip active" data-currency="USD" type="button"><span>🇺🇸</span> USD</button>
+<button class="cal-chip active" data-currency="EUR" type="button"><span>🇪🇺</span> EUR</button>
+<button class="cal-chip active" data-currency="GBP" type="button"><span>🇬🇧</span> GBP</button>
+<button class="cal-chip active" data-currency="JPY" type="button"><span>🇯🇵</span> JPY</button>
+<button class="cal-chip active" data-currency="CHF" type="button"><span>🇨🇭</span> CHF</button>
+<button class="cal-chip active" data-currency="AUD" type="button"><span>🇦🇺</span> AUD</button>
+<button class="cal-chip active" data-currency="NZD" type="button"><span>🇳🇿</span> NZD</button>
+<button class="cal-chip active" data-currency="CAD" type="button"><span>🇨🇦</span> CAD</button>
+</div>
+</div>
+<div class="calendar-toolbar"><span class="calendar-status" id="calendarUpdated">Not loaded yet</span><button class="quote-refresh" id="refreshCalendarBtn" type="button">↻ Refresh</button></div>
+<div id="calendarEvents"><div class="cal-loading">Open Calendar to load economic releases.</div></div>
+<div class="cal-credit">Calendar data by <a href="https://showmytrades.com/tools/economic-calendar" rel="noopener" target="_blank">ShowMyTrades</a></div>
+</div>
+</section>
+<footer class="app-footer">© <span id="footerYear">2026</span> EL_FUEGO. All rights reserved.</footer>
+</main>
+<div aria-labelledby="calDetailTitle" aria-modal="true" class="cal-detail-backdrop" id="calDetailBackdrop" role="dialog">
+<section class="cal-detail-sheet">
+<div class="cal-detail-head"><div><span class="settings-eyebrow">EL_FUEGO · EVENT BRIEF</span><h2 id="calDetailTitle">Event details</h2></div><button aria-label="Close event details" class="cal-detail-close" id="closeCalDetail" type="button">×</button></div>
+<div id="calDetailBody"></div>
+</section>
+</div>
 <!-- Centered Search & Instrument Picker -->
 <div class="modal-backdrop" id="pickerBackdrop">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <div>
-        <strong style="font-size:14.5px">Search &amp; Choose Instrument</strong>
-        <div style="font-size:11px;color:var(--muted)">Select a saved instrument or enter any custom pair / symbol</div>
-      </div>
-      <button class="btn-ghost" id="closePicker" type="button" style="padding:6px 10px">Close</button>
-    </div>
-    <div class="picker-search">
-      <input id="instrumentSearch" class="ctrl" type="search" placeholder="Type any pair or symbol (e.g. XAUUSD, BTCUSD, EURCAD, SOLUSD)…">
-    </div>
-    <div class="modal-scroll" id="instrumentChoices"></div>
-  </div>
+<div class="modal-sheet">
+<div class="modal-head">
+<div>
+<strong style="font-size:14.5px">Search &amp; Choose Instrument</strong>
+<div style="font-size:11px;color:var(--muted)">Select a saved instrument or enter any custom pair / symbol</div>
 </div>
-
-<div class="mild-warn-toast" id="mildLotWarning" role="status" aria-live="polite">
-  <div>
-    <div class="mild-warn-title">
-      <span>⚠</span>
-      <span id="mildLotWarningTitle">Risk Threshold Exceeded</span>
-    </div>
-    <div class="mild-warn-body" id="mildLotWarningText">Calculated risk exceeds your selected alert threshold.</div>
-  </div>
-  <button type="button" class="mild-warn-close" id="dismissLotWarning">OK</button>
+<button class="btn-ghost" id="closePicker" style="padding:6px 10px" type="button">Close</button>
 </div>
-
+<div class="picker-search">
+<input class="ctrl" id="instrumentSearch" placeholder="Type any pair or symbol (e.g. XAUUSD, BTCUSD, EURCAD, SOLUSD)…" type="search"/>
+</div>
+<div class="modal-scroll" id="instrumentChoices"></div>
+</div>
+</div>
+<div aria-live="polite" class="mild-warn-toast" id="mildLotWarning" role="status">
+<div>
+<div class="mild-warn-title">
+<span>⚠</span>
+<span id="mildLotWarningTitle">Risk Threshold Exceeded</span>
+</div>
+<div class="mild-warn-body" id="mildLotWarningText">Calculated risk exceeds your selected alert threshold.</div>
+</div>
+<button class="mild-warn-close" id="dismissLotWarning" type="button">OK</button>
+</div>
 <script>
 
 
@@ -3229,65 +3165,3 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 <script src="select-ui.js"></script>
 </body>
 </html>
-
-
-/* v35 — Screenshot B structural rebuild + coherent theme tokens.
-   Legacy visual overrides are intentionally neutralised here; calculation/data code is untouched. */
-#positionSizeContent{display:flex!important;flex-direction:column!important;gap:10px!important}
-#calculatorInputSuite{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:13px!important;padding:11px!important;display:flex;flex-direction:column;gap:9px;min-width:0}
-#calculatorInputSuite>.panel{display:contents!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-#calculatorInputSuite .compact-instrument-meta{display:none!important}
-#calculatorInputSuite .instrument-stage{min-height:42px!important;margin:0 0 5px!important;padding:0 10px!important;border-radius:9px!important;display:flex;align-items:center;gap:6px;background:var(--surface-2)!important;border:1px solid var(--line)!important}
-#calculatorInputSuite .instrument-center{min-height:40px!important;display:flex;align-items:center;justify-content:space-between;flex-direction:row!important;gap:8px;padding:0 4px!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#calculatorInputSuite .instrument-sym{font-size:14px!important;font-weight:800!important;color:var(--txt)!important}
-#calculatorInputSuite .instrument-desc{display:none!important}
-#calculatorInputSuite .nav-arrow{width:25px!important;min-width:25px!important;height:30px!important}
-#calculatorInputSuite .quick-instruments{margin:0!important;padding:0 0 2px!important;gap:6px!important}
-#calculatorInputSuite .account-grid{margin:0 0 7px!important;gap:8px!important}
-#calculatorInputSuite .field label{margin-bottom:4px!important}
-#calculatorInputSuite .input-combo{min-height:42px!important;border-radius:8px!important}
-#calculatorInputSuite .input-combo input,#calculatorInputSuite .input-combo select{min-height:40px!important}
-#calculatorInputSuite .seg-bar{margin-top:1px!important;min-height:36px!important}
-#calculatorInputSuite .risk-readout{margin:3px 0 0!important;padding:0!important}
-#calculatorInputSuite .risk-alert-disclosure{margin:5px 0 0!important;padding-top:6px!important}
-#calculatorInputSuite .trade-inline-tools{display:flex;justify-content:flex-end;min-height:0}
-#calculatorInputSuite .price-mode-row.compact-order-mode{margin:0!important;justify-content:flex-start!important}
-#calculatorInputSuite .price-mode-row .order-mode-label{display:none!important}
-#calculatorInputSuite .price-mode-btn{display:none!important}
-#calculatorInputSuite .trade-pills{gap:8px!important}
-#calculatorInputSuite .trade-pills .pill-box{padding:7px 9px!important;gap:3px!important;min-height:64px!important}
-#calculatorInputSuite .trade-pills .pill-tag{margin:0!important}
-#calculatorInputSuite .trade-pills .pill-box input{min-height:34px!important;padding:4px 0!important}
-#calculatorInputSuite .rr-readout{display:none!important}
-#calculatorInputSuite .spec-status{margin:3px 0 0!important;min-height:28px!important;padding:5px 8px!important}
-
-/* One source of truth for both themes. */
-:root{color-scheme:dark;--bg:#09090B;--surface:#121215;--surface-2:#19191E;--surface-3:#222228;--line:rgba(255,255,255,.09);--line-strong:rgba(212,175,55,.34);--muted:#A1A1AA;--txt:#F4F4F5;--green:#D4AF37;--green-dim:#292313;--red:#E11D48;--red-dim:#32151d;--amber:#D4AF37;--blue:#A1A1AA}
-:root[data-theme="light"]{color-scheme:light;--bg:#F4F2EC;--surface:#FFFEFA;--surface-2:#F3F0E8;--surface-3:#EAE5D9;--line:#DED8CB;--line-strong:#CDBB8A;--muted:#746F64;--txt:#26241F;--green:#8A6818;--green-dim:#F3EBD5;--red:#B83D4B;--red-dim:#F8E9EA;--amber:#946B16;--blue:#746F64}
-html,body{background:var(--bg)!important;color:var(--txt)!important}
-body{background:var(--bg)!important;color:var(--txt)!important}
-:root[data-theme="light"] .wrap,:root[data-theme="light"] #calc,:root[data-theme="light"] #positionSizeContent{color:var(--txt)!important}
-:root[data-theme="light"] .panel,:root[data-theme="light"] #calculatorInputSuite,:root[data-theme="light"] .calendar-hero,:root[data-theme="light"] .risk-result-card,:root[data-theme="light"] .risk-check-empty{background:var(--surface)!important;color:var(--txt)!important;border-color:var(--line)!important;box-shadow:none!important}
-:root[data-theme="light"] .input-combo,:root[data-theme="light"] input.ctrl,:root[data-theme="light"] select.ctrl,:root[data-theme="light"] .pill-box,:root[data-theme="light"] .risk-box,:root[data-theme="light"] .seg-bar,:root[data-theme="light"] .instrument-stage,:root[data-theme="light"] .instrument-center,:root[data-theme="light"] .quick-instruments button,:root[data-theme="light"] .btn-ghost,:root[data-theme="light"] .icon-btn,:root[data-theme="light"] .quote-chip,:root[data-theme="light"] .cal-control,:root[data-theme="light"] .cal-chip,:root[data-theme="light"] .calendar-filter-toggle,:root[data-theme="light"] .calendar-advanced-filters,:root[data-theme="light"] .month-week-picker,:root[data-theme="light"] .month-nav{background:var(--surface-2)!important;color:var(--txt)!important;border-color:var(--line)!important;box-shadow:none!important}
-:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{color:var(--txt)!important;accent-color:var(--green)}
-:root[data-theme="light"] input::placeholder,:root[data-theme="light"] textarea::placeholder{color:#969083!important}
-:root[data-theme="light"] .input-combo:has(#balance){background:var(--surface-2)!important;border-color:var(--line)!important}
-:root[data-theme="light"] .input-combo select{background:transparent!important;color:var(--txt)!important}
-:root[data-theme="light"] .panel-title,:root[data-theme="light"] .field label,:root[data-theme="light"] .pill-tag,:root[data-theme="light"] .brand-title,:root[data-theme="light"] .calendar-heading,:root[data-theme="light"] .cal-event-title,:root[data-theme="light"] .calendar-day strong,:root[data-theme="light"] .settings-heading h1,:root[data-theme="light"] .risk-result-values strong,:root[data-theme="light"] .risk-result-difference{color:var(--txt)!important}
-:root[data-theme="light"] .note,:root[data-theme="light"] .drawer-summary,:root[data-theme="light"] .list-sub,:root[data-theme="light"] .cal-time,:root[data-theme="light"] .cal-values,:root[data-theme="light"] .calendar-sub,:root[data-theme="light"] .calendar-kicker{color:var(--muted)!important}
-:root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#FFF9E9,#FFFEFA)!important;border-color:#E5D7B5!important;color:#26241F!important}
-:root[data-theme="light"] .hero-lots,:root[data-theme="light"] .primary-cta{color:#30250C!important}
-:root[data-theme="light"] .tabs{background:rgba(255,254,250,.98)!important;border-color:var(--line)!important}
-:root[data-theme="light"] .tab{color:var(--muted)!important}
-:root[data-theme="light"] .tab.active,:root[data-theme="light"] .seg-btn.active,:root[data-theme="light"] .calc-mode-btn.active,:root[data-theme="light"] .cal-control.active,:root[data-theme="light"] .cal-chip.active{background:#F1E8D1!important;color:#765A18!important;border-color:#D8C696!important}
-:root[data-theme="light"] .modal-sheet,:root[data-theme="light"] .cal-detail-sheet{background:var(--surface)!important;color:var(--txt)!important;border-color:var(--line)!important}
-:root[data-theme="light"] .modal-sheet input,:root[data-theme="light"] .modal-sheet select,:root[data-theme="light"] .cal-detail-sheet input,:root[data-theme="light"] .cal-detail-sheet select{background:var(--surface-2)!important;color:var(--txt)!important;border-color:var(--line)!important}
-:root[data-theme="light"] .calendar-day{background:transparent!important;color:var(--txt)!important;border-color:var(--line)!important}
-:root[data-theme="light"] .calendar-event{background:transparent!important;border-bottom-color:var(--line)!important}
-:root[data-theme="light"] .cal-currency strong,:root[data-theme="light"] .cal-expanded-values strong,:root[data-theme="light"] .cal-values b{color:var(--txt)!important}
-:root[data-theme="light"] .settings-back,:root[data-theme="light"] .spec-status{background:var(--surface-2)!important;color:var(--txt)!important;border-color:var(--line)!important}
-:root[data-theme="light"] .app-footer{color:var(--muted)!important}
-:root[data-theme="light"] .switch-track{background:#E2DED4!important;border-color:#D2CCBE!important}
-:root[data-theme="light"] .switch-track i{background:#fff!important}
-:root[data-theme="light"] .switch-control input:checked+.switch-track{background:#E9DDBD!important;border-color:#CBB36F!important}
-:root[data-theme="light"] .switch-control input:checked+.switch-track i{background:#8A6818!important}
