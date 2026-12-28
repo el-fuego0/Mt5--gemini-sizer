@@ -105,3 +105,7 @@ See `CHANGELOG-V37-CATEGORIZED-INSTRUMENTS.txt` for the categorized picker, comp
 ## v38 Specification Review
 
 See `CHANGELOG-V38-SPEC-REVIEW.txt` for the complete change list. The built-in catalogue is intentionally limited to 14 currency pairs, XAUUSD/XAGUSD, BTCUSD/ETHUSD, and US30/NAS100/US500. The calculator home displays five compact quick picks; the full approved catalogue remains in the categorized picker. Generic broker specifications remain unverified estimates unless confirmed by an actual broker integration.
+
+## v39 Final UX Refinement
+
+See `CHANGELOG-V39-FINAL-UX.txt` for the final focused UI refinement. The instrument row now adapts to actual usage, without hard-coded BTCUSD injection; one-time symbols are not persisted as saved instruments; new symbols can be explicitly saved under a selected category; saved custom instruments are grouped by category; and Target Risk displays the monetary amount first with the equivalent percentage beneath it. The service-worker cache is v39. Existing price and calendar Workers remain unchanged.
