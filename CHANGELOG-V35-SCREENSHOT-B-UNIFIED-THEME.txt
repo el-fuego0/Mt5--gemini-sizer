@@ -1,0 +1,15 @@
+EL_FUEGO Position Size Calculator — v35
+
+Structural changes based on reference image 1000756981 (Screenshot B).
+
+- Replaced the separate Instrument, Account & Risk, and Trade Details cards with one unified calculator input surface.
+- Removed redundant section headers and nested card boundaries.
+- Compressed instrument selector, account/risk fields, risk presets, direction, entry, stop-loss and optional take-profit into a continuous compact layout.
+- Hid the obsolete Market/Limit selector buttons; existing market-default/manual-entry behaviour and internal state remain available to the calculation logic.
+- Repaired broker contract specifications disclosure: the control is clickable, its chevron is visible, and its fields are hidden until expanded.
+- Reworked light mode around a single set of theme variables and added explicit light-surface/input/modal/navigation overrides.
+- Set CSS color-scheme to light in light mode so native controls no longer retain dark browser styling.
+
+Root cause of mixed daylight appearance in v34: multiple generations of appended CSS competed. Several later rules hard-coded dark backgrounds and text with !important, including html/body, panels, inputs, modal surfaces and the broker-specification drawer. Earlier light-theme selectors could not override all of them. v35 adds a final coherent theme layer with higher-priority theme-specific rules.
+
+Preserved: calculation JavaScript, broker specification fields/data, instrument catalogue/custom additions, price-feed and calendar Workers, history/storage key, PWA files and branding.
