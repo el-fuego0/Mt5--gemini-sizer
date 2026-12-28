@@ -1420,6 +1420,24 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 :root[data-theme="dark"] .input-combo,:root[data-theme="dark"] input.ctrl,:root[data-theme="dark"] select.ctrl{background:#18181D!important;color:#F4F4F5!important;border-color:#34343C!important;}
 
 </style>
+
+<style id="v37-instrument-catalogue">
+#positionSizeContent .b-quick{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px!important;overflow:visible!important;white-space:normal!important;border:0!important;background:transparent!important;}
+#positionSizeContent .b-quick button{min-width:0;height:30px!important;min-height:30px!important;padding:0 3px!important;border:1px solid var(--ef-control-border)!important;border-radius:7px!important;background:var(--ef-control)!important;color:var(--ef-muted)!important;font-size:9.5px!important;font-weight:750;overflow:hidden;text-overflow:ellipsis;}
+#positionSizeContent .b-quick button.active{border-color:var(--ef-accent)!important;background:var(--ef-accent-soft)!important;color:var(--ef-accent)!important;}
+#positionSizeContent .b-instrument-line{grid-template-columns:minmax(108px,.72fr) minmax(0,1.7fr)!important;align-items:start!important;}
+.picker-category-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;}
+.picker-category-tabs::-webkit-scrollbar{display:none;}
+.picker-category-tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;}
+.picker-category-tabs button.active{background:var(--accent-soft,var(--surface-3));border-color:var(--accent,var(--line-strong));color:var(--accent,var(--txt));}
+.instrument-option{cursor:pointer;}
+.instrument-option .mkt-btn,.instrument-option .opt-del-btn{cursor:pointer;}
+.online-match-desc{font-size:11px;color:var(--muted);margin-top:3px;}
+.online-match-actions{display:flex;gap:8px;margin-top:10px;}
+.online-match-actions button{flex:1;min-width:0;}
+@media(max-width:380px){#positionSizeContent .b-quick{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px!important;}#positionSizeContent .b-quick button{font-size:8.5px!important;padding:0 1px!important;}}
+</style>
+
 </head>
 <body>
 <main class="wrap">
@@ -1665,8 +1683,11 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <button class="btn-ghost" id="closePicker" style="padding:6px 10px" type="button">Close</button>
 </div>
+<div class="picker-category-tabs" id="pickerCategoryTabs" role="tablist" aria-label="Instrument categories">
+<button type="button" class="active" data-picker-category="all">All</button><button type="button" data-picker-category="forex">Currencies</button><button type="button" data-picker-category="metal">Metals</button><button type="button" data-picker-category="crypto">Crypto</button><button type="button" data-picker-category="index">Indices</button><button type="button" data-picker-category="energy">Other</button>
+</div>
 <div class="picker-search">
-<input class="ctrl" id="instrumentSearch" placeholder="Type any pair or symbol (e.g. XAUUSD, BTCUSD, EURCAD, SOLUSD)…" type="search"/>
+<input class="ctrl" id="instrumentSearch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Search pairs or instruments…" type="search"/>
 </div>
 <div class="modal-scroll" id="instrumentChoices"></div>
 </div>
@@ -1837,7 +1858,14 @@ const CATALOG = {
   SUIUSD: { name: 'Sui vs USD', kind: 'crypto', binance: 'SUIUSDT', cg: 'sui' }
 };
 
-const BUILTIN_SYMBOLS = [...$('symbol').options].filter(o => o.value).map(o => o.value);
+// The full catalogue is the source of truth; the hidden legacy select is only a JS compatibility hook.
+const BUILTIN_SYMBOLS = Object.keys(CATALOG);
+$('symbol').innerHTML = BUILTIN_SYMBOLS.map(k => `<option value="${k}">${k}</option>`).join('');
+const QUICK_ACCESS_SYMBOLS = ['EURUSD','GBPUSD','USDJPY','USDCHF','USDCAD','AUDUSD','NZDUSD','XAUUSD','XAGUSD','BTCUSD','ETHUSD','NAS100','US30','US500','GBPJPY'];
+let pickerCategory = 'all';
+function catalogCategory(kind){ return ({fx:'forex',forex:'forex',metal:'metal',crypto:'crypto',index:'index',energy:'energy'})[String(kind||'').toLowerCase()] || 'other'; }
+function categoryTitle(kind){ return ({forex:'Currencies',metal:'Metals',crypto:'Crypto',index:'Indices',energy:'Commodities / Energy',other:'Other'})[kind] || 'Other'; }
+
 
 function getCustomPairConfig(symbol) {
   return (store.customPairs || []).find(p => p.symbol === symbol) || null;
@@ -2494,7 +2522,7 @@ function updateSelectedLabel() {
 }
 function refreshQuickInstruments(){
   const host=$('quickInstruments'); if(!host) return;
-  const recent=[...new Set([sym(),...(store.recentSymbols||[]).filter(Boolean)])].slice(0,5);
+  const recent=[...new Set([...(store.recentSymbols||[]).filter(Boolean),...QUICK_ACCESS_SYMBOLS])].slice(0,15);
   host.innerHTML=recent.map(symbol=>`<button type="button" data-quick-symbol="${escapeHTML(symbol)}" class="${symbol===sym()?'active':''}">${escapeHTML(symbol)}</button>`).join('');
   host.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.addEventListener('click',()=>selectInstrument(btn.dataset.quickSymbol,false)));
 }
@@ -2614,10 +2642,8 @@ $('nextInst').onclick = () => {
   selectInstrument(list[nextIdx], false);
 };
 
-const pickerItems = [...$('symbol').options].filter(o => o.value).map(o => ({
-  value: o.value,
-  label: o.textContent,
-  group: o.parentElement?.label || 'Other'
+const pickerItems = Object.entries(CATALOG).map(([value, meta]) => ({
+  value, label: `${value} — ${meta.name}`, group: categoryTitle(catalogCategory(meta.kind)), category: catalogCategory(meta.kind)
 }));
 
 function getCatalogMatches(qClean, qLower, alreadySavedSet) {
@@ -2647,136 +2673,45 @@ function renderPicker(query = '') {
   const qRaw = query.trim();
   const q = qRaw.toLowerCase();
   const qClean = qRaw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const customList = (store.customPairs || []).filter(p => p.symbol.toLowerCase().includes(q));
-  const localList = pickerItems.filter(x => (x.value + ' ' + x.label + ' ' + x.group).toLowerCase().includes(q));
-
+  const customList = (store.customPairs || []).filter(p => p.symbol.toLowerCase().includes(q) && (pickerCategory==='all' || catalogCategory(p.category || p.kind)===pickerCategory));
+  const localList = pickerItems.filter(x => (pickerCategory==='all' || x.category===pickerCategory) && (x.value + ' ' + x.label + ' ' + x.group).toLowerCase().includes(q));
   const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => p.symbol)]);
-  const catalogMatches = qClean.length >= 1
-    ? getCatalogMatches(qClean, q, alreadySavedSet)
-    : [];
-
+  const catalogMatches = qClean.length >= 1 ? getCatalogMatches(qClean, q, alreadySavedSet) : [];
   let html = '';
-  if(!q){
+  if (!q) {
     const recent=[...new Set([sym(),...(store.recentSymbols||[]).filter(Boolean)])].slice(0,8);
-    if(recent.length) html += '<div class="picker-group">RECENTLY USED</div><div class="instrument-grid">' + recent.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div style="min-width:0"><strong>${escapeHTML(symbol)}</strong><small>${escapeHTML(instrumentGroup(symbol))}</small></div></button>`).join('') + '</div>';
+    if(recent.length) html += '<div class="picker-group">Recently Used</div><div class="instrument-grid">' + recent.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>${escapeHTML(instrumentGroup(symbol))}</small></div></button>`).join('') + '</div>';
   }
-
   if (catalogMatches.length) {
-    html += `<div class="picker-group">Matching Instruments</div><div class="instrument-grid">` + catalogMatches.map(([k, v]) => `
-      <div class="instrument-option ${k.startsWith(qClean) ? 'selected' : ''}" data-use-once="${k}">
-        <div style="min-width:0">
-          <strong>${k}</strong>
-          <small>${v.name}</small>
-        </div>
-        <button type="button" class="mkt-btn" style="padding:3px 7px;font-size:10px" data-save-use="${k}">Save</button>
-      </div>
-    `).join('') + '</div>';
+    html += '<div class="picker-group">Catalogue Matches</div><div class="instrument-grid">' + catalogMatches.map(([k,v])=>`<div class="instrument-option" data-use-once="${k}"><div><strong>${k}</strong><small>${escapeHTML(v.name)}</small></div><button type="button" class="mkt-btn" data-save-use="${k}">Save</button></div>`).join('') + '</div>';
   }
-
-
   if (biquoteSearchQuery === qRaw && biquoteSearchResults.length) {
-    html += '<div class="picker-group">Biquote Library</div><div class="bq-results">' +
-      biquoteSearchResults.map(item => `
-        <button type="button" class="bq-result" data-bq-use="${escapeHTML(item.symbol)}">
-          <span><strong>${escapeHTML(item.symbol)}</strong><small>${escapeHTML(item.description || item.name || item.type || 'Biquote instrument')}</small></span>
-          <span class="quote-status">Use once</span>
-        </button>`).join('') + '</div>';
+    html += '<div class="picker-group">Online Biquote Results</div><div class="instrument-grid">' + biquoteSearchResults.map(item=>`<button type="button" class="bq-result" data-bq-use="${escapeHTML(item.symbol)}"><span><strong>${escapeHTML(item.symbol)}</strong><small>${escapeHTML(item.description || item.name || item.type || 'Biquote instrument')}</small></span><span class="quote-status">Use</span></button>`).join('') + '</div>';
   } else if (qRaw.length >= 2 && biquoteSearchQuery === qRaw) {
-    html += '<div class="bq-result-note">No matching instruments found in Biquote library.</div>';
+    html += '<div class="bq-result-note">No online matches found.</div>';
   }
-
   if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
-    const catInfo = CATALOG[qClean];
-    const inferredKind = classifyInstrumentForImpact(qClean);
-    const customConfig = getCustomPairConfig(qClean);
-    const savedCategory = String(customConfig?.category || customConfig?.kind || '').toLowerCase();
-    const categoryNames = {forex:'Forex',metal:'Metals',index:'Indices',crypto:'Crypto',energy:'Commodities'};
-    const categoryUI = inferredKind !== 'unknown'
-      ? `<div class="category-hint">Detected category · <b>${categoryNames[inferredKind] || inferredKind}</b></div>`
-      : `<label class="custom-category-label" for="customInstrumentCategory">CATEGORY REQUIRED TO SAVE</label><select id="customInstrumentCategory" class="ctrl custom-category-select"><option value="">Choose asset category</option><option value="forex" ${savedCategory==='forex'?'selected':''}>Forex</option><option value="metal" ${savedCategory==='metal'?'selected':''}>Metals</option><option value="index" ${savedCategory==='index'?'selected':''}>Indices</option><option value="crypto" ${savedCategory==='crypto'?'selected':''}>Crypto</option><option value="energy" ${savedCategory==='energy'?'selected':''}>Commodities / Energy</option><option value="unknown">Other / Unmapped</option></select>`;
-    const desc = catInfo ? catInfo.name : (inferredKind !== 'unknown' ? `${categoryNames[inferredKind] || inferredKind} · Detected` : 'Custom Symbol · Category unknown');
-
-    html += `
-      <div class="online-match-card">
-        <div class="online-match-head">
-          <div>
-            <strong style="font-size:14px;color:var(--txt)">${qClean}</strong>
-            <div style="font-size:11px;color:var(--muted)">${desc} · Manual Entry Price</div>
-          </div>
-        </div>
-        ${categoryUI}
-        <div class="online-match-actions">
-          <button type="button" class="mkt-btn" style="flex:1;padding:7px 10px" data-use-once="${qClean}">Use Once</button>
-          <button type="button" class="btn-ghost" style="flex:1;padding:7px 10px;font-size:11.5px" data-save-use="${qClean}">Save to My Instruments &amp; Use</button>
-        </div>
-      </div>`;
+    const catInfo=CATALOG[qClean], inferredKind=classifyInstrumentForImpact(qClean), customConfig=getCustomPairConfig(qClean);
+    const savedCategory=String(customConfig?.category || customConfig?.kind || '').toLowerCase();
+    const categoryNames={forex:'Currencies',metal:'Metals',index:'Indices',crypto:'Crypto',energy:'Commodities / Energy'};
+    const categoryUI=inferredKind!=='unknown'?`<div class="category-hint">Category · <b>${categoryNames[inferredKind] || inferredKind}</b></div>`:`<label class="custom-category-label" for="customInstrumentCategory">SAVE UNDER</label><select id="customInstrumentCategory" class="ctrl custom-category-select"><option value="">Choose category</option><option value="forex" ${savedCategory==='forex'?'selected':''}>Currencies</option><option value="metal" ${savedCategory==='metal'?'selected':''}>Metals</option><option value="index" ${savedCategory==='index'?'selected':''}>Indices</option><option value="crypto" ${savedCategory==='crypto'?'selected':''}>Crypto</option><option value="energy" ${savedCategory==='energy'?'selected':''}>Commodities / Energy</option><option value="unknown">Other</option></select>`;
+    html += `<div class="online-match-card"><div class="online-match-head"><div><strong>${qClean}</strong><div class="online-match-desc">${escapeHTML(catInfo?.name || categoryNames[inferredKind] || 'Custom instrument')}</div></div></div>${categoryUI}<div class="online-match-actions"><button type="button" class="mkt-btn" data-use-once="${qClean}">Use Once</button><button type="button" class="btn-ghost" data-save-use="${qClean}">Save to My Instruments</button></div></div>`;
   }
-
   if (customList.length) {
-    html += '<div class="picker-group">MY INSTRUMENTS</div><div class="instrument-grid">' + customList.map(p => `
-      <div class="instrument-option ${p.symbol === sym() ? 'selected' : ''}" data-pick="${p.symbol}">
-        <div style="min-width:0">
-          <strong>${p.symbol}</strong>
-          <small>${instrumentGroup(p.symbol)}</small>
-        </div>
-        <button type="button" class="opt-del-btn" data-del-opt="${p.symbol}" title="Delete ${p.symbol}">×</button>
-      </div>
-    `).join('') + '</div>';
+    html += '<div class="picker-group">My Instruments</div><div class="instrument-grid">' + customList.map(p=>`<div class="instrument-option ${p.symbol===sym()?'selected':''}" data-pick="${escapeHTML(p.symbol)}"><div><strong>${escapeHTML(p.symbol)}</strong><small>${escapeHTML(instrumentGroup(p.symbol))}</small></div><button type="button" class="opt-del-btn" data-del-opt="${escapeHTML(p.symbol)}" title="Delete ${escapeHTML(p.symbol)}">×</button></div>`).join('') + '</div>';
   }
-
-  const groups = [...new Set(localList.map(x => x.group))];
-  groups.forEach(g => {
-    html += `<div class="picker-group">${g}</div><div class="instrument-grid">` + localList.filter(x => x.group === g).map(x => `
-      <button type="button" class="instrument-option ${x.value === sym() ? 'selected' : ''}" data-pick="${x.value}">
-        <div style="min-width:0">
-          <strong>${x.value}</strong>
-          <small>${x.label.replace(x.value, '').replace(/^\s*[—-]\s*/, '')}</small>
-        </div>
-      </button>
-    `).join('') + '</div>';
+  const groups=[...new Set(localList.map(x=>x.category))];
+  groups.forEach(g=>{
+    const groupItems=localList.filter(x=>x.category===g);
+    html += `<div class="picker-group">${categoryTitle(g)}</div><div class="instrument-grid">` + groupItems.map(x=>`<button type="button" class="instrument-option ${x.value===sym()?'selected':''}" data-pick="${x.value}"><div><strong>${x.value}</strong><small>${escapeHTML(CATALOG[x.value]?.name || '')}</small></div></button>`).join('') + '</div>';
   });
-
-  if (!html) {
-    html = '<div class="empty">Type any pair or symbol (e.g. BTCUSD, EURCAD, SOLUSD) to select or save it.</div>';
-  }
-
-  $('instrumentChoices').innerHTML = html;
-
-  $('instrumentChoices').querySelectorAll('[data-pick]').forEach(el => {
-    el.onclick = e => {
-      if (e.target.dataset.delOpt) return;
-      selectInstrument(el.dataset.pick, false);
-    };
-  });
-  $('instrumentChoices').querySelectorAll('[data-use-once]').forEach(el => {
-    el.onclick = e => {
-      if (e.target.dataset.saveUse) return;
-      selectInstrument(el.dataset.useOnce, false);
-    };
-  });
-  $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn => {
-    btn.onclick = e => {
-      e.stopPropagation();
-      const symbol = btn.dataset.saveUse;
-      let category = classifyInstrumentForImpact(symbol);
-      if (category === 'unknown') {
-        const chosen = $('customInstrumentCategory')?.value || '';
-        if (!chosen) { alert('Choose the asset category before saving this instrument.'); $('customInstrumentCategory')?.focus(); return; }
-        category = chosen;
-      }
-      selectInstrument(symbol, true, category);
-    };
-  });
-  $('instrumentChoices').querySelectorAll('[data-del-opt]').forEach(btn => {
-    btn.onclick = e => {
-      e.stopPropagation();
-      deleteCustomSymbol(btn.dataset.delOpt);
-      renderPicker($('instrumentSearch').value);
-    };
-  });
-  $('instrumentChoices').querySelectorAll('[data-bq-use]').forEach(btn => {
-    btn.onclick = () => selectInstrument(btn.dataset.bqUse, false);
-  });
+  if (!html) html='<div class="empty">No matches in this category. Search online or enter a symbol to add it.</div>';
+  $('instrumentChoices').innerHTML=html;
+  $('instrumentChoices').querySelectorAll('[data-pick]').forEach(el=>el.onclick=e=>{if(e.target.dataset.delOpt)return;selectInstrument(el.dataset.pick,false);});
+  $('instrumentChoices').querySelectorAll('[data-use-once]').forEach(el=>el.onclick=e=>{if(e.target.dataset.saveUse)return;selectInstrument(el.dataset.useOnce,false);});
+  $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const symbol=btn.dataset.saveUse;let category=classifyInstrumentForImpact(symbol);if(category==='unknown'){const chosen=$('customInstrumentCategory')?.value||'';if(!chosen){alert('Choose a category before saving this instrument.');$('customInstrumentCategory')?.focus();return;}category=chosen;}selectInstrument(symbol,true,category);});
+  $('instrumentChoices').querySelectorAll('[data-del-opt]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();deleteCustomSymbol(btn.dataset.delOpt);renderPicker($('instrumentSearch').value);});
+  $('instrumentChoices').querySelectorAll('[data-bq-use]').forEach(btn=>btn.onclick=()=>selectInstrument(btn.dataset.bqUse,false));
 }
 
 async function searchBiquoteLibrary(query) {
@@ -2842,9 +2777,9 @@ $('openPicker').onclick = () => {
   pickerTarget='calculator';
   $('pickerBackdrop').classList.add('open');
   $('instrumentSearch').value = '';
+  pickerCategory='all'; $('pickerCategoryTabs').querySelectorAll('[data-picker-category]').forEach(b=>b.classList.toggle('active',b.dataset.pickerCategory==='all'));
   biquoteSearchResults = []; biquoteSearchQuery = '';
   renderPicker('');
-  requestAnimationFrame(() => $('instrumentSearch').focus());
 };
 $('closePicker').onclick = () => $('pickerBackdrop').classList.remove('open');
 $('pickerBackdrop').onclick = e => { if (e.target === $('pickerBackdrop')) $('pickerBackdrop').classList.remove('open'); };
@@ -2853,6 +2788,7 @@ $('instrumentSearch').oninput = e => {
   renderPicker(q);
   searchBiquoteLibrary(q);
 };
+$('pickerCategoryTabs').addEventListener('click', e => { const btn=e.target.closest('[data-picker-category]'); if(!btn)return; pickerCategory=btn.dataset.pickerCategory; $('pickerCategoryTabs').querySelectorAll('[data-picker-category]').forEach(b=>b.classList.toggle('active',b===btn)); renderPicker($('instrumentSearch').value); });
 
 $('riskMode').onchange = () => { $('riskHistory')?.classList.add('hidden'); persistAccountProfile(); updateRiskLabel(); runCalculation(true); };
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
@@ -3082,7 +3018,7 @@ function setCalcMode(mode) {
 }
 document.querySelectorAll('[data-calc-mode]').forEach(btn => btn.addEventListener('click', () => setCalcMode(btn.dataset.calcMode)));
 $('riskCheckTarget').addEventListener('input', () => { $('riskCheckTarget').dataset.userEdited = '1'; });
-function openRiskInstrumentPicker(){pickerTarget='risk';$('pickerBackdrop').classList.add('open');$('instrumentSearch').value='';biquoteSearchResults=[];biquoteSearchQuery='';renderPicker('');requestAnimationFrame(()=>$('instrumentSearch').focus());}
+function openRiskInstrumentPicker(){pickerTarget='risk';$('pickerBackdrop').classList.add('open');$('instrumentSearch').value='';pickerCategory='all';$('pickerCategoryTabs').querySelectorAll('[data-picker-category]').forEach(b=>b.classList.toggle('active',b.dataset.pickerCategory==='all'));biquoteSearchResults=[];biquoteSearchQuery='';renderPicker('');}
 $('riskCheckPickSymbol').addEventListener('click',openRiskInstrumentPicker);$('riskCheckSymbol').addEventListener('click',openRiskInstrumentPicker);
 $('currency').addEventListener('change', () => { $('riskCheckCurrency').textContent = $('currency').value; });
 $('riskCheckSymbol').addEventListener('input', () => {
@@ -3244,7 +3180,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=36').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=37').catch(() => {});
 }
 
 

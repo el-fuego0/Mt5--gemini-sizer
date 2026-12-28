@@ -96,3 +96,8 @@ This build applies the black/obsidian and champagne-gold visual correction, visi
 - Past-week selection is enabled within the retained 30-day calendar window. Calendar data is cached locally and refreshed in the background so the last available data remains visible during refresh or transient failure.
 - The existing Biquote Worker, economic-calendar Worker, broker-specification field model, calculation formula, local storage key (`mt5ps_v1`) and PWA shell are retained. The service-worker cache version is v34.
 - No Worker was changed or deployed. Browser end-to-end testing remains a separate required device check.
+
+
+## v37 Instrument Catalogue
+
+See `CHANGELOG-V37-CATEGORIZED-INSTRUMENTS.txt` for the categorized picker, compact quick-access instruments, online search retention, and keyboard-focus behavior.
