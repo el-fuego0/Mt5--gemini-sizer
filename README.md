@@ -1,4 +1,4 @@
-# El_fuego's MT5 Position Sizer (v26)
+# EL_FUEGO MT5 Position Sizer (v33)
 
 Mobile-first installable MT5 position-sizing calculator.
 
@@ -84,3 +84,15 @@ Risk Check requires saved and valid broker specifications for the exact instrume
 ## v30 correction build
 
 This build applies the black/obsidian and champagne-gold visual correction, visible History navigation icon, compact account input sizing, static Settings specification editor with explicit instrument selection, Settings back navigation, and compact calendar currency/impact filters. Calendar rows use impact-coloured folder icons and country flags; past-week range selection was removed. The existing Biquote and economic-calendar Worker integrations and `mt5ps_v1` local storage contract are retained.
+
+
+## v33 structural refinement
+- Calculator result card moved below instrument, account/risk and trade inputs to follow the supplied structural reference.
+- Added quick instrument shortcuts while retaining the existing searchable instrument catalogue.
+- Market price remains the default; manually editing Entry pauses quote overwrites and marks the price as manual. The refresh control restores the live market reference. An ON/OFF Settings preference controls automatic entry updates, while one-time manual refresh remains available.
+- Broker calculations require saved specifications for the selected instrument; missing specifications are surfaced in the result area rather than silently using generic defaults.
+- Risk Check supports built-in and saved custom instruments through the shared instrument picker and reports actual monetary risk and account-risk percentage.
+- Calendar rows now use compact day headings, folder-coded impact, a right-aligned actual value and per-event expansion for Actual / Forecast / Previous. Currency flags remain in the currency filter only.
+- Past-week selection is enabled within the retained 30-day calendar window. Calendar data is cached locally and refreshed in the background so the last available data remains visible during refresh or transient failure.
+- The existing Biquote Worker, economic-calendar Worker, broker-specification field model, calculation formula, local storage key (`mt5ps_v1`) and PWA shell are retained. The service-worker cache version is v33.
+- No Worker was changed or deployed. Browser end-to-end testing remains a separate required device check.

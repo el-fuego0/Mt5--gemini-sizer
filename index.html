@@ -1070,18 +1070,162 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
 @media(max-width:390px){.calendar-event{grid-template-columns:48px 72px minmax(0,1fr)!important;column-gap:7px!important}}
 @media(max-width:370px){.calendar-event{grid-template-columns:44px 68px minmax(0,1fr)!important;column-gap:6px!important}.cal-folder{width:16px!important}.cal-currency{gap:3px!important}.cal-flag{font-size:14px!important}.cal-currency strong{font-size:9px!important}}
 
+
+
+/* v33 — calculator structure, quiet price mode and refined mobile interaction */
+.brand-home{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;min-width:0}
+.brand-home:focus-visible{outline:2px solid #D4AF37;outline-offset:5px;border-radius:8px}
+.quick-instruments{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 8px;margin:-1px 0 7px;scrollbar-width:none}
+.quick-instruments::-webkit-scrollbar{display:none}
+.quick-instruments button{flex:0 0 auto;min-height:32px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--muted);font:700 10px var(--mono);cursor:pointer;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.quick-instruments button.active{border-color:#D4AF3766;background:#292313;color:#F3D27A}
+.quick-instruments button:active{transform:scale(.97)}
+.compact-order-mode .order-mode-label,.compact-order-mode #marketModeBtn,.compact-order-mode #limitModeBtn{display:none!important}
+.compact-order-mode{justify-content:flex-start!important;min-height:0;margin:0 0 8px!important}
+.quote-strip{display:none!important}
+.entry-mode-hint{display:block;margin:5px 2px 0;color:var(--muted);font-size:9px;line-height:1.35;letter-spacing:.05px}
+.entry-mode-hint.manual{color:#D4AF37}
+.entry-mode-hint.offline{color:var(--amber)}
+.hero-card{margin:12px 0 12px}
+.app-footer{padding:20px 8px 8px;text-align:center;color:var(--muted);font-size:9px;letter-spacing:.25px;opacity:.78}
+.risk-symbol-control{display:flex;gap:7px;align-items:center}
+.risk-symbol-control input{flex:1;min-width:0}
+.risk-symbol-control button{width:44px;min-width:44px;min-height:42px;font-size:19px}
+.filter-folder{width:15px;height:13px;margin-right:2px;fill:currentColor;stroke:currentColor;stroke-width:1.1;vertical-align:-2px}
+.filter-folder.high{color:#F16A76}.filter-folder.medium{color:#D7A044}.filter-folder.low{color:#D6A32D}.filter-folder.holiday{color:#7D8794}
+#calendarCurrencyFilters .cal-chip{display:inline-flex;align-items:center;gap:5px}
+#calendarCurrencyFilters .cal-chip span{font-size:14px;line-height:1}
+.calendar-event{cursor:pointer}
+.calendar-event .cal-values{display:none}
+.calendar-event.expanded .cal-values{display:flex}
+.calendar-event .cal-event-meta{display:none}
+.calendar-event .cal-event-title{display:flex;align-items:center;gap:6px}
+.calendar-event .cal-actual{margin-left:auto;flex:none;font:700 12px var(--mono);white-space:nowrap}
+.calendar-event .cal-actual.good,.cal-expanded-values strong.good{color:#20B981}.calendar-event .cal-actual.bad,.cal-expanded-values strong.bad{color:#F16A76}.calendar-event .cal-actual.neutral,.cal-expanded-values strong.neutral{color:var(--muted)}
+.calendar-event .cal-event-expand{display:none}
+.calendar-event .cal-expanded-values{display:none;grid-column:1/-1;margin:9px 0 1px 0;padding:8px 0 0;border-top:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calendar-event.expanded .cal-expanded-values{display:grid}
+.cal-expanded-values span{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}
+.cal-expanded-values strong{font:700 11px var(--mono);color:var(--txt);overflow-wrap:anywhere}
+.calendar-day{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 3px 7px;margin:8px 0 2px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
+.calendar-day strong{font-size:12px;font-weight:850;color:var(--txt);letter-spacing:.1px;text-transform:none!important}
+.calendar-day span{font-size:9px;color:var(--muted)}
+.calendar-event{display:grid;grid-template-columns:54px 62px minmax(0,1fr);gap:8px;padding:9px 3px;margin:0;border:0;border-bottom:1px solid rgba(255,255,255,.065);border-radius:0;background:transparent;box-shadow:none!important;opacity:1;transition:background .16s,opacity .16s}
+.calendar-event:active{background:rgba(212,175,55,.045)}
+.calendar-event.event-passed{opacity:.66;filter:saturate(.72)}
+.calendar-event .cal-time{padding-top:2px;font-size:10px;color:var(--muted)}
+.calendar-event .event-state{display:none}
+.calendar-event .cal-currency{display:flex;align-items:center;gap:4px;min-width:0;padding:2px 0;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--txt)!important}
+.calendar-event .cal-flag{display:none!important}
+.calendar-event .cal-folder{width:17px;height:15px;flex:none;fill:currentColor;stroke:currentColor;stroke-width:1.2}
+.calendar-event .cal-currency strong{font:800 10px var(--mono);color:var(--txt)!important}
+.calendar-event .cal-event-content{min-width:0}
+.calendar-event .cal-event-title{font-size:11px;font-weight:700;line-height:1.45;color:var(--txt)}
+.calendar-event .cal-impact{display:none}
+.calendar-event .impact-label,.calendar-event .cal-insight{display:none!important}
+.calendar-event .cal-values{display:none!important}
+.calendar-event .cal-expanded-values{display:none}
+.calendar-event.expanded .cal-expanded-values{display:grid}
+.calendar-stale-note{padding:7px 9px;margin:4px 0 8px;border-left:2px solid #D4AF37;color:var(--muted);font-size:9px;line-height:1.4}
+.calendar-event .cal-event-title .cal-actual{margin-left:auto}
+.calendar-event .cal-folder.impact-folder-high{color:#E45B67}.calendar-event .cal-folder.impact-folder-medium{color:#D39A42}.calendar-event .cal-folder.impact-folder-low{color:#92929B}.calendar-event .cal-folder.impact-folder-holiday{color:#777F8B}
+.calendar-event.event-live .cal-event-title,.calendar-event.event-live-window .cal-event-title{color:#F3D27A}
+.calendar-event.event-passed .cal-event-title{color:var(--muted)}
+.cal-detail-backdrop{align-items:center!important;justify-content:center!important;padding:18px!important}
+.cal-detail-sheet{width:min(100%,460px)!important;max-height:min(82dvh,680px)!important;border-radius:18px!important;margin:auto!important}
+.cal-info-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border:0!important;background:transparent!important;padding:0!important;color:var(--muted)!important;font:700 15px/1 var(--sans)!important;cursor:pointer;opacity:.8}
+.spec-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}
+.spec-actions .btn-ghost{min-height:42px;border-radius:10px;font-weight:750;transition:background .16s,border-color .16s,transform .16s}
+.spec-actions .btn-ghost:active{transform:scale(.985)}
+#clearSpecFields{color:var(--muted);background:var(--surface-2)}
+#saveSpec{background:linear-gradient(135deg,#F3D27A,#C59A2E);border-color:#F6DE9D;color:#17130a;font-weight:900}
+.specs-view .panel,#specs .panel{width:100%;margin-left:auto;margin-right:auto}
+#specsDrawer .drawer-body{padding-top:14px}
+#specsDrawer .spec-instrument-select,#specsDrawer .drawer-summary,#specsDrawer .drawer-body{max-width:100%;margin-left:auto;margin-right:auto}
+#specsDrawer .drawer-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+#specsDrawer .drawer-summary span{min-width:0;overflow-wrap:anywhere}
+.primary-cta,.btn-ghost,.icon-btn,.cal-control,.cal-chip,.entry-refresh,.settings-back,.tab{transition:background .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid rgba(212,175,55,.72);outline-offset:2px}
+:root[data-theme="light"]{--bg:#F3F5F7;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#E9EEF2;--line:#DCE2E8;--line-strong:#C8D1DA;--muted:#687586;--txt:#1B2530;--green:#A57A16;--green-dim:#F6EFD9;--red:#C43D4D;--red-dim:#F9E9EC;--amber:#946400}
+:root[data-theme="light"] body{background:var(--bg);color:var(--txt)}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .calendar-hero{background:#fff;border-color:var(--line);color:var(--txt);box-shadow:0 5px 18px rgba(24,39,54,.055)}
+:root[data-theme="light"] .brand-title,:root[data-theme="light"] .calendar-heading,:root[data-theme="light"] .calendar-day strong,:root[data-theme="light"] .cal-event-title{color:var(--txt)}
+:root[data-theme="light"] .input-combo,:root[data-theme="light"] input.ctrl,:root[data-theme="light"] .instrument-stage,:root[data-theme="light"] .instrument-center,:root[data-theme="light"] .quick-instruments button{background:#F5F7F9;color:var(--txt);border-color:var(--line)}
+:root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#FFF9E9,#FFFFFF);border-color:#E8D8A8;box-shadow:0 6px 20px rgba(80,62,17,.08)}
+:root[data-theme="light"] .hero-lots,:root[data-theme="light"] .mt5-volume-recommendation strong{color:#85600E}
+:root[data-theme="light"] .mt5-volume-recommendation{background:#FBF6E9;border-color:#E7D7A9}
+:root[data-theme="light"] .calendar-day{background:transparent;border-bottom-color:#DDE3E9}
+:root[data-theme="light"] .calendar-event{background:transparent;border-bottom-color:#E5E9ED}
+:root[data-theme="light"] .calendar-event .cal-currency strong,:root[data-theme="light"] .cal-expanded-values strong{color:var(--txt)!important}
+:root[data-theme="light"] .cal-expanded-values{border-top-color:#E2E7EC}
+:root[data-theme="light"] .calendar-event .cal-folder.impact-folder-high{color:#C43D4D}:root[data-theme="light"] .calendar-event .cal-folder.impact-folder-medium{color:#A8751E}:root[data-theme="light"] .calendar-event .cal-folder.impact-folder-low{color:#7C8792}
+:root[data-theme="light"] .calendar-event.event-passed{opacity:.62}
+:root[data-theme="light"] .cal-detail-sheet{background:#fff;color:var(--txt);border-color:var(--line)}
+:root[data-theme="light"] .cal-info-btn{color:#687586!important}
+:root[data-theme="light"] .app-footer{color:#718091}
+@media(min-width:700px){.wrap{max-width:760px;padding-left:22px;padding-right:22px}.calendar-event{grid-template-columns:70px 76px minmax(0,1fr);padding:11px 8px}.calendar-event .cal-event-title{font-size:12px}.quick-instruments{overflow:visible;flex-wrap:wrap}}
+@media(max-width:390px){.calendar-event{grid-template-columns:48px 58px minmax(0,1fr);gap:6px}.calendar-event .cal-event-title{font-size:10.5px}.calendar-event .cal-time{font-size:9px}.cal-expanded-values{gap:5px}.cal-expanded-values strong{font-size:10px}}
+
+
+.settings-button{background:linear-gradient(145deg,#24211a,#111114);border-color:rgba(212,175,55,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #080809,0 6px 12px #0005;color:#F3D27A}
+.settings-button svg{filter:drop-shadow(0 1px 1px #0008)}
+.settings-button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 0 #080809,0 2px 5px #0005}
+:root[data-theme="light"] .settings-button{background:linear-gradient(145deg,#fff,#e8edf2);border-color:#d4c28c;box-shadow:inset 0 1px 0 #fff,0 3px 0 #cfd6dc,0 5px 10px #2738491c;color:#8a6510}
+
+
+:root[data-theme="light"] .tabs{background:rgba(255,255,255,.96);border-top-color:#DCE2E8;box-shadow:0 -8px 24px rgba(24,39,54,.08)}
+:root[data-theme="light"] .tab{color:#718091}:root[data-theme="light"] .tab.active{background:#F8F2E2;color:#85600E;box-shadow:inset 0 0 0 1px #E7D7A9}
+:root[data-theme="light"] .calc-mode-switch{background:#E8EDF1;border-color:#D7DEE5}
+:root[data-theme="light"] .calc-mode-btn{color:#687586}:root[data-theme="light"] .calc-mode-btn.active{background:#FFF;color:#85600E;border-color:#E4D5A9;box-shadow:0 2px 8px rgba(40,52,64,.08)}
+:root[data-theme="light"] .spec-status{background:#F5F7F9;color:#657487;border-color:#DCE2E8}
+:root[data-theme="light"] .spec-status.missing{color:#946400;background:#FBF6E9;border-color:#E7D7A9}
+:root[data-theme="light"] .spec-status.verified{color:#187A55;background:#EAF6EF;border-color:#B7DDC7}
+:root[data-theme="light"] .risk-check-account{border-color:#E0E6EB}:root[data-theme="light"] .risk-check-account strong{color:#263342}
+:root[data-theme="light"] .risk-check-empty{background:#F7F9FA;border-color:#DCE2E8;color:#687586}
+:root[data-theme="light"] .risk-result-card{background:#F7F9FA;border-color:#DCE2E8}
+:root[data-theme="light"] .risk-result-card.match{background:#EDF8F1;border-color:#B9DEC8}:root[data-theme="light"] .risk-result-card.exceeds{background:#FCEFF0;border-color:#E8BEC4}:root[data-theme="light"] .risk-result-card.below{background:#FBF6E9;border-color:#E7D7A9}
+:root[data-theme="light"] .risk-result-values strong,:root[data-theme="light"] .risk-result-difference{color:#263342}
+:root[data-theme="light"] .calendar-filter-toggle,:root[data-theme="light"] .calendar-advanced-filters{background:#F6F8FA;border-color:#DCE2E8;color:#526174}
+:root[data-theme="light"] .cal-control,:root[data-theme="light"] .cal-chip{background:#F5F7F9;border-color:#DCE2E8;color:#526174}
+:root[data-theme="light"] .cal-control.active,:root[data-theme="light"] .cal-chip.active{background:#F8F2E2;border-color:#E7D7A9;color:#85600E}
+:root[data-theme="light"] .month-week-picker{background:#F7F9FA;border-color:#DCE2E8}
+:root[data-theme="light"] .month-nav{background:#fff;color:#263342;border-color:#DCE2E8}
+:root[data-theme="light"] .month-week-row.active{background:#F8F2E2;border-color:#E7D7A9}
+:root[data-theme="light"] .modal-sheet{background:#fff;color:#1B2530;border-color:#DCE2E8}
+:root[data-theme="light"] .modal-sheet .ctrl{background:#F5F7F9;color:#1B2530}
+:root[data-theme="light"] .cal-detail-head h2{color:#1B2530}
+:root[data-theme="light"] .cal-detail-sheet .cal-insight p{color:#526174}
+:root[data-theme="light"] .cal-detail-sheet .cal-insight b{color:#85600E}
+:root[data-theme="light"] .settings-heading h1,:root[data-theme="light"] .panel-title{color:#263342}
+:root[data-theme="light"] #calendarUpdated{display:none}
+.calendar-toolbar{justify-content:flex-end}
+
+
+.entry-auto-setting{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.entry-auto-setting>div{min-width:0;flex:1}
+.switch-control{display:inline-flex;align-items:center;gap:7px;flex:none;cursor:pointer;margin:0}
+.switch-control input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{width:38px;height:22px;border-radius:999px;background:#34343B;border:1px solid #55555F;padding:2px;display:flex;align-items:center;transition:background .18s,border-color .18s}
+.switch-track i{display:block;width:16px;height:16px;border-radius:50%;background:#A1A1AA;box-shadow:0 1px 3px #0005;transition:transform .18s,background .18s}
+.switch-control input:checked+.switch-track{background:#4B3C17;border-color:#B18A2C}
+.switch-control input:checked+.switch-track i{transform:translateX(16px);background:#F3D27A}
+.switch-control input:focus-visible+.switch-track{outline:2px solid #D4AF37;outline-offset:3px}
+.switch-state{min-width:20px;color:var(--muted);font:800 9px var(--mono)}
+:root[data-theme="light"] .switch-track{background:#DCE2E8;border-color:#C8D1DA}:root[data-theme="light"] .switch-track i{background:#fff}
+:root[data-theme="light"] .switch-control input:checked+.switch-track{background:#F3E7C4;border-color:#CBAA59}:root[data-theme="light"] .switch-control input:checked+.switch-track i{background:#A57A16}
+
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="topbar">
-    <div class="brand">
+    <button class="brand brand-home" id="brandHomeBtn" type="button" aria-label="Return to calculator">
       <img src="el-fuego-mark-white.png" alt="EL_FUEGO mark" class="brand-icon">
       <div class="brand-meta">
         <span class="brand-title">Position Size Calculator</span>
         <span class="brand-tagline">BUILT TO EXECUTE.</span>
       </div>
-    </div>
+    </button>
     <div class="top-actions">
       <div class="status-row">
         <div class="status-pill" aria-live="polite">
@@ -1094,43 +1238,6 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
       </button>
     </div>
   </header>
-
-  <section class="hero-card" id="heroCard" aria-live="polite">
-    <div class="hero-top">
-      <div class="hero-kicker">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-        <span id="heroKickerText">RECOMMENDED POSITION SIZE</span>
-      </div>
-      <div class="hero-actions">
-        <button class="copy-pill hidden" id="copyResult" type="button">Copy</button>
-      </div>
-    </div>
-
-    <div class="hero-main">
-      <div class="hero-lots num" id="heroLots">— <small>LOTS</small></div>
-    </div>
-    <div class="hero-submsg hidden" id="heroSubmsg"></div>
-    <div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
-      <div><span class="mt5-volume-label">NEAREST VALID MT5 VOLUME · ROUNDED UP</span><strong class="num" id="mt5RoundedLots">—</strong></div>
-      <span class="mt5-volume-note" id="mt5VolumeNote">Estimated loss uses this executable volume.</span>
-    </div>
-
-    <div class="telemetry-grid">
-      <div class="tele-item">
-        <span class="tele-label">Target Risk:</span>
-        <span class="tele-val num" id="teleTarget">$50.00 USD</span>
-        <span class="tele-sub num" id="teleTargetPct">1.00%</span>
-      </div>
-      <div class="tele-item">
-        <span class="tele-label">Est. Loss @ MT5 Volume:</span>
-        <span class="tele-val num" id="teleLoss">—</span>
-      </div>
-      <div class="tele-item">
-        <span class="tele-label">Risk : Reward:</span>
-        <span class="tele-val num" id="teleRR">Enter TP + SL</span>
-      </div>
-    </div>
-  </section>
 
   <nav class="tabs" role="tablist" aria-label="Main navigation">
     <button class="tab active" data-tab="calc" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"/></svg><span>Calculator</span></button>
@@ -1153,6 +1260,12 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
           <span class="instrument-desc" id="selectedGroup">Gold Spot vs USD · Tap to search</span>
         </button>
         <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
+      </div>
+      <div class="quick-instruments" id="quickInstruments" aria-label="Quick instrument selection">
+        <button type="button" data-quick-symbol="BTCUSD">BTCUSD</button>
+        <button type="button" data-quick-symbol="EURUSD">EURUSD</button>
+        <button type="button" data-quick-symbol="GBPUSD">GBPUSD</button>
+        <button type="button" data-quick-symbol="USDCAD">USDCAD</button>
       </div>
       <button class="spec-status missing" id="specStatusBtn" type="button" aria-label="Open broker specification settings"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span class="spec-status-arrow">›</span></button>
     </div>
@@ -1284,6 +1397,7 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
         <div class="pill-box">
           <span class="pill-tag" id="entryLabelTag">Entry Price:</span>
           <span class="entry-input-wrap"><input id="entry" class="num" type="number" step="any" placeholder="Market price"><button type="button" class="entry-refresh" id="entryRefreshBtn" aria-label="Refresh market price" title="Refresh market price">↻</button></span>
+          <small class="entry-mode-hint" id="entryModeHint" aria-live="polite">Market order assumed · indicative price</small>
         </div>
 
         <div class="pill-box sl-box">
@@ -1304,6 +1418,43 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
       </div>
     </div>
 
+  <section class="hero-card" id="heroCard" aria-live="polite">
+    <div class="hero-top">
+      <div class="hero-kicker">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        <span id="heroKickerText">RECOMMENDED POSITION SIZE</span>
+      </div>
+      <div class="hero-actions">
+        <button class="copy-pill hidden" id="copyResult" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-lots num" id="heroLots">— <small>LOTS</small></div>
+    </div>
+    <div class="hero-submsg hidden" id="heroSubmsg"></div>
+    <div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
+      <div><span class="mt5-volume-label">NEAREST VALID MT5 VOLUME · ROUNDED UP</span><strong class="num" id="mt5RoundedLots">—</strong></div>
+      <span class="mt5-volume-note" id="mt5VolumeNote">Estimated loss uses this executable volume.</span>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="tele-item">
+        <span class="tele-label">Target Risk:</span>
+        <span class="tele-val num" id="teleTarget">$50.00 USD</span>
+        <span class="tele-sub num" id="teleTargetPct">1.00%</span>
+      </div>
+      <div class="tele-item">
+        <span class="tele-label">Est. Loss @ MT5 Volume:</span>
+        <span class="tele-val num" id="teleLoss">—</span>
+      </div>
+      <div class="tele-item">
+        <span class="tele-label">Risk : Reward:</span>
+        <span class="tele-val num" id="teleRR">Enter TP + SL</span>
+      </div>
+    </div>
+  </section>
+
     <button class="primary-cta" id="calculate" type="button">
       <span>CALCULATE POSITION SIZE</span>
       <span>→</span>
@@ -1319,7 +1470,7 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
       </div>
       <div class="panel">
         <div class="grid-2">
-          <div class="field"><label for="riskCheckSymbol">INSTRUMENT</label><input id="riskCheckSymbol" class="ctrl" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. XAUUSD"></div>
+          <div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input id="riskCheckSymbol" class="ctrl" type="text" list="riskCheckSymbolOptions" autocomplete="off" spellcheck="false" placeholder="Search built-in or saved instrument"><datalist id="riskCheckSymbolOptions"></datalist><button type="button" class="btn-ghost" id="riskCheckPickSymbol" aria-label="Search instruments">⌕</button></div></div>
           <div class="field"><label for="riskCheckDirection">DIRECTION</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
           <div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input id="riskCheckLots" class="ctrl num" type="number" min="0" step="any" placeholder="e.g. 0.25"></div>
           <div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input id="riskCheckTarget" class="ctrl num" type="number" min="0" step="any" placeholder="Amount in account currency"></div>
@@ -1339,6 +1490,10 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
     <div class="panel settings-theme-panel">
       <div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☀</span></button>
+    </div>
+    <div class="panel entry-auto-setting">
+      <div><h2 class="panel-title">MARKET ENTRY PRICE</h2><p class="note">Allow the indicative quote to update Entry automatically while Market pricing is selected. Manual edits always pause automatic updates.</p></div>
+      <label class="switch-control" for="autoUpdateEntryPrice"><input id="autoUpdateEntryPrice" type="checkbox"><span class="switch-track"><i></i></span><span class="switch-state" id="autoUpdateEntryState">ON</span></label>
     </div>
         <div class="panel" id="specsDrawer">
       <button class="drawer-toggle" id="drawerToggleBtn" type="button" aria-expanded="false">
@@ -1430,29 +1585,30 @@ html,body{background:#09090B!important;color:#F4F4F5}.wrap{max-width:520px;paddi
       <div id="calendarAdvancedFilters" class="calendar-advanced-filters hidden">
       <div class="cal-filter-label">Impact</div>
       <div class="cal-chip-row" id="calendarImpactFilters">
-        <button type="button" class="cal-chip impact-high active" data-impact="high">High</button>
-        <button type="button" class="cal-chip impact-medium active" data-impact="medium">Medium</button>
-        <button type="button" class="cal-chip impact-low" data-impact="low">Low</button>
-        <button type="button" class="cal-chip active" data-impact="holiday">Holidays</button>
+        <button type="button" class="cal-chip impact-high active" data-impact="high"><svg class="filter-folder high" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> High</button>
+        <button type="button" class="cal-chip impact-medium active" data-impact="medium"><svg class="filter-folder medium" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> Medium</button>
+        <button type="button" class="cal-chip impact-low" data-impact="low"><svg class="filter-folder low" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> Low</button>
+        <button type="button" class="cal-chip active" data-impact="holiday"><svg class="filter-folder holiday" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg> Holiday</button>
       </div>
       <div class="cal-filter-label">Currencies · your supported pairs</div>
       <div class="cal-chip-row" id="calendarCurrencyFilters">
-        <button type="button" class="cal-chip active" data-currency="USD">USD</button>
-        <button type="button" class="cal-chip active" data-currency="EUR">EUR</button>
-        <button type="button" class="cal-chip active" data-currency="GBP">GBP</button>
-        <button type="button" class="cal-chip active" data-currency="JPY">JPY</button>
-        <button type="button" class="cal-chip active" data-currency="CHF">CHF</button>
-        <button type="button" class="cal-chip active" data-currency="AUD">AUD</button>
-        <button type="button" class="cal-chip active" data-currency="NZD">NZD</button>
-        <button type="button" class="cal-chip active" data-currency="CAD">CAD</button>
+        <button type="button" class="cal-chip active" data-currency="USD"><span>🇺🇸</span> USD</button>
+        <button type="button" class="cal-chip active" data-currency="EUR"><span>🇪🇺</span> EUR</button>
+        <button type="button" class="cal-chip active" data-currency="GBP"><span>🇬🇧</span> GBP</button>
+        <button type="button" class="cal-chip active" data-currency="JPY"><span>🇯🇵</span> JPY</button>
+        <button type="button" class="cal-chip active" data-currency="CHF"><span>🇨🇭</span> CHF</button>
+        <button type="button" class="cal-chip active" data-currency="AUD"><span>🇦🇺</span> AUD</button>
+        <button type="button" class="cal-chip active" data-currency="NZD"><span>🇳🇿</span> NZD</button>
+        <button type="button" class="cal-chip active" data-currency="CAD"><span>🇨🇦</span> CAD</button>
       </div>
       </div>
       <div class="calendar-toolbar"><span class="calendar-status" id="calendarUpdated">Not loaded yet</span><button type="button" class="quote-refresh" id="refreshCalendarBtn">↻ Refresh</button></div>
-      <div id="calendarEvents"><div class="cal-loading">Open Calendar to load upcoming economic events.</div></div>
+      <div id="calendarEvents"><div class="cal-loading">Open Calendar to load economic releases.</div></div>
       <div class="cal-credit">Calendar data by <a href="https://showmytrades.com/tools/economic-calendar" target="_blank" rel="noopener">ShowMyTrades</a></div>
     </div>
   </section>
 
+  <footer class="app-footer">© <span id="footerYear">2026</span> EL_FUEGO. All rights reserved.</footer>
 </main>
 
 <div class="cal-detail-backdrop" id="calDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="calDetailTitle">
@@ -1503,6 +1659,7 @@ store.favorites = store.favorites || [];
 store.specs = store.specs || {};
 store.settings = store.settings || {};
 if (!Number.isFinite(Number(store.settings.riskAlertThreshold))) store.settings.riskAlertThreshold = 0.8;
+if (typeof store.settings.autoUpdateEntryPrice !== 'boolean') store.settings.autoUpdateEntryPrice = true;
 let lastWarnKey = '';
 let warnHideTimer = null;
 
@@ -1528,6 +1685,9 @@ function applyTheme(theme) {
 }
 applyTheme(document.documentElement.dataset.theme || 'dark');
 $('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+$('autoUpdateEntryPrice').checked=store.settings.autoUpdateEntryPrice;
+$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';
+$('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpdateEntryPrice=$('autoUpdateEntryPrice').checked;save();$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';if(entryMode==='market'){$('entryModeHint').textContent=store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh';$('entryModeHint').classList.remove('manual');if(store.settings.autoUpdateEntryPrice&&currentQuote&&!manualEntryOverride)setEntryFromQuote();}});
 
 function persistAccountProfile() {
   store.settings.accountProfile = {
@@ -1669,6 +1829,7 @@ function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
   }
   save();
   refreshFavorites();
+  if(typeof refreshRiskCheckSymbolOptions==='function')refreshRiskCheckSymbolOptions();
 }
 
 function deleteCustomSymbol(symbol) {
@@ -1677,6 +1838,7 @@ function deleteCustomSymbol(symbol) {
   store.favorites = (store.favorites || []).filter(f => f !== clean);
   if (store.specs && store.specs[clean]) delete store.specs[clean];
   save();
+  if(typeof refreshRiskCheckSymbolOptions==='function')refreshRiskCheckSymbolOptions();
   if (sym() === clean) {
     selectInstrument('XAUUSD', false);
   } else {
@@ -1757,6 +1919,7 @@ let manualEntryOverride = false;
 let biquoteSearchResults = [];
 let biquoteSearchController = null;
 let biquoteSearchQuery = '';
+let pickerTarget = 'calculator';
 
 function biquoteSymbolFor(symbol) {
   if (Object.prototype.hasOwnProperty.call(BIQUOTE_SYMBOL_MAP, symbol)) return BIQUOTE_SYMBOL_MAP[symbol];
@@ -1768,15 +1931,15 @@ function setQuoteStatus(headline, details, statusClass = '') {
   $('quoteStatus').textContent = statusClass === 'bad' ? 'Manual entry required' : (statusClass === 'good' ? 'Indicative quote available' : 'No validated live quote');
   $('quoteStatus').className = 'quote-status ' + statusClass;
 }
-function setEntryFromQuote() {
-  if (entryMode !== 'market' || !currentQuote || manualEntryOverride) return;
+function setEntryFromQuote(force=false) {
+  if (entryMode !== 'market' || !currentQuote || manualEntryOverride || (!force && !store.settings.autoUpdateEntryPrice)) return;
   const price = $('direction').value === 'long' ? currentQuote.ask : currentQuote.bid;
   $('entry').value = Number(price).toString();
   $('entry').placeholder = 'Market price · editable';
   updateSlGauge();
   runCalculation(true);
 }
-async function refreshBiquoteQuote() {
+async function refreshBiquoteQuote(forceEntry=false) {
   const requestId = ++quoteRequestId;
   const symbol = sym();
   const providerSymbol = biquoteSymbolFor(symbol);
@@ -1809,7 +1972,7 @@ async function refreshBiquoteQuote() {
     const age = Number.isFinite(currentQuote.quoteAgeSeconds) ? ` · ${Math.round(currentQuote.quoteAgeSeconds)}s old` : '';
     const stamp = currentQuote.timestamp ? ` · ${new Date(currentQuote.timestamp).toLocaleTimeString()}` : '';
     setQuoteStatus(`${providerSymbol}  Bid ${bid}  /  Ask ${ask}`, `${currentQuote.source}${stamp}${age} · indicative only`, 'good');
-    if (!manualEntryOverride) setEntryFromQuote();
+    if (!manualEntryOverride) setEntryFromQuote(forceEntry);
   } catch (error) {
     if (requestId !== quoteRequestId) return;
     currentQuote = null;
@@ -1821,8 +1984,9 @@ function setEntryMode(mode) {
   entryMode = mode;
   $('marketModeBtn').classList.toggle('active', mode === 'market');
   $('limitModeBtn').classList.toggle('active', mode === 'limit');
-  $('entryLabelTag').textContent = mode === 'market' ? 'Market Entry:' : 'Limit Entry:';
-  $('entry').placeholder = mode === 'market' ? 'Auto-filled from Bid / Ask; editable' : 'Enter your limit entry price';
+  $('entry').placeholder = mode === 'market' ? 'Market price' : 'Manual entry price';
+  $('entryLabelTag').textContent = mode === 'market' ? 'Entry Price:' : 'Manual Entry Price:';
+  if($('entryModeHint')){ $('entryModeHint').textContent=mode==='market'?(store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh'):'Manual entry · treated as limit price; updates paused'; $('entryModeHint').classList.toggle('manual',mode==='limit'); }
   if (mode === 'limit') {
     currentQuote = null;
     $('entry').value = '';
@@ -1830,14 +1994,20 @@ function setEntryMode(mode) {
     setQuoteStatus('Limit order · manual entry', 'Enter your intended limit price manually');
   } else {
     manualEntryOverride = false;
-    refreshBiquoteQuote();
+    refreshBiquoteQuote(true);
   }
 }
 $('marketModeBtn').onclick = () => setEntryMode('market');
 $('limitModeBtn').onclick = () => setEntryMode('limit');
 $('refreshQuoteBtn').onclick = () => { manualEntryOverride = false; refreshBiquoteQuote(); };
 $('entry').addEventListener('input', () => {
-  if (entryMode === 'market') manualEntryOverride = true;
+  if (entryMode === 'market') {
+    entryMode='limit';manualEntryOverride=true;
+    $('entryLabelTag').textContent='Manual Entry Price:';
+    $('entryModeHint').textContent='Manual entry · treated as limit price; updates paused';
+    $('entryModeHint').classList.add('manual');
+    $('marketModeBtn').classList.remove('active');$('limitModeBtn').classList.add('active');
+  }
 });
 
 // Automatic indicative quote refresh. Manual entry overrides remain respected.
@@ -1856,6 +2026,9 @@ let calendarLoaded = false;
 let calendarEvents = [];
 let calendarRange = 'today';
 let calendarLastUpdated = '';
+let calendarFetchInFlight = false;
+const CALENDAR_CACHE_KEY='mt5ps_calendar_cache_v1';
+try{const cachedCalendar=JSON.parse(localStorage.getItem(CALENDAR_CACHE_KEY)||'null');if(Array.isArray(cachedCalendar?.events)){calendarEvents=cachedCalendar.events;calendarLoaded=true;calendarLastUpdated=cachedCalendar.updatedAt||'';}}catch(_){}
 let calendarViewMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let selectedWeekStart = mondayStart(new Date());
 function mondayStart(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));d.setHours(0,0,0,0);return d;}
@@ -1866,8 +2039,8 @@ function calendarWeekBounds(start){const end=addCalendarDays(start,7);return {st
 function activeCalendarCurrencies(){return [...document.querySelectorAll('#calendarCurrencyFilters [data-currency].active')].map(b=>b.dataset.currency)}
 function activeCalendarImpacts(){return [...document.querySelectorAll('#calendarImpactFilters [data-impact].active')].map(b=>b.dataset.impact)}
 function updateCalendarFilterSummary(){const currencies=activeCalendarCurrencies(),impacts=activeCalendarImpacts();const c=currencies.length===CALENDAR_CURRENCIES.length?'All currencies':currencies.join(', ');const i=impacts.length===4?'All impacts':impacts.map(x=>x==='medium'?'Moderate':x[0].toUpperCase()+x.slice(1)).join(', ');const node=$('calendarFilterSummary');if(node)node.textContent=`${c} · ${i}`;}
-function calendarTime(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Number(ts)*1000))}
-function calendarDate(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(ts)*1000))}
+function calendarTime(ts){return new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Lagos',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(Number(ts)*1000)).replace(/\s/g,'').toLowerCase()}
+function calendarDate(ts){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'numeric',month:'short'}).formatToParts(new Date(Number(ts)*1000));const v={};parts.forEach(p=>v[p.type]=p.value);return `${v.weekday} ${v.month} ${v.day}`}
 function safeText(v){return escapeHTML(v==null||v===''?'—':String(v))}
 
 const EVENT_INTERPRETATION_RULES = [
@@ -1959,18 +2132,18 @@ function mapEventInstruments(currency, eventType) {
 function renderMonthWeekPicker(){
   const monthStart=new Date(calendarViewMonth.getFullYear(),calendarViewMonth.getMonth(),1);
   const gridStart=mondayStart(monthStart);
-  const todayKey=localDateKey(new Date());
+  const minDate=addCalendarDays(new Date(),-30);
   const maxDate=addCalendarDays(new Date(),30);
   $('calendarMonthLabel').textContent=monthStart.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  const currentMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-  const nextMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,1);
-  $('prevCalendarMonth').disabled=monthStart<=currentMonth;
-  $('nextCalendarMonth').disabled=monthStart>=nextMonth;
+  const minMonth=new Date(minDate.getFullYear(),minDate.getMonth(),1);
+  const maxMonth=new Date(maxDate.getFullYear(),maxDate.getMonth(),1);
+  $('prevCalendarMonth').disabled=monthStart<=minMonth;
+  $('nextCalendarMonth').disabled=monthStart>=maxMonth;
   let html='';
   for(let w=0;w<6;w++){
     const weekStart=addCalendarDays(gridStart,w*7);
     const weekEnd=addCalendarDays(weekStart,6);
-    const disabled=localDateKey(weekStart)<localDateKey(mondayStart(new Date()))||localDateKey(weekStart)>localDateKey(mondayStart(maxDate));
+    const disabled=localDateKey(addCalendarDays(weekStart,6))<localDateKey(mondayStart(minDate))||localDateKey(weekStart)>localDateKey(mondayStart(maxDate));
     const active=localDateKey(weekStart)===localDateKey(selectedWeekStart);
     html+=`<button type="button" class="month-week-row ${active?'active':''}" data-week-start="${localDateKey(weekStart)}" ${disabled?'disabled':''} aria-pressed="${active}">`;
     for(let d=0;d<7;d++){
@@ -1980,83 +2153,92 @@ function renderMonthWeekPicker(){
     html+='</button>';
   }
   $('calendarMonthGrid').innerHTML=html;
-  const b=calendarWeekBounds(selectedWeekStart);
   const end=addCalendarDays(selectedWeekStart,6);
   $('selectedWeekLabel').textContent=`Selected week: ${selectedWeekStart.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})} – ${end.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})} · Events shown in WAT.`;
   $('calendarMonthGrid').querySelectorAll('[data-week-start]').forEach(btn=>btn.addEventListener('click',()=>{
     const [y,m,d]=btn.dataset.weekStart.split('-').map(Number);
     selectedWeekStart=new Date(y,m-1,d);
     calendarRange='week';
+    document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x.dataset.range==='month'));
     renderMonthWeekPicker();
     renderEconomicCalendar();
   }));
 }
 function calendarFlag(currency){const flags={USD:'🇺🇸',EUR:'🇪🇺',GBP:'🇬🇧',JPY:'🇯🇵',CHF:'🇨🇭',AUD:'🇦🇺',NZD:'🇳🇿',CAD:'🇨🇦',CNY:'🇨🇳'};return flags[String(currency||'').toUpperCase()]||'🌐';}
+function calendarActualTone(ev){
+  const actual=String(ev.actual??'').trim(),forecast=String(ev.forecast??'').trim();
+  if(!actual||!forecast||['—','-','n/a','null'].includes(actual.toLowerCase())||['—','-','n/a','null'].includes(forecast.toLowerCase()))return 'neutral';
+  const parse=v=>{const m=String(v).replace(/,/g,'').trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*([kmb])?/i);if(!m)return null;return Number(m[1])*(!m[2]?1:m[2].toLowerCase()==='k'?1e3:m[2].toLowerCase()==='m'?1e6:1e9)};
+  const a=parse(actual),f=parse(forecast);if(a===null||f===null||a===f)return 'neutral';
+  const title=String(ev.title||'').toLowerCase();
+  // Higher inflation is generally an adverse surprise; a stronger policy-rate decision is treated as hawkish.
+  const inverse=/\bcpi\b|\bpce\b|inflation|\bppi\b|producer price|unemployment|jobless claims|initial claims|continuing claims|deficit|debt/.test(title);
+  const favourable=inverse?a<f:a>f;
+  return favourable?'good':'bad';
+}
 function renderEconomicCalendar(){
-  const currencies=activeCalendarCurrencies(), impacts=activeCalendarImpacts();
-  const now=Date.now();
+  const currencies=activeCalendarCurrencies(),impacts=activeCalendarImpacts(),now=Date.now();
   if(calendarRange==='month'){
     $('calendarCount').textContent='Select a week';
-    $('calendarEvents').innerHTML='<div class="cal-empty">Choose a week in the monthly calendar above to see that week’s economic releases.</div>';
+    $('calendarEvents').innerHTML='<div class="cal-empty">Choose a week above to view its economic releases.</div>';
     return;
   }
   let startMs=now-6*3600000,endMs=now+86400000;
-  if(calendarRange==='7days')endMs=now+7*86400000;
-  if(calendarRange==='week'){({startMs,endMs}=calendarWeekBounds(selectedWeekStart));const todayStart=new Date();todayStart.setHours(0,0,0,0);startMs=Math.max(startMs,todayStart.getTime());}
+  if(calendarRange==='7days'){startMs=now-6*3600000;endMs=now+7*86400000;}
+  if(calendarRange==='week'){({startMs,endMs}=calendarWeekBounds(selectedWeekStart));}
   const rows=calendarEvents.filter(e=>{
     const ts=Number(e.ts)*1000;
     return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=startMs&&ts<=endMs;
   }).sort((a,b)=>Number(a.ts)-Number(b.ts));
   $('calendarCount').textContent=`${rows.length} events`;
-  if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another week, adjust the filters or refresh the calendar.</div>';return;}
-  let html='', lastDay='';
+  if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching releases in this period. Try another week or adjust the filters.</div>';return;}
+  let html='',lastDay='';
   rows.forEach((ev,idx)=>{
     const day=calendarDate(ev.ts);
-    if(day!==lastDay){html+=`<div class="calendar-day"><strong>${safeText(day)}</strong><span>${safeText(calendarTime(ev.ts))} WAT onwards</span></div>`;lastDay=day;}
+    if(day!==lastDay){html+=`<div class="calendar-day"><strong>${safeText(day)}</strong></div>`;lastDay=day;}
     const rawImpact=String(ev.impact||'low').toLowerCase();
     const impact=/holiday|bank holiday/.test(rawImpact)?'holiday':rawImpact;
-    const eventTs=Number(ev.ts)*1000, elapsed=now-eventTs;
+    const eventTs=Number(ev.ts)*1000,elapsed=now-eventTs;
     const providerStatus=String(ev.status||'').toLowerCase();
     const providerLive=/live|active|in.progress|ongoing|current/.test(providerStatus);
     const actualText=String(ev.actual??'').trim();
     const hasActual=actualText!==''&&!['—','-','n/a','null'].includes(actualText.toLowerCase());
     const isUpdated=/revis|updated|moved/.test(providerStatus)||!!ev.moved_from;
-    const state=isUpdated?'updated':(providerLive?'live':(hasActual?'result':(elapsed>=0?'awaiting':'upcoming')));
-    const stateLabel=state==='live'?'LIVE NOW':state==='awaiting'?'AWAITING ACTUAL':state==='result'?'RESULT RECEIVED':state==='updated'?'UPDATED':'UPCOMING';
-    const stateClass=state==='live'?'event-live':state==='awaiting'?'event-awaiting':state==='result'?'event-result':state==='updated'?'event-updated':'event-upcoming';
-    const status=ev.status&&ev.status!=='scheduled'?` · ${safeText(ev.status)}`:'';
-    const insight=interpretEconomicEvent(ev);
-    const eventCurrency=String(ev.currency||'').toUpperCase();
-    const instrumentNote=relevantInstrumentNote(eventCurrency);
-    const mappedSymbols=mapEventInstruments(eventCurrency,insight.type);
+    const stateClass=elapsed>=0?'event-passed':providerLive?'event-live':isUpdated?'event-updated':'';
+    const insight=interpretEconomicEvent(ev),eventCurrency=String(ev.currency||'').toUpperCase();
+    const instrumentNote=relevantInstrumentNote(eventCurrency),mappedSymbols=mapEventInstruments(eventCurrency,insight.type);
     const mappedText=mappedSymbols.length?mappedSymbols.join(' · '):'No confidently mapped instruments in your saved or built-in symbol list.';
     const comparison=insight.released?`<p><b>Release:</b> ${safeText(insight.details)}</p>`:`<p><b>Before release:</b> ${safeText(insight.details)}</p>`;
-    const insightMarkup=`<div class="cal-insight" id="calInsight${idx}"><p><b>What it measures:</b> ${safeText(insight.measure)}</p><p><b>Why it matters:</b> ${safeText(insight.why)}</p>${comparison}<p><b>Higher:</b> ${safeText(insight.higher)}</p><p><b>Lower:</b> ${safeText(insight.lower)}</p><p><b>In line:</b> ${safeText(insight.good)}</p><p><b>Selected instrument:</b> ${safeText(instrumentNote)}</p><p><b>Instruments that may react:</b> ${safeText(mappedText)}</p><p class="note">These are conditional relationships, not guaranteed trade directions. Check revisions, central-bank context and market positioning.</p></div>`;
-    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''} ${stateClass}"><div class="cal-time">${safeText(calendarTime(ev.ts))}<span class="event-state ${stateClass}">${stateLabel}</span></div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><span class="cal-flag">${calendarFlag(ev.currency)}</span><strong>${safeText(ev.currency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MODERATE IMPACT':impact==='low'?'LOW IMPACT':'HOLIDAY'}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-expanded="false" aria-label="Read ${safeText(ev.title)} explanation">ⓘ</button></div>${insightMarkup}</div></article>`;
+    const insightMarkup=`<div class="cal-insight"><p><b>What it measures:</b> ${safeText(insight.measure)}</p><p><b>Why it matters:</b> ${safeText(insight.why)}</p>${comparison}<p><b>Higher:</b> ${safeText(insight.higher)}</p><p><b>Lower:</b> ${safeText(insight.lower)}</p><p><b>In line:</b> ${safeText(insight.good)}</p><p><b>Selected instrument:</b> ${safeText(instrumentNote)}</p><p><b>Instruments that may react:</b> ${safeText(mappedText)}</p><p class="note">These are conditional relationships, not guaranteed trade directions. Check revisions, central-bank context and market positioning.</p></div>`;
+    const tone=calendarActualTone(ev),actualDisplay=hasActual?safeText(actualText):'—';
+    html+=`<article class="calendar-event ${stateClass}" data-event-id="${safeText(ev.id||idx)}" tabindex="0" aria-expanded="false"><div class="cal-time">${safeText(calendarTime(ev.ts))}</div><div class="cal-currency"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><strong>${safeText(eventCurrency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><span>${safeText(ev.title)}</span><strong class="cal-actual ${tone}">${actualDisplay}</strong><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-label="Information about ${safeText(ev.title)}">ⓘ</button></div><div class="cal-expanded-values"><div><span>Actual</span><strong class="${tone}">${actualDisplay}</strong></div><div><span>Forecast</span><strong>${safeText(ev.forecast)}</strong></div><div><span>Previous</span><strong>${safeText(ev.previous)}</strong></div></div>${insightMarkup}</div></article>`;
   });
   $('calendarEvents').innerHTML=html;
-  // Calendar detail buttons use the single delegated document listener below.
 }
+
 async function loadEconomicCalendar(force=false){
   const box=$('calendarEvents');
-  if(CALENDAR_WORKER.includes('REPLACE-WITH')){box.innerHTML='<div class="cal-empty">Calendar API URL needs to be set after deploying the separate economic-calendar Worker.</div>';return;}
-  if(!force&&!calendarLoaded)box.innerHTML='<div class="cal-loading">Loading economic events…</div>';
-  $('calendarUpdated').textContent='Updating calendar…';
+  if(calendarFetchInFlight)return;
+  if(CALENDAR_WORKER.includes('REPLACE-WITH')){if(!calendarLoaded)box.innerHTML='<div class="cal-empty">Calendar service is not configured.</div>';return;}
+  calendarFetchInFlight=true;
+  if(!calendarLoaded)box.innerHTML='<div class="cal-loading">Loading economic events…</div>';
+  $('calendarUpdated').textContent=calendarLoaded?'Refreshing in background…':'Connecting to calendar…';
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),14000);
   try{
     const q=new URLSearchParams({currencies:CALENDAR_CURRENCIES.join(','),impact:'high,medium,low,holiday',days:'30'});
-    const res=await fetch(`${CALENDAR_WORKER}/api/calendar?${q}`,{cache:'no-store',headers:{Accept:'application/json'}});
+    const res=await fetch(`${CALENDAR_WORKER}/api/calendar?${q}`,{cache:'no-store',headers:{Accept:'application/json'},signal:controller.signal});
     if(!res.ok)throw new Error(`Calendar service returned ${res.status}`);
-    const data=await res.json();
-    if(!Array.isArray(data.events))throw new Error('Calendar response format was not recognised');
+    const data=await res.json();if(!Array.isArray(data.events))throw new Error('Calendar response format was not recognised');
     calendarEvents=data.events;calendarLoaded=true;calendarLastUpdated=data.updatedAt||new Date().toISOString();
-    const fetchedAt=new Date(calendarLastUpdated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-    const rawServerTime=data.serverTime;
-    const sourceDate=rawServerTime?(typeof rawServerTime==='number'?new Date(rawServerTime<1e12?rawServerTime*1000:rawServerTime):new Date(rawServerTime)):null;
-    const sourceTime=sourceDate&&Number.isFinite(sourceDate.getTime())?` · Server clock ${sourceDate.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`:'';
-    $('calendarUpdated').textContent=`Fetched ${fetchedAt} WAT${sourceTime}`;
-    renderEconomicCalendar();
-  }catch(err){$('calendarUpdated').textContent='Feed unavailable';box.innerHTML=`<div class="cal-empty">Could not load the economic calendar.<br>${safeText(err.message)}<br><br>Try refreshing. Your Biquote price feed is separate and unaffected.</div>`;}
+    try{localStorage.setItem(CALENDAR_CACHE_KEY,JSON.stringify({updatedAt:calendarLastUpdated,events:calendarEvents}));}catch(_){}
+    $('calendarUpdated').textContent='';renderEconomicCalendar();
+  }catch(err){
+    $('calendarUpdated').textContent='';
+    if(calendarLoaded){renderEconomicCalendar();$('calendarEvents').insertAdjacentHTML('afterbegin','<div class="calendar-stale-note">Showing the last available calendar data. Refresh when your connection is stable.</div>');}
+    else box.innerHTML=`<div class="cal-empty">Could not load the economic calendar.<br>${safeText(err.name==='AbortError'?'The request timed out. Try again shortly.':err.message)}</div>`;
+  }finally{clearTimeout(timeout);calendarFetchInFlight=false;}
 }
+
 document.querySelectorAll('#calendarRangeControls [data-range]').forEach(b=>b.addEventListener('click',()=>{
   calendarRange=b.dataset.range;
   document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x===b));
@@ -2067,12 +2249,19 @@ document.querySelectorAll('#calendarRangeControls [data-range]').forEach(b=>b.ad
 }));
 function moveCalendarMonth(delta){
   calendarViewMonth=new Date(calendarViewMonth.getFullYear(),calendarViewMonth.getMonth()+delta,1);
-  const gridStart=mondayStart(calendarViewMonth),todayKey=localDateKey(new Date()),maxKey=localDateKey(addCalendarDays(new Date(),30));
+  const minDate=addCalendarDays(new Date(),-30),maxDate=addCalendarDays(new Date(),30);
+  const minMonth=new Date(minDate.getFullYear(),minDate.getMonth(),1),maxMonth=new Date(maxDate.getFullYear(),maxDate.getMonth(),1);
+  if(calendarViewMonth<minMonth)calendarViewMonth=minMonth;
+  if(calendarViewMonth>maxMonth)calendarViewMonth=maxMonth;
+  const gridStart=mondayStart(calendarViewMonth);
   for(let w=0;w<6;w++){
     const candidate=addCalendarDays(gridStart,w*7),end=addCalendarDays(candidate,6);
-    if(localDateKey(end)>=todayKey&&localDateKey(candidate)<=maxKey){selectedWeekStart=candidate;break;}
+    if(end>=minDate&&candidate<=maxDate){selectedWeekStart=candidate;break;}
   }
   renderMonthWeekPicker();
+  calendarRange='week';
+  document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x.dataset.range==='month'));
+  renderEconomicCalendar();
 }
 $('prevCalendarMonth').addEventListener('click',()=>moveCalendarMonth(-1));
 $('nextCalendarMonth').addEventListener('click',()=>moveCalendarMonth(1));
@@ -2266,6 +2455,7 @@ function updateSelectedLabel() {
   const curSym = sym();
   const cat = CATALOG[curSym];
   $('selectedSymbol').textContent = curSym;
+  document.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.classList.toggle('active',btn.dataset.quickSymbol===curSym));
   const opt = [...$('symbol').options].find(o => o.value === curSym);
   if (opt) {
     const parts = opt.textContent.split('—');
@@ -2356,9 +2546,12 @@ function showTab(t) {
   $('heroCard').classList.toggle('hidden', t !== 'calc' || riskModeActive);
   if (t === 'specs') renderSpecs();
   if (t === 'history') renderHistory();
-  if (t === 'calendar' && !calendarLoaded) loadEconomicCalendar();
+  if (t === 'calendar') { if(calendarLoaded)renderEconomicCalendar(); loadEconomicCalendar(); }
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$('brandHomeBtn').addEventListener('click',()=>{showTab('calc');setCalcMode('size');window.scrollTo({top:0,behavior:'smooth'});});
+$('footerYear').textContent=String(new Date().getFullYear());
+document.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.addEventListener('click',()=>{selectInstrument(btn.dataset.quickSymbol,false);document.querySelectorAll('[data-quick-symbol]').forEach(x=>x.classList.toggle('active',x===btn));}));
 
 document.querySelectorAll('[data-risk]').forEach(b => b.onclick = () => {
   $('risk').value = b.dataset.risk;
@@ -2648,6 +2841,8 @@ function selectInstrument(v, persistCustom = false, category = '') {
   const clean = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!clean) return;
   $('pickerBackdrop').classList.remove('open');
+  if(pickerTarget==='risk'){ $('riskCheckSymbol').value=clean; $('riskCheckSpecState').textContent=store.specs?.[clean]?'Saved · validate on check':'Not saved'; pickerTarget='calculator'; return; }
+  pickerTarget='calculator';
   activeSymbol = clean;
 
   if (persistCustom) {
@@ -2669,6 +2864,7 @@ function selectInstrument(v, persistCustom = false, category = '') {
 }
 
 $('openPicker').onclick = () => {
+  pickerTarget='calculator';
   $('pickerBackdrop').classList.add('open');
   $('instrumentSearch').value = '';
   biquoteSearchResults = []; biquoteSearchQuery = '';
@@ -2709,7 +2905,8 @@ $('saveSpec').onclick = () => {
   if (Number(s.maxVol) < Number(s.minVol)) return alert('Maximum volume must be greater than or equal to minimum volume.');
   store.specs[sym()] = s;
   try { save(); updateBrokerSpecStatus(); } catch (e) { return alert('Could not save: browser storage is blocked.'); }
-  alert('Saved ' + sym() + ' broker specifications on this device.');
+  runCalculation(true);
+  $('saveSpec').textContent='Saved ✓';setTimeout(()=>$('saveSpec').textContent='Save specs for selected instrument',1300);
 };
 
 function setHeroError(title, msg) {
@@ -2737,8 +2934,14 @@ function resetHeroIdle() {
 async function runCalculation(silent = false) {
   const selected = currentSelection();
   if (!selected) return;
+  if (!store.specs?.[sym()]) {
+    setHeroError('BROKER SPECS REQUIRED', `Save the exact MT5 contract specifications for ${sym()} before calculating. Generic defaults are not treated as verified broker data.`);
+    if(!silent) $('specStatusBtn').focus();
+    return;
+  }
   if (fields.some(k => String($(k).value).trim() === '')) {
-    if (!silent) { toggleDrawer(true); setHeroError('Missing Broker Specs', 'Complete all broker contract specification fields.'); }
+    setHeroError('BROKER SPECS INCOMPLETE', 'Complete and save all required broker contract specification fields in Settings.');
+    if (!silent) toggleDrawer(true);
     return;
   }
 
@@ -2857,7 +3060,7 @@ async function runCalculation(silent = false) {
       date: new Date().toISOString(),
       symbol: sym(),
       direction,
-      entryMode: 'manual',
+      entryMode,
       entry,
       sl,
       tp: tp || null,
@@ -2904,12 +3107,15 @@ function setCalcMode(mode) {
 }
 document.querySelectorAll('[data-calc-mode]').forEach(btn => btn.addEventListener('click', () => setCalcMode(btn.dataset.calcMode)));
 $('riskCheckTarget').addEventListener('input', () => { $('riskCheckTarget').dataset.userEdited = '1'; });
+$('riskCheckPickSymbol').addEventListener('click',()=>{pickerTarget='risk';$('pickerBackdrop').classList.add('open');$('instrumentSearch').value='';biquoteSearchResults=[];biquoteSearchQuery='';renderPicker('');requestAnimationFrame(()=>$('instrumentSearch').focus());});
 $('currency').addEventListener('change', () => { $('riskCheckCurrency').textContent = $('currency').value; });
 $('riskCheckSymbol').addEventListener('input', () => {
   const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   const exists = !!store.specs?.[symbol];
   $('riskCheckSpecState').textContent = exists ? 'Saved · validate on check' : 'Not saved';
 });
+function refreshRiskCheckSymbolOptions(){const options=[...new Set([...BUILTIN_SYMBOLS,...(store.customPairs||[]).map(x=>x.symbol),...(store.favorites||[])])];$('riskCheckSymbolOptions').innerHTML=options.map(x=>`<option value="${escapeHTML(x)}"></option>`).join('');}
+refreshRiskCheckSymbolOptions();
 async function runRiskCheck() {
   const output = $('riskCheckResult');
   const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -2944,12 +3150,15 @@ async function runRiskCheck() {
   const actual = lots * riskPerLot;
   if (!(riskPerLot > 0) || !Number.isFinite(actual)) { fail('The saved specification values do not produce a valid monetary risk. Check the tick size, tick value and contract size.'); return; }
   const difference = actual - target;
+  const accountBalance=Number($('balance').value)||0;
+  const actualPct=accountBalance>0?actual/accountBalance*100:0;
+  const targetPct=accountBalance>0?target/accountBalance*100:0;
   const tolerance = Math.max(0.01, target * 0.02);
   const state = !volumeValid ? 'invalid' : difference > tolerance ? 'exceeds' : difference < -tolerance ? 'below' : 'match';
   const label = state === 'match' ? 'RISK MATCHES TARGET' : state === 'exceeds' ? 'ACTUAL RISK EXCEEDS TARGET' : state === 'below' ? 'ACTUAL RISK IS BELOW TARGET' : 'VOLUME DOES NOT MATCH BROKER RULES';
   const differenceText = `${difference > 0 ? '+' : difference < 0 ? '−' : ''}${Math.abs(difference).toFixed(2)} ${accountCurrency} ${difference > 0 ? 'over' : difference < 0 ? 'under' : 'difference'}`;
   const volumeNote = volumeValid ? '' : `<p class="note">The entered lot size does not align with this broker’s minimum, maximum or volume step. Verify the selected symbol and specifications.</p>`;
-  output.innerHTML = `<div class="risk-result-card ${state === 'invalid' ? 'exceeds' : state}"><div class="risk-result-status">${label}</div><div class="risk-result-values"><div><span>ESTIMATED MT5 STOP-LOSS RISK</span><strong>${actual.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div><div><span>INTENDED RISK</span><strong>${target.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div></div><div class="risk-result-difference">Difference: ${escapeHTML(differenceText)}</div><p class="note">${escapeHTML(symbol)} · ${lots} lots · ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'} · Conversion: 1 ${escapeHTML(tickCurrency)} = ${fx.rate.toPrecision(7)} ${escapeHTML(accountCurrency)} (${escapeHTML(fx.source)})</p>${volumeNote}</div>`;
+  output.innerHTML = `<div class="risk-result-card ${state === 'invalid' ? 'exceeds' : state}"><div class="risk-result-status">${label}</div><div class="risk-result-values"><div><span>ESTIMATED MT5 STOP-LOSS RISK</span><strong>${actual.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div><div><span>INTENDED RISK</span><strong>${target.toFixed(2)} ${escapeHTML(accountCurrency)} · ${targetPct.toFixed(2)}%</strong></div></div><div class="risk-result-difference">Actual risk is ${actualPct.toFixed(2)}% of the ${accountBalance.toLocaleString()} ${escapeHTML(accountCurrency)} account. Difference: ${escapeHTML(differenceText)}</div><p class="note">${escapeHTML(symbol)} · ${lots} lots · ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'} · Conversion: 1 ${escapeHTML(tickCurrency)} = ${fx.rate.toPrecision(7)} ${escapeHTML(accountCurrency)} (${escapeHTML(fx.source)})</p>${volumeNote}</div>`;
 }
 $('runRiskCheck').addEventListener('click', runRiskCheck);
 
@@ -3023,10 +3232,8 @@ updateHistoryBadge();
 refreshBiquoteQuote();
 
 // v31: compact entry workflow; Biquote remains active in the background.
-$('entryRefreshBtn').addEventListener('click',()=>{if(entryMode==='market'){const b=$('refreshQuoteBtn');if(b)b.click();}else{refreshBiquoteQuote();}});
-function syncEntryModeLabel(){const market=$('marketModeBtn').classList.contains('active');$('entry').placeholder=market?'Market price':'Enter limit price';$('entryLabelTag').textContent=market?'Market Entry Price:':'Limit Entry Price:';}
-$('marketModeBtn').addEventListener('click',()=>setTimeout(syncEntryModeLabel,0));
-$('limitModeBtn').addEventListener('click',()=>setTimeout(syncEntryModeLabel,0));
+$('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';resetHeroIdle();setEntryMode('market');$('entryModeHint').textContent=store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh';$('entryModeHint').classList.remove('manual');});
+function syncEntryModeLabel(){const market=entryMode==='market';$('entry').placeholder=market?'Market price':'Manual entry price';$('entryLabelTag').textContent=market?'Entry Price:':'Manual Entry Price:';if($('entryModeHint')){$('entryModeHint').textContent=market?(store.settings.autoUpdateEntryPrice?'Market order assumed · auto-updating indicative price':'Market order assumed · auto-update off; tap refresh'):'Manual entry · treated as limit price; updates paused';$('entryModeHint').classList.toggle('manual',!market);}}
 syncEntryModeLabel();
 
 // v29: instrument-scoped broker specification editor and readable calendar detail sheet.
@@ -3047,12 +3254,12 @@ renderSpecs=function(){originalRenderSpecs();populateSpecInstrumentSelect();};
 const originalShowTab=showTab;
 showTab=function(t){originalShowTab(t);if(t==='specs')populateSpecInstrumentSelect();};
 document.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-cal-info]');
-  if(btn){
-    const insight=btn.closest('.calendar-event')?.querySelector('.cal-insight');
-    if(insight){$('calDetailTitle').textContent=btn.closest('.calendar-event')?.querySelector('.cal-event-title')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}
-  }
+  const info=e.target.closest('[data-cal-info]');
+  if(info){e.stopPropagation();const event=info.closest('.calendar-event'),insight=event?.querySelector('.cal-insight');if(insight){$('calDetailTitle').textContent=event.querySelector('.cal-event-title span')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}return;}
+  const event=e.target.closest('.calendar-event');
+  if(event){const expanded=!event.classList.contains('expanded');event.classList.toggle('expanded',expanded);event.setAttribute('aria-expanded',String(expanded));}
 });
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.calendar-event')){e.preventDefault();const event=e.target,expanded=!event.classList.contains('expanded');event.classList.toggle('expanded',expanded);event.setAttribute('aria-expanded',String(expanded));}});
 function closeCalendarDetail(){$('calDetailBackdrop').classList.remove('open');}
 $('closeCalDetail').addEventListener('click',closeCalendarDetail);
 $('calDetailBackdrop').addEventListener('click',e=>{if(e.target===$('calDetailBackdrop'))closeCalendarDetail();});
@@ -3061,7 +3268,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=32').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=33').catch(() => {});
 }
 
 
