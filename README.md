@@ -1,6 +1,16 @@
-# EL_FUEGO MT5 Position Sizer (v34)
+# EL_FUEGO MT5 Position Sizer (v40)
 
 Mobile-first installable MT5 position-sizing calculator.
+
+## v40 final refinement
+- Updated the documented application version to v40.
+- Refined the primary instrument selector with a subtle breathing highlight, slightly stronger emphasis and protected chevron spacing; secondary instrument tiles remain balanced and equal-sized.
+- Excludes the currently selected instrument from secondary quick picks to prevent duplication.
+- Improves target-risk amount presentation so the full monetary value and account currency remain legible on narrow screens.
+- Adds clearer focus highlighting to editable input controls.
+- Adds a persisted economic-calendar time-zone preference, defaulting to West Africa Time (Africa/Lagos), with selectable UTC, UK, US, European, Gulf, Asian and Australian time zones. Event times, date grouping and weekly calendar boundaries follow the selected zone.
+- Existing sizing calculations, Biquote and calendar Workers, broker specification logic, history and PWA behaviour are retained.
+
 
 ## v26 changes
 - Refined EF app identity and installed-app icons.

@@ -1454,6 +1454,25 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 #dirToggleBtn{display:none!important}
 @media(max-width:380px){#positionSizeContent .b-instrument-line{grid-template-columns:104px minmax(0,1fr)}#positionSizeContent .b-quick button{padding:0 7px;font-size:9px}.picker-category-tabs button{padding-left:9px;padding-right:9px}}
 
+
+/* v40 final polish: balanced instrument selector, focus borders and responsive target risk */
+#positionSizeContent .b-instrument-line{grid-template-columns:minmax(116px,1.08fr) minmax(0,2.55fr);gap:8px;align-items:stretch}
+#positionSizeContent .b-symbol-select{min-width:0;min-height:56px;padding:9px 34px 9px 12px;position:relative;border-width:1.5px;border-color:color-mix(in srgb,var(--ef-accent,#D4AF37) 58%,var(--ef-control-border));font-weight:850;letter-spacing:.015em;box-shadow:0 0 0 1px color-mix(in srgb,var(--ef-accent,#D4AF37) 12%,transparent),0 0 13px color-mix(in srgb,var(--ef-accent,#D4AF37) 9%,transparent);animation:efSelectorBreath 3.8s ease-in-out infinite}
+#positionSizeContent .b-symbol-select #selectedSymbol{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:2px}
+#positionSizeContent .b-symbol-select .b-chevron{right:9px;width:14px;text-align:center;pointer-events:none}
+#positionSizeContent .b-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;border:0;background:transparent;border-radius:0;min-height:56px}
+#positionSizeContent .b-quick button{min-width:0;width:100%;height:56px;min-height:56px;padding:0 3px;border:1px solid var(--ef-control-border)!important;border-radius:8px;background:var(--ef-control)!important;color:var(--ef-muted)!important;font-size:clamp(9px,2.6vw,11px);font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#positionSizeContent .b-quick button.active{border-color:var(--ef-accent)!important;background:var(--ef-accent-soft)!important;color:var(--ef-accent)!important}
+#positionSizeContent .b-input-combo:focus-within{border-color:var(--ef-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--ef-accent) 22%,transparent),0 0 14px color-mix(in srgb,var(--ef-accent) 10%,transparent)}
+#positionSizeContent .b-input-combo:has(input:hover){border-color:color-mix(in srgb,var(--ef-accent) 42%,var(--ef-control-border))}
+#teleTarget{display:flex;align-items:baseline;justify-content:flex-start;gap:5px;flex-wrap:wrap;white-space:normal!important;line-height:1.15;font-size:clamp(14px,4.3vw,19px)!important;letter-spacing:-.3px;overflow-wrap:anywhere;word-break:normal;max-width:100%}
+#teleTarget .target-risk-amount{font-variant-numeric:tabular-nums;white-space:nowrap}
+#teleTarget .target-risk-currency{font-size:.72em;letter-spacing:.01em;white-space:nowrap;color:var(--muted);font-weight:750}
+@keyframes efSelectorBreath{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--ef-accent,#D4AF37) 10%,transparent),0 0 9px color-mix(in srgb,var(--ef-accent,#D4AF37) 6%,transparent)}50%{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ef-accent,#D4AF37) 24%,transparent),0 0 15px color-mix(in srgb,var(--ef-accent,#D4AF37) 13%,transparent)}}
+@media(prefers-reduced-motion:reduce){#positionSizeContent .b-symbol-select{animation:none}}
+@media(max-width:390px){#positionSizeContent .b-instrument-line{grid-template-columns:minmax(108px,1.05fr) minmax(0,2.4fr);gap:6px}#positionSizeContent .b-quick{gap:4px}#positionSizeContent .b-quick button{font-size:9px;padding:0 2px}#positionSizeContent .b-symbol-select{padding-left:9px;padding-right:30px;font-size:14px}}
+@media(max-width:340px){#positionSizeContent .b-instrument-line{grid-template-columns:minmax(100px,1fr) minmax(0,2.2fr)}#positionSizeContent .b-quick button{font-size:8px}}
+
 </style>
 
 <style id="v37-instrument-catalogue">
@@ -1531,6 +1550,25 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(max-width:380px){#positionSizeContent .b-instrument-line{gap:4px!important;}#positionSizeContent .b-symbol-select,#positionSizeContent .b-quick button{height:34px!important;min-height:34px!important;font-size:8px!important;padding-left:2px!important;padding-right:2px!important;}#positionSizeContent .b-symbol-select #selectedSymbol{font-size:8px!important;}}
 </style>
 
+
+<style id="v40-final-overrides">
+/* These rules intentionally follow the v39 overrides so the v40 instrument layout wins. */
+#positionSizeContent .b-instrument-line{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,2.65fr)!important;gap:7px!important;align-items:stretch!important}
+#positionSizeContent .b-symbol-select{width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;padding:0 25px 0 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;border:1.5px solid color-mix(in srgb,var(--ef-accent,#D4AF37) 62%,var(--ef-control-border))!important;border-radius:8px!important;font-size:10px!important;font-weight:900!important;letter-spacing:.015em!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--ef-accent,#D4AF37) 12%,transparent),0 0 12px color-mix(in srgb,var(--ef-accent,#D4AF37) 9%,transparent)!important;animation:efSelectorBreath 3.8s ease-in-out infinite}
+#positionSizeContent .b-symbol-select #selectedSymbol{display:block!important;min-width:0!important;max-width:100%!important;padding:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10px!important}
+#positionSizeContent .b-symbol-select .b-chevron{position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;width:12px!important;text-align:center!important;font-size:13px!important;line-height:1!important;pointer-events:none}
+#positionSizeContent .b-quick{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;min-width:0!important;min-height:36px!important;overflow:visible!important;border:0!important;background:transparent!important}
+#positionSizeContent .b-quick button{width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;padding:0 2px!important;border:1px solid var(--ef-control-border)!important;border-radius:8px!important;background:var(--ef-control)!important;color:var(--ef-muted)!important;font-size:clamp(8px,2.45vw,9.5px)!important;font-weight:750!important;letter-spacing:0!important;text-align:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#positionSizeContent .b-quick button.active{border-color:var(--ef-accent)!important;background:var(--ef-accent-soft)!important;color:var(--ef-accent)!important}
+#positionSizeContent .b-input-combo:focus-within{border-color:var(--ef-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--ef-accent) 22%,transparent),0 0 13px color-mix(in srgb,var(--ef-accent) 10%,transparent)!important}
+#teleTarget{display:flex!important;align-items:baseline!important;justify-content:flex-start!important;gap:5px!important;flex-wrap:wrap!important;white-space:normal!important;line-height:1.15!important;font-size:clamp(14px,4.3vw,19px)!important;letter-spacing:-.3px!important;overflow-wrap:anywhere!important;max-width:100%!important}
+#teleTarget .target-risk-amount{font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+#teleTarget .target-risk-currency{font-size:.72em!important;letter-spacing:0!important;white-space:nowrap!important;color:var(--muted)!important;font-weight:750!important}
+@keyframes efSelectorBreath{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--ef-accent,#D4AF37) 10%,transparent),0 0 8px color-mix(in srgb,var(--ef-accent,#D4AF37) 6%,transparent)}50%{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ef-accent,#D4AF37) 24%,transparent),0 0 15px color-mix(in srgb,var(--ef-accent,#D4AF37) 13%,transparent)}}
+@media(prefers-reduced-motion:reduce){#positionSizeContent .b-symbol-select{animation:none!important}}
+@media(max-width:390px){#positionSizeContent .b-instrument-line{grid-template-columns:minmax(0,1.08fr) minmax(0,2.55fr)!important;gap:5px!important}#positionSizeContent .b-quick{gap:4px!important}#positionSizeContent .b-quick button{font-size:8px!important;padding:0 1px!important}#positionSizeContent .b-symbol-select{padding-left:6px!important;padding-right:22px!important;font-size:9px!important}#positionSizeContent .b-symbol-select #selectedSymbol{font-size:9px!important}}
+@media(max-width:340px){#positionSizeContent .b-instrument-line{grid-template-columns:minmax(0,1.02fr) minmax(0,2.35fr)!important}#positionSizeContent .b-quick{gap:3px!important}#positionSizeContent .b-quick button{font-size:7.5px!important}}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -1603,7 +1641,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="telemetry-grid">
 <div class="tele-item">
 <span class="tele-label">Target Risk:</span>
-<span class="tele-val num" id="teleTarget">$50.00 USD</span>
+<span class="tele-val num" id="teleTarget"><span class="target-risk-amount">50.00</span><small class="target-risk-currency">USD</small></span>
 <span class="tele-sub num" id="teleTargetPct">1.00%</span>
 </div>
 <div class="tele-item">
@@ -1643,6 +1681,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <section class="hidden settings-view" id="specs">
 <div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button aria-label="Return to Calculator" class="settings-back" id="backToCalcBtn" title="Return to Calculator" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6M9 12h11"></path></svg><span>Back</span></button></div>
 <div class="panel account-currency-setting"><div><h2 class="panel-title">ACCOUNT CURRENCY</h2><p class="note">USD is the default. Change this only to match your trading account currency.</p></div><select class="ctrl" id="settingsCurrency" data-select-title="Account currency" aria-label="Account currency in Settings"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div>
+<div class="panel calendar-timezone-setting"><div><h2 class="panel-title">CALENDAR TIME ZONE</h2><p class="note">Choose the time zone used for economic calendar event times and dates. West Africa Time is UTC+1.</p></div><select class="ctrl" id="calendarTimeZoneSelect" data-select-title="Calendar time zone" aria-label="Economic calendar time zone"><option value="Africa/Lagos">West Africa Time · Lagos (WAT)</option><option value="UTC">Coordinated Universal Time · UTC</option><option value="Europe/London">United Kingdom · London</option><option value="America/New_York">United States · New York</option><option value="America/Chicago">United States · Chicago</option><option value="America/Los_Angeles">United States · Los Angeles</option><option value="Europe/Paris">Central Europe · Paris</option><option value="Asia/Dubai">Gulf · Dubai</option><option value="Asia/Tokyo">Japan · Tokyo</option><option value="Asia/Singapore">Singapore · Singapore</option><option value="Asia/Kolkata">India · Kolkata</option><option value="Australia/Sydney">Australia · Sydney</option><option value="Africa/Johannesburg">South Africa · Johannesburg</option></select></div>
 <div class="panel settings-theme-panel">
 <div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
 <button aria-label="Switch to light mode" class="icon-btn theme-toggle" id="themeToggle" title="Switch theme" type="button"><span id="themeIcon">☀</span></button>
@@ -1714,7 +1753,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="calendar-hero">
 <div class="calendar-kicker">EL_FUEGO'S MARKET DESK</div>
 <div class="calendar-heading">Economic Calendar</div>
-<div class="calendar-sub">The releases that matter to your FX pairs · West Africa Time (WAT)</div>
+<div class="calendar-sub">The releases that matter to your FX pairs · <span id="calendarTimezoneLabel">West Africa Time (WAT)</span></div>
 </div>
 <div class="panel">
 <div class="panel-head"><h2 class="panel-title">EVENT FILTERS</h2><span class="calendar-status" id="calendarCount">— events</span></div>
@@ -1811,6 +1850,7 @@ store.settings = store.settings || {};
 if (!Number.isFinite(Number(store.settings.riskAlertThreshold))) store.settings.riskAlertThreshold = 0.8;
 if (typeof store.settings.riskAlertEnabled !== 'boolean') store.settings.riskAlertEnabled = true;
 if (typeof store.settings.autoUpdateEntryPrice !== 'boolean') store.settings.autoUpdateEntryPrice = true;
+if (!store.settings.calendarTimeZone) store.settings.calendarTimeZone = 'Africa/Lagos';
 let lastWarnKey = '';
 let warnHideTimer = null;
 
@@ -1864,6 +1904,8 @@ $('riskAlertEnabled').checked=store.settings.riskAlertEnabled;
 function syncCurrencySetting(){ $('settingsCurrency').value=$('currency').value; $('balanceLabel').textContent=`ACCOUNT BALANCE (${$('currency').value})`; }
 syncCurrencySetting();
 $('settingsCurrency').addEventListener('change',()=>{ $('currency').value=$('settingsCurrency').value; syncCurrencySetting(); persistAccountProfile(); updateRiskLabel(); runCalculation(true); });
+const calendarZoneSelect=$('calendarTimeZoneSelect');
+if(calendarZoneSelect){calendarZoneSelect.value=store.settings.calendarTimeZone;calendarZoneSelect.addEventListener('change',()=>{try{new Intl.DateTimeFormat('en',{timeZone:calendarZoneSelect.value});store.settings.calendarTimeZone=calendarZoneSelect.value;save();updateCalendarTimezoneLabel();renderEconomicCalendar();}catch(_){calendarZoneSelect.value=store.settings.calendarTimeZone;}});}
 $('riskAlertEnabled').addEventListener('change',()=>{store.settings.riskAlertEnabled=$('riskAlertEnabled').checked;save();$('riskAlertSummaryWrap').firstChild.textContent=`${store.settings.riskAlertEnabled?'ON':'OFF'} · `;if(!store.settings.riskAlertEnabled)$('mildLotWarning').classList.remove('show');});
 const toggleRiskAlertInfo=e=>{e.preventDefault();e.stopPropagation();const panel=$('riskAlertInfoPopover');panel.classList.toggle('hidden');$('riskAlertInfo').setAttribute('aria-expanded',String(!panel.classList.contains('hidden')));};
 $('riskAlertInfo').addEventListener('click',toggleRiskAlertInfo);
@@ -2147,14 +2189,18 @@ let calendarViewMonth = new Date(new Date().getFullYear(), new Date().getMonth()
 let selectedWeekStart = mondayStart(new Date());
 function mondayStart(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));d.setHours(0,0,0,0);return d;}
 function addCalendarDays(date,days){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()+days);return d;}
-function calendarDateKey(ts){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Number(ts)*1000));const v={};parts.forEach(p=>{v[p.type]=p.value});return `${v.year}-${v.month}-${v.day}`;}
+function activeCalendarTimeZone(){return store.settings?.calendarTimeZone||'Africa/Lagos';}
+function calendarDateKey(ts){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:activeCalendarTimeZone(),year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Number(ts)*1000));const v={};parts.forEach(p=>{v[p.type]=p.value});return `${v.year}-${v.month}-${v.day}`;}
+function updateCalendarTimezoneLabel(){const zone=activeCalendarTimeZone(),labels={'Africa/Lagos':'West Africa Time (WAT)','UTC':'UTC','Europe/London':'London time','America/New_York':'New York time','America/Chicago':'Chicago time','America/Los_Angeles':'Los Angeles time','Europe/Paris':'Central European time','Asia/Dubai':'Gulf Standard Time','Asia/Tokyo':'Japan Standard Time','Asia/Singapore':'Singapore Time','Asia/Kolkata':'India Standard Time','Australia/Sydney':'Sydney time','Africa/Johannesburg':'South Africa Standard Time'};const el=$('calendarTimezoneLabel');if(el)el.textContent=labels[zone]||zone;}
+updateCalendarTimezoneLabel();
 function localDateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
-function calendarWeekBounds(start){const end=addCalendarDays(start,7);return {startMs:Date.UTC(start.getFullYear(),start.getMonth(),start.getDate())-3600000,endMs:Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-3600001};}
+function calendarZonedMidnight(date){const zone=activeCalendarTimeZone(),target=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());let guess=target;for(let i=0;i<3;i++){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(guess));const v={};parts.forEach(p=>v[p.type]=Number(p.value));const represented=Date.UTC(v.year,v.month-1,v.day,v.hour,v.minute,v.second);guess+=target-represented;}return guess;}
+function calendarWeekBounds(start){const end=addCalendarDays(start,7);return {startMs:calendarZonedMidnight(start),endMs:calendarZonedMidnight(end)-1};}
 function activeCalendarCurrencies(){return [...document.querySelectorAll('#calendarCurrencyFilters [data-currency].active')].map(b=>b.dataset.currency)}
 function activeCalendarImpacts(){return [...document.querySelectorAll('#calendarImpactFilters [data-impact].active')].map(b=>b.dataset.impact)}
 function updateCalendarFilterSummary(){const currencies=activeCalendarCurrencies(),impacts=activeCalendarImpacts();const c=currencies.length===CALENDAR_CURRENCIES.length?'All currencies':currencies.join(', ');const i=impacts.length===4?'All impacts':impacts.map(x=>x==='medium'?'Moderate':x[0].toUpperCase()+x.slice(1)).join(', ');const node=$('calendarFilterSummary');if(node)node.textContent=`${c} · ${i}`;}
-function calendarTime(ts){return new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Lagos',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(Number(ts)*1000)).replace(/\s/g,'').toLowerCase()}
-function calendarDate(ts){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'numeric',month:'short'}).formatToParts(new Date(Number(ts)*1000));const v={};parts.forEach(p=>v[p.type]=p.value);return `${v.weekday} ${v.month} ${v.day}`}
+function calendarTime(ts){return new Intl.DateTimeFormat('en-US',{timeZone:activeCalendarTimeZone(),hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(Number(ts)*1000)).replace(/\s/g,'').toLowerCase()}
+function calendarDate(ts){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:activeCalendarTimeZone(),weekday:'long',day:'numeric',month:'short'}).formatToParts(new Date(Number(ts)*1000));const v={};parts.forEach(p=>v[p.type]=p.value);return `${v.weekday} ${v.month} ${v.day}`}
 function safeText(v){return escapeHTML(v==null||v===''?'—':String(v))}
 
 const EVENT_INTERPRETATION_RULES = [
@@ -2426,7 +2472,7 @@ function updateRiskLabel() {
     ? `${pctVal.toFixed(2)}% of balance`
     : `${cashVal.toFixed(2)} ${cur}`;
 
-  $('teleTarget').textContent = `${cashVal.toFixed(2)} ${cur}`;
+  $('teleTarget').innerHTML = `<span class="target-risk-amount">${cashVal.toFixed(2)}</span><small class="target-risk-currency">${escapeHTML(cur)}</small>`;
   $('teleTargetPct').textContent = `${formatRiskPercent(pctVal)} of balance`;
 }
 
@@ -2593,7 +2639,8 @@ function refreshQuickInstruments(){
   (store.history||[]).forEach(row=>{const symbol=String(row.symbol||'').toUpperCase();if(symbol)historyCounts[symbol]=(historyCounts[symbol]||0)+1;});
   const recentOrder=store.recentSymbols||[];
   // Only instruments the user has actually selected or traded qualify. No hard-coded favourites.
-  const candidates=[...new Set([...Object.keys(usage),...Object.keys(historyCounts),...recentOrder])].filter(x=>CATALOG[x]||isCustomSavedSymbol(x));
+  const active=sym();
+  const candidates=[...new Set([...Object.keys(usage),...Object.keys(historyCounts),...recentOrder])].filter(x=>x!==active&&(CATALOG[x]||isCustomSavedSymbol(x)));
   const recency=x=>{const i=recentOrder.indexOf(x);return i<0?999:i;};
   const ranked=candidates.sort((a,b)=>((Number(usage[b])||0)+(historyCounts[b]||0))-((Number(usage[a])||0)+(historyCounts[a]||0))||recency(a)-recency(b));
   const recent=ranked.slice(0,4);
@@ -3025,7 +3072,7 @@ async function runCalculation(silent = false) {
     ? `Rounded up from ${rawLotText}. This volume exceeds your target risk; review before placing the trade.`
     : `Rounded up from ${rawLotText} to the nearest valid broker volume step.`;
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
-  $('teleTarget').textContent = `${cash.toFixed(2)} ${cur}`;
+  $('teleTarget').innerHTML = `<span class="target-risk-amount">${cash.toFixed(2)}</span><small class="target-risk-currency">${escapeHTML(cur)}</small>`;
   $('teleTargetPct').textContent = `${formatRiskPercent(riskPct)} of balance`;
   $('teleLoss').textContent = `${actual.toFixed(2)} ${cur}`;
   updateSlGauge();
@@ -3269,7 +3316,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=39').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=40').catch(() => {});
 }
 
 
