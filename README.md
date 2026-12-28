@@ -101,3 +101,7 @@ This build applies the black/obsidian and champagne-gold visual correction, visi
 ## v37 Instrument Catalogue
 
 See `CHANGELOG-V37-CATEGORIZED-INSTRUMENTS.txt` for the categorized picker, compact quick-access instruments, online search retention, and keyboard-focus behavior.
+
+## v38 Specification Review
+
+See `CHANGELOG-V38-SPEC-REVIEW.txt` for the complete change list. The built-in catalogue is intentionally limited to 14 currency pairs, XAUUSD/XAGUSD, BTCUSD/ETHUSD, and US30/NAS100/US500. The calculator home displays five compact quick picks; the full approved catalogue remains in the categorized picker. Generic broker specifications remain unverified estimates unless confirmed by an actual broker integration.

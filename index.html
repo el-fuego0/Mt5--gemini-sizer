@@ -867,6 +867,7 @@ label{color:#A1A1AA;font-size:10px;letter-spacing:.32px;font-weight:750}
 .fav-star-inline.saved{color:#F3D27A;border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.1)}
 .spec-status{display:flex;align-items:center;gap:7px;width:100%;padding:8px 10px;margin:-1px 0 9px;border:1px solid var(--line);border-radius:9px;background:#101014;color:#A1A1AA;font:700 9px var(--sans);text-align:left;cursor:pointer}
 .spec-status-dot{width:6px;height:6px;border-radius:50%;background:#A1A1AA;flex:none}
+.b-spec-status.verified{color:#10B981!important}.b-spec-status.verified .spec-status-dot{background:#10B981!important}
 .spec-status.verified{border-color:#10B98136;color:#10B981;background:#10B9810b}
 .spec-status.verified .spec-status-dot{background:#10B981}
 .spec-status.missing{border-color:#D4AF3733;color:#D4AF37}
@@ -1419,6 +1420,40 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 :root[data-theme="dark"] .month-week-row.active{background:rgba(212,175,55,.12)!important;border-color:rgba(212,175,55,.45)!important;color:#F3D27A!important;}
 :root[data-theme="dark"] .input-combo,:root[data-theme="dark"] input.ctrl,:root[data-theme="dark"] select.ctrl{background:#18181D!important;color:#F4F4F5!important;border-color:#34343C!important;}
 
+
+/* v38 focused mobile refinements */
+#positionSizeContent .b-quick{min-height:37px;height:37px;gap:0;border-radius:8px}
+#positionSizeContent .b-quick button{min-height:35px;height:35px;padding:0 9px;font-size:10px;letter-spacing:.1px}
+#positionSizeContent .b-instrument-line{grid-template-columns:minmax(112px,.85fr) minmax(0,1.6fr);gap:7px}
+.b-label-hint{font-size:9px;color:var(--muted);font-weight:600;margin-left:auto}
+.currency-state-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.b-balance-combo input{width:100%!important}
+#positionSizeContent .b-advanced-risk summary{align-items:center;min-height:34px}
+#riskAlertSummaryWrap{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--accent)}
+.b-spec-status.unverified{color:#EF6B6B!important}.b-spec-status.unverified .spec-status-dot{background:#EF4444!important}
+.spec-status.unverified{border-color:#EF444455!important;color:#EF6B6B!important;background:#EF44440b!important}.spec-status.unverified .spec-status-dot{background:#EF4444!important}
+.risk-alert-info{width:21px;height:21px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:800}
+.risk-alert-controls{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.risk-alert-toggle{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:750;color:var(--text)}
+.risk-alert-toggle input{accent-color:var(--accent)}
+.risk-alert-controls .note{margin:0;font-size:10px;line-height:1.45}
+.mild-warn-toast{z-index:5000!important;position:fixed!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%);width:min(520px,calc(100% - 24px));}
+.picker-category-tabs{position:relative;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;white-space:nowrap;padding:7px 0 9px;scrollbar-width:none;z-index:1}
+.picker-category-tabs::-webkit-scrollbar{display:none}
+.picker-category-tabs button{flex:0 0 auto}
+.picker-search{position:relative;z-index:2;padding:0 0 9px;background:var(--surface,transparent)}
+.modal-head{flex:none}
+.modal-scroll{min-height:0}
+.instrument-option small{font-size:10px}
+.picker-group{margin:9px 0 5px;font-size:10px}
+#riskInputLabel{letter-spacing:.35px}
+.tele-item:first-child .tele-val,.tele-item:nth-child(2) .tele-val{font-size:19px;font-weight:850}
+#teleTarget,#teleLoss{font-size:19px;font-weight:850;letter-spacing:-.25px}
+.account-currency-setting{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.account-currency-setting select{width:110px;flex:none}
+#dirToggleBtn{display:none!important}
+@media(max-width:380px){#positionSizeContent .b-instrument-line{grid-template-columns:104px minmax(0,1fr)}#positionSizeContent .b-quick button{padding:0 7px;font-size:9px}.picker-category-tabs button{padding-left:9px;padding-right:9px}}
+
 </style>
 
 <style id="v37-instrument-catalogue">
@@ -1436,6 +1471,30 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 .online-match-actions{display:flex;gap:8px;margin-top:10px;}
 .online-match-actions button{flex:1;min-width:0;}
 @media(max-width:380px){#positionSizeContent .b-quick{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px!important;}#positionSizeContent .b-quick button{font-size:8.5px!important;padding:0 1px!important;}}
+
+/* v38 final overrides (placed after legacy v37 overrides) */
+#positionSizeContent .b-quick{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;}
+#positionSizeContent .b-quick button{height:29px!important;min-height:29px!important;font-size:9px!important;padding:0 2px!important;}
+#positionSizeContent .b-spec-status.unverified{color:#EF6B6B!important;}
+#positionSizeContent .b-spec-status.unverified .spec-status-dot{background:#EF4444!important;}
+#positionSizeContent .b-spec-status.verified{color:#10B981!important;}
+#positionSizeContent .b-spec-status.verified .spec-status-dot{background:#10B981!important;}
+.modal-sheet{gap:0!important;padding:14px!important;}
+.modal-head{margin-bottom:8px!important;}
+.picker-category-tabs{position:relative!important;display:flex!important;flex-wrap:nowrap!important;gap:5px!important;overflow-x:auto!important;padding:5px 0 9px!important;margin:0!important;min-height:38px!important;}
+.picker-category-tabs button{flex:0 0 auto!important;padding:6px 9px!important;font-size:10px!important;line-height:1.2!important;}
+.picker-search{position:relative!important;display:block!important;flex:none!important;margin:0!important;padding:0 0 9px!important;z-index:3!important;}
+.picker-search input{display:block!important;width:100%!important;min-height:42px!important;margin:0!important;}
+.modal-scroll{flex:1 1 auto!important;min-height:0!important;padding-top:2px!important;}
+.instrument-grid{gap:6px!important;}
+.instrument-option{padding:7px 8px!important;min-height:42px!important;}
+.instrument-option small{font-size:9px!important;line-height:1.3!important;}
+#riskAlertSummaryWrap{display:inline-flex!important;align-items:center!important;gap:6px!important;}
+@media(max-width:380px){.modal-sheet{padding:11px!important}.picker-category-tabs{gap:4px!important}.picker-category-tabs button{padding:6px 8px!important;font-size:9px!important}}
+
+.b-advanced-risk summary .risk-alert-info{flex:none;margin-left:2px}.b-advanced-risk summary .risk-alert-info:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.risk-alert-info-popover{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text);font-size:10px;line-height:1.5}
+.b-direction-auto{flex:none;padding:4px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.25px;white-space:nowrap}.b-direction-auto.buy{color:#10B981;background:#10B98112}.b-direction-auto.sell{color:#EF6B6B;background:#EF444412}
 </style>
 
 </head>
@@ -1473,7 +1532,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <div id="positionSizeContent"><div class="b-screen">
 <div class="b-instrument-block">
-<div class="b-label-row"><span class="b-label">INSTRUMENT</span></div>
+<div class="b-label-row"><span class="b-label">INSTRUMENT</span><span class="b-label-hint">5 quick picks · Browse all</span></div>
 <div class="b-instrument-line">
 <button aria-label="Choose instrument" class="b-symbol-select" id="openPicker" type="button"><span id="selectedSymbol">XAUUSD</span><span class="b-chevron">⌄</span><small id="selectedGroup" class="hidden">Gold Spot vs USD</small></button>
 <div aria-label="Recently used instruments" class="b-quick" id="quickInstruments"></div>
@@ -1481,13 +1540,13 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <button class="b-spec-status" id="specStatusBtn" type="button"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span>›</span></button>
 </div>
 <div class="b-fields">
-<div class="b-field"><label for="balance">ACCOUNT BALANCE <span class="b-currency-label">CURRENCY</span></label><div class="b-input-combo b-balance-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><select aria-label="Account currency" data-compact="1" data-select-title="Account currency" id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
-<div class="b-field b-risk-field"><label for="risk">RISK</label><div class="b-input-combo"><input class="num" id="risk" autocomplete="off" inputmode="decimal" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" data-compact="1" data-select-title="Risk input mode" id="riskMode"><option value="percent">Percent</option><option value="cash">Amount</option></select></div><div class="b-risk-history hidden" id="riskHistory" role="listbox" aria-label="Previously used risk values"></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
+<div class="b-field"><label for="balance" id="balanceLabel">ACCOUNT BALANCE (USD)</label><div class="b-input-combo b-balance-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><select aria-label="Account currency" id="currency" class="hidden currency-state-hidden"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
+<div class="b-field b-risk-field"><label for="risk" id="riskInputLabel">RISK PERCENT</label><div class="b-input-combo"><input class="num" id="risk" autocomplete="off" inputmode="decimal" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" data-compact="1" data-select-title="Risk input mode" id="riskMode"><option value="percent">Percent</option><option value="cash">Amount</option></select></div><div class="b-risk-history hidden" id="riskHistory" role="listbox" aria-label="Previously used risk values"></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
 <div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
-<div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
+<div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><span class="b-direction-auto" id="autoDirectionLabel">AUTO · WAITING</span><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
 <div class="b-field b-field-wide"><label for="tp">TAKE PROFIT <span>OPTIONAL</span></label><div class="b-input-combo"><input class="num" id="tp" placeholder="Target price (optional)" step="any" type="number"/><span class="b-rr" id="rrBadge">Enter TP + SL</span></div></div>
 </div>
-<details class="b-advanced-risk"><summary>Advanced risk alert <span>Threshold <b id="riskAlertSummary">0.80%</b></span></summary><div class="b-field"><label for="riskAlertThreshold">RISK ALERT THRESHOLD (%)</label><input class="num" id="riskAlertThreshold" inputmode="decimal" max="10" min="0.05" step="0.05" type="number" value="0.8"/></div></details>
+<details class="b-advanced-risk"><summary>Advanced risk alert <span id="riskAlertSummaryWrap">ON · <b id="riskAlertSummary">0.80%</b> <span role="button" tabindex="0" class="risk-alert-info" id="riskAlertInfo" aria-label="What does this alert do?" aria-expanded="false">ⓘ</span></span></summary><div class="risk-alert-controls"><label class="risk-alert-toggle"><input type="checkbox" id="riskAlertEnabled" checked/><span>Enable alert</span></label><p class="note" id="riskAlertHelp">Warns when the estimated loss after MT5 volume rounding exceeds your chosen percentage of account balance. It does not block calculation.</p></div><div class="b-field"><label for="riskAlertThreshold">RISK ALERT THRESHOLD (%)</label><input class="num" id="riskAlertThreshold" inputmode="decimal" max="10" min="0.05" step="0.05" type="number" value="0.8"/></div></details><div class="risk-alert-info-popover hidden" id="riskAlertInfoPopover">This alert compares estimated stop-loss loss after valid MT5 volume rounding with your chosen percentage of account balance. It warns you when the rounded position risks more than your threshold; it does not block calculation or change your selected risk.</div>
 <div aria-hidden="true" class="hidden"><label id="riskLabel">RISK PRESETS</label><div id="dirPill"></div><span id="entryLabelTag">Entry Price:</span><select id="symbol"><option value="XAUUSD">XAUUSD</option></select><select id="direction"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select><button id="marketModeBtn" type="button"></button><button id="limitModeBtn" type="button"></button><div id="quoteStrip"><span id="quoteStatus"></span><strong id="quoteBid"></strong><strong id="quoteAsk"></strong><span id="quoteDetails"></span><button id="refreshQuoteBtn" type="button"></button><strong id="quoteHeadline"></strong></div><button id="prevInst" type="button"></button><button id="nextInst" type="button"></button><button id="deleteActiveCustomBtn" type="button"></button></div>
 </div><section aria-live="polite" class="hero-card" id="heroCard">
 <div class="hero-top">
@@ -1534,7 +1593,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="panel">
 <div class="grid-2">
 <div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input aria-label="Selected instrument" autocomplete="off" class="ctrl" id="riskCheckSymbol" placeholder="Choose instrument" readonly="" spellcheck="false" type="text"/><button aria-label="Search instruments" class="btn-ghost" id="riskCheckPickSymbol" type="button">⌕</button></div></div>
-<div class="field"><label for="riskCheckDirection">DIRECTION</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
+<div class="field hidden"><label for="riskCheckDirection">DIRECTION (AUTO)</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
 <div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input class="ctrl num" id="riskCheckLots" min="0" placeholder="e.g. 0.25" step="any" type="number"/></div>
 <div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input class="ctrl num" id="riskCheckTarget" min="0" placeholder="Amount in account currency" step="any" type="number"/></div>
 <div class="field"><label for="riskCheckEntry">ACTUAL ENTRY PRICE</label><input class="ctrl num" id="riskCheckEntry" min="0" placeholder="Execution entry" step="any" type="number"/></div>
@@ -1549,6 +1608,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </section>
 <section class="hidden settings-view" id="specs">
 <div class="settings-heading"><div><span class="settings-eyebrow">PREFERENCES &amp; BROKER DATA</span><h1>Settings</h1><p>Manage appearance and broker contract specifications.</p></div><button aria-label="Return to Calculator" class="settings-back" id="backToCalcBtn" title="Return to Calculator" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 18l-6-6 6-6M9 12h11"></path></svg><span>Back</span></button></div>
+<div class="panel account-currency-setting"><div><h2 class="panel-title">ACCOUNT CURRENCY</h2><p class="note">USD is the default. Change this only to match your trading account currency.</p></div><select class="ctrl" id="settingsCurrency" data-select-title="Account currency" aria-label="Account currency in Settings"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div>
 <div class="panel settings-theme-panel">
 <div><h2 class="panel-title">APPEARANCE</h2><p class="note">Choose the display theme for this device.</p></div>
 <button aria-label="Switch to light mode" class="icon-btn theme-toggle" id="themeToggle" title="Switch theme" type="button"><span id="themeIcon">☀</span></button>
@@ -1568,7 +1628,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="spec-instrument-select field">
 <label for="specInstrumentSelect">INSTRUMENT BEING EDITED</label>
 <select aria-label="Choose instrument for broker specifications" class="ctrl" id="specInstrumentSelect"></select>
-<p class="note">Choose the exact pair, index or token first. The values below will be saved only for that symbol.</p>
+<p class="note">Defaults are estimates, not live MT5 terminal data. Compare them with your broker before relying on them.</p>
 </div>
 <div class="drawer-summary num" id="specSummary">
 <span>Tick Size: <b id="sumTickSize">—</b></span>
@@ -1603,7 +1663,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="panel">
 <div class="panel-head"><h2 class="panel-title">SAVED BROKER SPECIFICATIONS</h2></div>
 <div id="specList"></div>
-<p class="note">Stored locally on this device. Only saved specifications are treated as verified in Risk Check.</p>
+<p class="note">Stored locally on this device. Manually saved or generic specifications remain UNVERIFIED until confirmed against your broker.</p>
 </div>
 <div class="panel"><h2 class="panel-title">APP INFORMATION</h2><p class="note">EL_FUEGO Position Size Calculator · Built to Execute.</p><p class="note">Your calculator profile, saved instruments, broker specifications and history remain stored locally on this device.</p></div>
 </section>
@@ -1684,7 +1744,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <button class="btn-ghost" id="closePicker" style="padding:6px 10px" type="button">Close</button>
 </div>
 <div class="picker-category-tabs" id="pickerCategoryTabs" role="tablist" aria-label="Instrument categories">
-<button type="button" class="active" data-picker-category="all">All</button><button type="button" data-picker-category="forex">Currencies</button><button type="button" data-picker-category="metal">Metals</button><button type="button" data-picker-category="crypto">Crypto</button><button type="button" data-picker-category="index">Indices</button><button type="button" data-picker-category="energy">Other</button>
+<button type="button" class="active" data-picker-category="all">All</button><button type="button" data-picker-category="forex">Currencies</button><button type="button" data-picker-category="metal">Metals</button><button type="button" data-picker-category="crypto">Crypto</button><button type="button" data-picker-category="index">Indices</button><button type="button" data-picker-category="other">Other</button>
 </div>
 <div class="picker-search">
 <input class="ctrl" id="instrumentSearch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Search pairs or instruments…" type="search"/>
@@ -1711,10 +1771,11 @@ const key = 'mt5ps_v1';
 
 let store = JSON.parse(localStorage.getItem(key) || '{"specs":{},"history":[],"customPairs":[],"favorites":[]}');
 store.customPairs = store.customPairs || [];
-store.favorites = []; // v34: favourites removed; customPairs is the only user instrument library.
+store.favorites = Array.isArray(store.favorites) ? store.favorites : []; // Preserve legacy saved instruments; never wipe user favourites on startup.
 store.specs = store.specs || {};
 store.settings = store.settings || {};
 if (!Number.isFinite(Number(store.settings.riskAlertThreshold))) store.settings.riskAlertThreshold = 0.8;
+if (typeof store.settings.riskAlertEnabled !== 'boolean') store.settings.riskAlertEnabled = true;
 if (typeof store.settings.autoUpdateEntryPrice !== 'boolean') store.settings.autoUpdateEntryPrice = true;
 let lastWarnKey = '';
 let warnHideTimer = null;
@@ -1765,6 +1826,15 @@ function persistAccountProfile() {
   });
 });
 $('riskAlertSummary').textContent = `${Number(store.settings.riskAlertThreshold || 0.8).toFixed(2)}%`;
+$('riskAlertEnabled').checked=store.settings.riskAlertEnabled;
+function syncCurrencySetting(){ $('settingsCurrency').value=$('currency').value; $('balanceLabel').textContent=`ACCOUNT BALANCE (${$('currency').value})`; }
+syncCurrencySetting();
+$('settingsCurrency').addEventListener('change',()=>{ $('currency').value=$('settingsCurrency').value; syncCurrencySetting(); persistAccountProfile(); updateRiskLabel(); runCalculation(true); });
+$('riskAlertEnabled').addEventListener('change',()=>{store.settings.riskAlertEnabled=$('riskAlertEnabled').checked;save();$('riskAlertSummaryWrap').firstChild.textContent=`${store.settings.riskAlertEnabled?'ON':'OFF'} · `;if(!store.settings.riskAlertEnabled)$('mildLotWarning').classList.remove('show');});
+const toggleRiskAlertInfo=e=>{e.preventDefault();e.stopPropagation();const panel=$('riskAlertInfoPopover');panel.classList.toggle('hidden');$('riskAlertInfo').setAttribute('aria-expanded',String(!panel.classList.contains('hidden')));};
+$('riskAlertInfo').addEventListener('click',toggleRiskAlertInfo);
+$('riskAlertInfo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRiskAlertInfo(e);}});
+$('riskAlertSummaryWrap').firstChild.textContent=`${store.settings.riskAlertEnabled?'ON':'OFF'} · `;
 
 
 function showMildLotWarning(msg, dedupKey = '') {
@@ -1787,6 +1857,7 @@ riskAlertInput.addEventListener('change', () => {
   }
   store.settings.riskAlertThreshold = value;
   $('riskAlertSummary').textContent = `${value.toFixed(2)}%`;
+  $('riskAlertSummaryWrap').firstChild.textContent=`${store.settings.riskAlertEnabled?'ON':'OFF'} · `;
   save();
   lastWarnKey = '';
   $('mildLotWarning').classList.remove('show');
@@ -1795,75 +1866,26 @@ riskAlertInput.addEventListener('change', () => {
 
 /* Instrument Catalog */
 const CATALOG = {
-  EURUSD: { name: 'Euro / US Dollar', kind: 'fx' },
-  GBPUSD: { name: 'Pound / US Dollar', kind: 'fx' },
-  USDJPY: { name: 'US Dollar / Japanese Yen', kind: 'fx' },
-  USDCHF: { name: 'US Dollar / Swiss Franc', kind: 'fx' },
-  USDCAD: { name: 'US Dollar / Canadian Dollar', kind: 'fx' },
-  AUDUSD: { name: 'Australian Dollar / US Dollar', kind: 'fx' },
-  NZDUSD: { name: 'New Zealand Dollar / US Dollar', kind: 'fx' },
-  EURJPY: { name: 'Euro / Japanese Yen', kind: 'fx' },
-  GBPJPY: { name: 'Pound / Japanese Yen', kind: 'fx' },
-  EURGBP: { name: 'Euro / Pound', kind: 'fx' },
-  EURCHF: { name: 'Euro / Swiss Franc', kind: 'fx' },
-  AUDJPY: { name: 'Australian Dollar / Japanese Yen', kind: 'fx' },
-  CADJPY: { name: 'Canadian Dollar / Japanese Yen', kind: 'fx' },
-  NZDJPY: { name: 'New Zealand Dollar / Japanese Yen', kind: 'fx' },
-  GBPCHF: { name: 'Pound / Swiss Franc', kind: 'fx' },
-  EURCAD: { name: 'Euro / Canadian Dollar', kind: 'fx' },
-  EURAUD: { name: 'Euro / Australian Dollar', kind: 'fx' },
-  EURNZD: { name: 'Euro / New Zealand Dollar', kind: 'fx' },
-  GBPAUD: { name: 'Pound / Australian Dollar', kind: 'fx' },
-  GBPCAD: { name: 'Pound / Canadian Dollar', kind: 'fx' },
-  GBPNZD: { name: 'Pound / New Zealand Dollar', kind: 'fx' },
-  AUDCAD: { name: 'Australian Dollar / Canadian Dollar', kind: 'fx' },
-  AUDCHF: { name: 'Australian Dollar / Swiss Franc', kind: 'fx' },
-  AUDNZD: { name: 'Australian Dollar / New Zealand Dollar', kind: 'fx' },
-  CADCHF: { name: 'Canadian Dollar / Swiss Franc', kind: 'fx' },
-  NZDCAD: { name: 'New Zealand Dollar / Canadian Dollar', kind: 'fx' },
-  NZDCHF: { name: 'New Zealand Dollar / Swiss Franc', kind: 'fx' },
-  CHFJPY: { name: 'Swiss Franc / Japanese Yen', kind: 'fx' },
-  SGDJPY: { name: 'Singapore Dollar / Japanese Yen', kind: 'fx' },
-  USDHKD: { name: 'US Dollar / Hong Kong Dollar', kind: 'fx' },
-  USDSGD: { name: 'US Dollar / Singapore Dollar', kind: 'fx' },
-  USDZAR: { name: 'US Dollar / South African Rand', kind: 'fx' },
-  USDMXN: { name: 'US Dollar / Mexican Peso', kind: 'fx' },
-  USDTRY: { name: 'US Dollar / Turkish Lira', kind: 'fx' },
-  EURTRY: { name: 'Euro / Turkish Lira', kind: 'fx' },
-  USDSEK: { name: 'US Dollar / Swedish Krona', kind: 'fx' },
-  USDNOK: { name: 'US Dollar / Norwegian Krone', kind: 'fx' },
-
-  XAUUSD: { name: 'Gold Spot vs USD', kind: 'metal' },
-  XAGUSD: { name: 'Silver Spot vs USD', kind: 'metal' },
-  XPTUSD: { name: 'Platinum Spot vs USD', kind: 'metal' },
-  XPDUSD: { name: 'Palladium Spot vs USD', kind: 'metal' },
-  US30: { name: 'Wall Street / Dow 30', kind: 'index' },
-  NAS100: { name: 'US Tech 100 / Nasdaq', kind: 'index' },
-  US500: { name: 'US 500 / S&P 500', kind: 'index' },
-  UK100: { name: 'FTSE 100', kind: 'index' },
-  GER40: { name: 'Germany 40 / DAX', kind: 'index' },
-  JPN225: { name: 'Japan 225 / Nikkei', kind: 'index' },
-  BTCUSD: { name: 'Bitcoin vs USD', kind: 'crypto', binance: 'BTCUSDT', cg: 'bitcoin' },
-  ETHUSD: { name: 'Ethereum vs USD', kind: 'crypto', binance: 'ETHUSDT', cg: 'ethereum' },
-  SOLUSD: { name: 'Solana vs USD', kind: 'crypto', binance: 'SOLUSDT', cg: 'solana' },
-  XRPUSD: { name: 'Ripple vs USD', kind: 'crypto', binance: 'XRPUSDT', cg: 'ripple' },
-  LTCUSD: { name: 'Litecoin vs USD', kind: 'crypto', binance: 'LTCUSDT', cg: 'litecoin' },
-  ADAUSD: { name: 'Cardano vs USD', kind: 'crypto', binance: 'ADAUSDT', cg: 'cardano' },
-  DOGEUSD: { name: 'Dogecoin vs USD', kind: 'crypto', binance: 'DOGEUSDT', cg: 'dogecoin' },
-  AVAXUSD: { name: 'Avalanche vs USD', kind: 'crypto', binance: 'AVAXUSDT', cg: 'avalanche-2' },
-  LINKUSD: { name: 'Chainlink vs USD', kind: 'crypto', binance: 'LINKUSDT', cg: 'chainlink' },
-  DOTUSD: { name: 'Polkadot vs USD', kind: 'crypto', binance: 'DOTUSDT', cg: 'polkadot' },
-  BNBUSD: { name: 'BNB vs USD', kind: 'crypto', binance: 'BNBUSDT', cg: 'binancecoin' },
-  TONUSD: { name: 'Toncoin vs USD', kind: 'crypto', binance: 'TONUSDT', cg: 'the-open-network' },
-  SUIUSD: { name: 'Sui vs USD', kind: 'crypto', binance: 'SUIUSDT', cg: 'sui' }
+  EURUSD:{name:'Euro / US Dollar',kind:'fx'}, GBPUSD:{name:'Pound / US Dollar',kind:'fx'},
+  USDJPY:{name:'US Dollar / Japanese Yen',kind:'fx'}, USDCHF:{name:'US Dollar / Swiss Franc',kind:'fx'},
+  USDCAD:{name:'US Dollar / Canadian Dollar',kind:'fx'}, AUDUSD:{name:'Australian Dollar / US Dollar',kind:'fx'},
+  NZDUSD:{name:'New Zealand Dollar / US Dollar',kind:'fx'}, EURJPY:{name:'Euro / Japanese Yen',kind:'fx'},
+  GBPJPY:{name:'Pound / Japanese Yen',kind:'fx'}, EURGBP:{name:'Euro / Pound',kind:'fx'},
+  AUDJPY:{name:'Australian Dollar / Japanese Yen',kind:'fx'}, EURAUD:{name:'Euro / Australian Dollar',kind:'fx'},
+  GBPAUD:{name:'Pound / Australian Dollar',kind:'fx'}, GBPCHF:{name:'Pound / Swiss Franc',kind:'fx'},
+  XAUUSD:{name:'Gold Spot vs USD',kind:'metal'}, XAGUSD:{name:'Silver Spot vs USD',kind:'metal'},
+  US30:{name:'Wall Street / Dow 30',kind:'index'}, NAS100:{name:'US Tech 100 / Nasdaq',kind:'index'},
+  US500:{name:'US 500 / S&P 500',kind:'index'}, JPN225:{name:'Japan 225 / Nikkei',kind:'index'},
+  BTCUSD:{name:'Bitcoin vs USD',kind:'crypto',binance:'BTCUSDT',cg:'bitcoin'},
+  ETHUSD:{name:'Ethereum vs USD',kind:'crypto',binance:'ETHUSDT',cg:'ethereum'}
 };
 
 // The full catalogue is the source of truth; the hidden legacy select is only a JS compatibility hook.
 const BUILTIN_SYMBOLS = Object.keys(CATALOG);
 $('symbol').innerHTML = BUILTIN_SYMBOLS.map(k => `<option value="${k}">${k}</option>`).join('');
-const QUICK_ACCESS_SYMBOLS = ['EURUSD','GBPUSD','USDJPY','USDCHF','USDCAD','AUDUSD','NZDUSD','XAUUSD','XAGUSD','BTCUSD','ETHUSD','NAS100','US30','US500','GBPJPY'];
+const QUICK_ACCESS_SYMBOLS = ['EURUSD','GBPUSD','USDJPY','XAUUSD','BTCUSD'];
 let pickerCategory = 'all';
-function catalogCategory(kind){ return ({fx:'forex',forex:'forex',metal:'metal',crypto:'crypto',index:'index',energy:'energy'})[String(kind||'').toLowerCase()] || 'other'; }
+function catalogCategory(kind){ return ({fx:'forex',forex:'forex',metal:'metal',crypto:'crypto',index:'index',energy:'other',other:'other',unknown:'other'})[String(kind||'').toLowerCase()] || 'other'; }
 function categoryTitle(kind){ return ({forex:'Currencies',metal:'Metals',crypto:'Crypto',index:'Indices',energy:'Commodities / Energy',other:'Other'})[kind] || 'Other'; }
 
 
@@ -1872,7 +1894,7 @@ function getCustomPairConfig(symbol) {
 }
 
 function isSavedInLibrary(symbol) {
-  return BUILTIN_SYMBOLS.includes(symbol) || !!getCustomPairConfig(symbol);
+  return BUILTIN_SYMBOLS.includes(symbol) || !!getCustomPairConfig(symbol) || (store.favorites||[]).some(x=>(typeof x==='string'?x:x?.symbol)===symbol);
 }
 
 function isCustomSavedSymbol(symbol) {
@@ -1993,7 +2015,8 @@ function setQuoteStatus(headline, details, statusClass = '') {
 }
 function setEntryFromQuote(force=false) {
   if (entryMode !== 'market' || !currentQuote || manualEntryOverride || (!force && !store.settings.autoUpdateEntryPrice)) return;
-  const price = $('direction').value === 'long' ? currentQuote.ask : currentQuote.bid;
+  const inferred = inferTradeDirection(Number($('entry').value)||Number(currentQuote.ask),Number($('sl').value));
+  const price = (inferred || $('direction').value) === 'long' ? currentQuote.ask : currentQuote.bid;
   $('entry').value = Number(price).toString();
   $('entry').placeholder = 'Market price · editable';
   updateSlGauge();
@@ -2133,7 +2156,7 @@ function classifyInstrumentForImpact(symbol) {
   const s = String(symbol || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
   const custom = getCustomPairConfig(s);
   const declared = String(custom?.category || custom?.kind || '').toLowerCase();
-  if (declared === 'unknown') return 'unknown';
+  if (declared === 'unknown' || declared === 'other') return 'unknown';
   if (['forex','fx','metal','metals','index','indices','crypto','energy','commodity','commodities'].includes(declared)) {
     if (['fx','forex'].includes(declared)) return 'forex';
     if (['metals','metal'].includes(declared)) return 'metal';
@@ -2271,8 +2294,12 @@ function renderEconomicCalendar(){
     const insight=interpretEconomicEvent(ev),eventCurrency=String(ev.currency||'').toUpperCase();
     const instrumentNote=relevantInstrumentNote(eventCurrency),mappedSymbols=mapEventInstruments(eventCurrency,insight.type);
     const mappedText=mappedSymbols.length?mappedSymbols.join(' · '):'No confidently mapped instruments in your saved or built-in symbol list.';
-    const comparison=insight.released?`<p><b>Release:</b> ${safeText(insight.details)}</p>`:`<p><b>Before release:</b> ${safeText(insight.details)}</p>`;
-    const insightMarkup=`<div class="cal-insight"><p><b>What it measures:</b> ${safeText(insight.measure)}</p><p><b>Why it matters:</b> ${safeText(insight.why)}</p>${comparison}<p><b>Higher:</b> ${safeText(insight.higher)}</p><p><b>Lower:</b> ${safeText(insight.lower)}</p><p><b>In line:</b> ${safeText(insight.good)}</p><p><b>Selected instrument:</b> ${safeText(instrumentNote)}</p><p><b>Instruments that may react:</b> ${safeText(mappedText)}</p><p class="note">These are conditional relationships, not guaranteed trade directions. Check revisions, central-bank context and market positioning.</p></div>`;
+    const forecastText=String(ev.forecast??'').trim();
+    const actualVsForecast=hasActual&&forecastText&&forecastText!=='—' ? `Actual ${actualText} vs forecast ${forecastText}.` : (hasActual?'Actual released; no forecast value supplied.':'No actual result yet; do not treat the event as a confirmed surprise.');
+    const directionBrief=hasActual?insight.details:'Wait for the actual figure. The market reaction is not known before release.';
+    const inverseIndicator=/unemployment|jobless claims|initial claims|continuing claims/i.test(String(ev.title||''));
+    const marketPressure=!hasActual?'Wait for the release; no direction can be inferred yet.':/above forecast/.test(insight.details)?(inverseIndicator?insight.lower:insight.higher):/below forecast/.test(insight.details)?(inverseIndicator?insight.higher:insight.lower):/in line with forecast/.test(insight.details)?insight.good:'The actual value is available, but a reliable comparison cannot be calculated from the feed values.';
+    const insightMarkup=`<div class="cal-insight"><p><b>What happened?</b> ${safeText(ev.title)} — ${safeText(actualVsForecast)}</p><p><b>What it means:</b> ${safeText(insight.measure)} ${safeText(directionBrief)}</p><p><b>Market pressure:</b> ${safeText(marketPressure)}</p><p><b>Watch:</b> ${safeText(mappedText)}. ${safeText(instrumentNote)}</p><p class="note">Possible pressure, not a guaranteed price direction.</p></div>`;
     const tone=calendarActualTone(ev),actualDisplay=hasActual?safeText(actualText):'—';
     html+=`<article class="calendar-event ${stateClass}" data-event-id="${safeText(ev.id||idx)}" tabindex="0" aria-expanded="false"><div class="cal-time">${safeText(calendarTime(ev.ts))}</div><div class="cal-currency"><svg class="cal-folder impact-folder-${impact}" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H9l2 2h8.5A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5z"/></svg><strong>${safeText(eventCurrency)}</strong></div><div class="cal-event-content"><div class="cal-event-title"><span>${safeText(ev.title)}</span><strong class="cal-actual ${tone}">${actualDisplay}</strong><button type="button" class="cal-info-btn" data-cal-info="${idx}" aria-label="Information about ${safeText(ev.title)}">ⓘ</button></div><div class="cal-expanded-values"><div><span>Actual</span><strong class="${tone}">${actualDisplay}</strong></div><div><span>Forecast</span><strong>${safeText(ev.forecast)}</strong></div><div><span>Previous</span><strong>${safeText(ev.previous)}</strong></div></div>${insightMarkup}</div></article>`;
   });
@@ -2351,10 +2378,12 @@ function updateHistoryBadge() {
 function updateRiskLabel() {
   const mode = $('riskMode').value;
   const cur = $('currency').value;
+  $('riskInputLabel').textContent = mode === 'cash' ? 'RISK AMOUNT' : 'RISK PERCENT';
   const bal = +$('balance').value || 0;
   const r = +$('risk').value || 0;
 
   $('riskUnitBadge').textContent = mode === 'cash' ? cur : '%';
+  $('risk').setAttribute('aria-label',mode==='cash'?'Risk amount':'Risk percentage');
   const cashVal = mode === 'cash' ? r : (bal * r / 100);
   const pctVal = mode === 'cash' ? (bal > 0 ? (r / bal * 100) : 0) : r;
 
@@ -2362,15 +2391,15 @@ function updateRiskLabel() {
     ? `${pctVal.toFixed(2)}% of balance`
     : `${cashVal.toFixed(2)} ${cur}`;
 
-  $('teleTarget').textContent = `${cashVal.toFixed(2)} ${cur}`;
-  $('teleTargetPct').textContent = `${pctVal.toFixed(2)}% of balance`;
+  $('teleTarget').textContent = mode === 'cash' ? `${cashVal.toFixed(2)} ${cur}` : `${r}%`;
+  $('teleTargetPct').textContent = mode === 'cash' ? `${pctVal.toFixed(2)}% of balance` : `${cashVal.toFixed(2)} ${cur} target amount`;
 }
 
 function updateBrokerSpecStatus() {
   const saved = store.specs?.[sym()];
   const btn = $('specStatusBtn');
   if (!btn) return;
-  let state = 'missing';
+  let state = 'unverified';
   if (saved) {
     const n = key => Number(saved[key]);
     const required = ['tickSize','tickValue','contractSize','step','minVol','maxVol'];
@@ -2378,12 +2407,12 @@ function updateBrokerSpecStatus() {
     if (present) {
       const valid = Number.isFinite(n('tickSize')) && n('tickSize') >= 0 && Number.isFinite(n('tickValue')) && n('tickValue') >= 0 &&
         ['contractSize','step','minVol','maxVol'].every(k => Number.isFinite(n(k)) && n(k) > 0) && n('maxVol') >= n('minVol') && !!saved.tickCurrency;
-      state = valid ? 'verified' : 'invalid';
+      state = valid && saved.brokerVerified === true ? 'verified' : (valid ? 'unverified' : 'invalid');
     }
   }
-  btn.classList.remove('verified','missing','invalid');
+  btn.classList.remove('verified','missing','invalid','unverified');
   btn.classList.add(state);
-  $('specStatusText').textContent = `Broker specs · ${state.charAt(0).toUpperCase()+state.slice(1)}`;
+  $('specStatusText').textContent = `Broker specs · ${state==='unverified'?'Unverified':state.charAt(0).toUpperCase()+state.slice(1)}`;
 }
 function updateSpecSummary() {
   $('sumTickSize').textContent = $('tickSize').value || '—';
@@ -2395,11 +2424,14 @@ function updateSpecSummary() {
   updateBrokerSpecStatus();
 }
 
+function inferTradeDirection(entry,sl){ if(!(entry>0)||!(sl>0)||entry===sl)return ''; return sl<entry?'long':'short'; }
 function updateSlGauge() {
   const entry = Number($('entry').value);
   const sl = Number($('sl').value);
   const tp = Number($('tp').value);
-  const direction = $('direction').value;
+  const direction = inferTradeDirection(entry,sl);
+  if(direction) $('direction').value=direction;
+  const autoLabel=$('autoDirectionLabel'); if(autoLabel){autoLabel.textContent=direction?`AUTO · ${direction==='long'?'BUY':'SELL'}`:'AUTO · WAITING';autoLabel.classList.toggle('sell',direction==='short');autoLabel.classList.toggle('buy',direction==='long');}
   const badge = $('rrBadge');
   const tele = $('teleRR');
   badge.classList.remove('invalid');
@@ -2436,35 +2468,33 @@ function updateSlGauge() {
 }
 
 const fxDefaults = {
-  EURUSD:['0.00001','1','USD'], GBPUSD:['0.00001','1','USD'], USDCAD:['0.00001','1','CAD'],
-  USDCHF:['0.00001','1','CHF'], AUDUSD:['0.00001','1','USD'], NZDUSD:['0.00001','1','USD'],
-  USDJPY:['0.001','100','JPY'], EURJPY:['0.001','100','JPY'], GBPJPY:['0.001','100','JPY'],
-  EURGBP:['0.00001','1','GBP'], EURCHF:['0.00001','1','CHF'], AUDJPY:['0.001','100','JPY'],
-  CADJPY:['0.001','100','JPY'], NZDJPY:['0.001','100','JPY'], GBPCHF:['0.00001','1','CHF'],
-  EURCAD:['0.00001','1','CAD'], EURAUD:['0.00001','1','AUD'], EURNZD:['0.00001','1','NZD'],
-  GBPAUD:['0.00001','1','AUD'], GBPCAD:['0.00001','1','CAD'], GBPNZD:['0.00001','1','NZD'],
-  AUDCAD:['0.00001','1','CAD'], AUDCHF:['0.00001','1','CHF'], AUDNZD:['0.00001','1','NZD'],
-  CADCHF:['0.00001','1','CHF'], NZDCAD:['0.00001','1','CAD'], NZDCHF:['0.00001','1','CHF'],
-  CHFJPY:['0.001','100','JPY'], SGDJPY:['0.001','100','JPY'], USDSGD:['0.00001','1','SGD'],
-  USDHKD:['0.00001','1','HKD'], USDZAR:['0.00001','1','ZAR'], USDMXN:['0.00001','1','MXN'],
-  USDTRY:['0.00001','1','TRY'], EURTRY:['0.00001','1','TRY'], USDSEK:['0.00001','1','SEK'],
-  USDNOK:['0.00001','1','NOK']
+  EURUSD:['0.00001','1','USD'], GBPUSD:['0.00001','1','USD'], USDJPY:['0.001','100','JPY'],
+  USDCHF:['0.00001','1','CHF'], USDCAD:['0.00001','1','CAD'], AUDUSD:['0.00001','1','USD'],
+  NZDUSD:['0.00001','1','USD'], EURJPY:['0.001','100','JPY'], GBPJPY:['0.001','100','JPY'],
+  EURGBP:['0.00001','1','GBP'], AUDJPY:['0.001','100','JPY'], EURAUD:['0.00001','1','AUD'],
+  GBPAUD:['0.00001','1','AUD'], GBPCHF:['0.00001','1','CHF']
 };
 const metalIndexDefaults = {
   XAUUSD:['0.01','1','USD','100'],
   XAGUSD:['0.001','5','USD','5000'],
-  XPTUSD:['0.01','1','USD','100'],
-  XPDUSD:['0.01','1','USD','100'],
   US30:['0.01','0.01','USD','1'],
   NAS100:['0.01','0.01','USD','1'],
   US500:['0.01','0.01','USD','1'],
-  UK100:['0.01','0.01','GBP','1'],
-  JPN225:['1','1','JPY','1'],
-  GER40:['0.01','0.01','EUR','1']
+  JPN225:['1','1','JPY','1']
 };
 
 let activeSymbol = 'XAUUSD';
 function sym() { return activeSymbol || $('symbol').value || 'XAUUSD'; }
+
+function getDefaultSpecForSymbol(symbol){
+  const f=fxDefaults[symbol];
+  if(f)return {tickSize:f[0],tickValue:f[1],tickCurrency:f[2],contractSize:'100000',step:'0.01',minVol:'0.01',maxVol:'100',brokerVerified:false};
+  const m=metalIndexDefaults[symbol];
+  if(m)return {tickSize:m[0],tickValue:m[1],tickCurrency:m[2],contractSize:m[3],step:'0.01',minVol:'0.01',maxVol:'100',brokerVerified:false};
+  if(['BTCUSD','ETHUSD'].includes(symbol))return {tickSize:'0.01',tickValue:'0.01',tickCurrency:'USD',contractSize:'1',step:'0.01',minVol:'0.01',maxVol:'100',brokerVerified:false};
+  if(isForexSymbol(symbol)){const quote=symbol.slice(3,6),jpy=quote==='JPY';return {tickSize:jpy?'0.001':'0.00001',tickValue:jpy?'100':'1',tickCurrency:quote,contractSize:'100000',step:'0.01',minVol:'0.01',maxVol:'100',brokerVerified:false};}
+  return null;
+}
 
 function setForexDefaults(pair) {
   const d = fxDefaults[pair];
@@ -2486,17 +2516,19 @@ function applyAutoDefaultsForSymbol(cleanSym) {
     setForexDefaults(cleanSym);
   } else if (metalIndexDefaults[cleanSym]) {
     setMetalIndexDefaults(cleanSym);
-  } else if (/^(BTC|ETH|SOL|XRP|LTC|ADA|DOGE|AVAX|LINK|DOT|BNB|TON|SUI)/.test(cleanSym)) {
+  } else if (['BTCUSD','ETHUSD'].includes(cleanSym)) {
     const vals = { tickSize: '0.01', tickValue: '0.01', tickCurrency: 'USD', contractSize: '1', step: '0.01', minVol: '0.01', maxVol: '100' };
     fields.forEach(k => $(k).value = vals[k]);
-  } else if (/^[A-Z]{6}$/.test(cleanSym)) {
+  } else if (/^[A-Z]{6}$/.test(cleanSym) && isForexSymbol(cleanSym)) {
     const qCur = cleanSym.slice(3, 6);
     const isJpy = qCur === 'JPY';
     const vals = { tickSize: isJpy ? '0.001' : '0.00001', tickValue: isJpy ? '100' : '1', tickCurrency: qCur || 'USD', contractSize: '100000', step: '0.01', minVol: '0.01', maxVol: '100' };
     fields.forEach(k => $(k).value = vals[k]);
   } else {
-    const vals = { tickSize: '0.01', tickValue: '0.01', tickCurrency: 'USD', contractSize: '1', step: '0.01', minVol: '0.01', maxVol: '100' };
-    fields.forEach(k => $(k).value = vals[k]);
+    // Unknown custom contracts have no trustworthy generic MT5 specification. Require user-supplied broker values.
+    fields.forEach(k => $(k).value = '');
+    updateSpecSummary();
+    return;
   }
   updateSpecSummary();
 }
@@ -2522,13 +2554,20 @@ function updateSelectedLabel() {
 }
 function refreshQuickInstruments(){
   const host=$('quickInstruments'); if(!host) return;
-  const recent=[...new Set([...(store.recentSymbols||[]).filter(Boolean),...QUICK_ACCESS_SYMBOLS])].slice(0,15);
+  const usage=store.instrumentUsage||{}, historyCounts={};
+  (store.history||[]).forEach(row=>{const symbol=String(row.symbol||'').toUpperCase();if(symbol)historyCounts[symbol]=(historyCounts[symbol]||0)+1;});
+  const recentOrder=store.recentSymbols||[];
+  const candidates=[...new Set([...Object.keys(usage),...Object.keys(historyCounts),...recentOrder])].filter(x=>CATALOG[x]||isCustomSavedSymbol(x));
+  const recency=x=>{const i=recentOrder.indexOf(x);return i<0?999:i;};
+  const ranked=candidates.sort((a,b)=>((Number(usage[b])||0)+(historyCounts[b]||0))-((Number(usage[a])||0)+(historyCounts[a]||0))||recency(a)-recency(b));
+  const recent=[...new Set([...ranked,...QUICK_ACCESS_SYMBOLS])].slice(0,5);
   host.innerHTML=recent.map(symbol=>`<button type="button" data-quick-symbol="${escapeHTML(symbol)}" class="${symbol===sym()?'active':''}">${escapeHTML(symbol)}</button>`).join('');
   host.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.addEventListener('click',()=>selectInstrument(btn.dataset.quickSymbol,false)));
 }
 
 function instrumentGroup(pair) {
   if (CATALOG[pair]) return CATALOG[pair].name;
+  const custom=getCustomPairConfig(pair); if(custom?.category) return categoryTitle(catalogCategory(custom.category));
   if (['XAUUSD','XAGUSD','XPTUSD','XPDUSD'].includes(pair)) return 'Metals';
   if (['US30','NAS100','US500','UK100','JPN225','GER40'].includes(pair)) return 'Indices';
   if (isForexSymbol(pair)) return 'Forex Pair';
@@ -2675,12 +2714,18 @@ function renderPicker(query = '') {
   const qClean = qRaw.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const customList = (store.customPairs || []).filter(p => p.symbol.toLowerCase().includes(q) && (pickerCategory==='all' || catalogCategory(p.category || p.kind)===pickerCategory));
   const localList = pickerItems.filter(x => (pickerCategory==='all' || x.category===pickerCategory) && (x.value + ' ' + x.label + ' ' + x.group).toLowerCase().includes(q));
-  const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => p.symbol)]);
+  const savedFavorites=(store.favorites||[]).map(x=>typeof x==='string'?x:x?.symbol).filter(Boolean).map(x=>String(x).toUpperCase());
+  const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => p.symbol), ...savedFavorites]);
   const catalogMatches = qClean.length >= 1 ? getCatalogMatches(qClean, q, alreadySavedSet) : [];
   let html = '';
   if (!q) {
+    const visibleFavorites=savedFavorites.filter(symbol=>!BUILTIN_SYMBOLS.includes(symbol)&&!getCustomPairConfig(symbol)&&(pickerCategory==='all'||catalogCategory(classifyInstrumentForImpact(symbol))===pickerCategory));
+    if(visibleFavorites.length) html += '<div class="picker-group">Saved Instruments</div><div class="instrument-grid">' + visibleFavorites.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>Saved instrument</small></div></button>`).join('') + '</div>';
     const recent=[...new Set([sym(),...(store.recentSymbols||[]).filter(Boolean)])].slice(0,8);
     if(recent.length) html += '<div class="picker-group">Recently Used</div><div class="instrument-grid">' + recent.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>${escapeHTML(instrumentGroup(symbol))}</small></div></button>`).join('') + '</div>';
+  } else {
+    const favoriteMatches=savedFavorites.filter(symbol=>symbol.includes(qClean)&&!BUILTIN_SYMBOLS.includes(symbol)&&!getCustomPairConfig(symbol)&&(pickerCategory==='all'||catalogCategory(classifyInstrumentForImpact(symbol))===pickerCategory));
+    if(favoriteMatches.length) html += '<div class="picker-group">Saved Instruments</div><div class="instrument-grid">' + favoriteMatches.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>Saved instrument</small></div></button>`).join('') + '</div>';
   }
   if (catalogMatches.length) {
     html += '<div class="picker-group">Catalogue Matches</div><div class="instrument-grid">' + catalogMatches.map(([k,v])=>`<div class="instrument-option" data-use-once="${k}"><div><strong>${k}</strong><small>${escapeHTML(v.name)}</small></div><button type="button" class="mkt-btn" data-save-use="${k}">Save</button></div>`).join('') + '</div>';
@@ -2693,8 +2738,8 @@ function renderPicker(query = '') {
   if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
     const catInfo=CATALOG[qClean], inferredKind=classifyInstrumentForImpact(qClean), customConfig=getCustomPairConfig(qClean);
     const savedCategory=String(customConfig?.category || customConfig?.kind || '').toLowerCase();
-    const categoryNames={forex:'Currencies',metal:'Metals',index:'Indices',crypto:'Crypto',energy:'Commodities / Energy'};
-    const categoryUI=inferredKind!=='unknown'?`<div class="category-hint">Category · <b>${categoryNames[inferredKind] || inferredKind}</b></div>`:`<label class="custom-category-label" for="customInstrumentCategory">SAVE UNDER</label><select id="customInstrumentCategory" class="ctrl custom-category-select"><option value="">Choose category</option><option value="forex" ${savedCategory==='forex'?'selected':''}>Currencies</option><option value="metal" ${savedCategory==='metal'?'selected':''}>Metals</option><option value="index" ${savedCategory==='index'?'selected':''}>Indices</option><option value="crypto" ${savedCategory==='crypto'?'selected':''}>Crypto</option><option value="energy" ${savedCategory==='energy'?'selected':''}>Commodities / Energy</option><option value="unknown">Other</option></select>`;
+    const categoryNames={forex:'Currencies',metal:'Metals',index:'Indices',crypto:'Crypto',energy:'Commodities / Energy',other:'Other'};
+    const categoryUI=inferredKind!=='unknown'?`<div class="category-hint">Category · <b>${categoryNames[inferredKind] || inferredKind}</b></div>`:`<label class="custom-category-label" for="customInstrumentCategory">SAVE UNDER</label><select id="customInstrumentCategory" class="ctrl custom-category-select"><option value="">Choose category</option><option value="forex" ${savedCategory==='forex'?'selected':''}>Currencies</option><option value="metal" ${savedCategory==='metal'?'selected':''}>Metals</option><option value="index" ${savedCategory==='index'?'selected':''}>Indices</option><option value="crypto" ${savedCategory==='crypto'?'selected':''}>Crypto</option><option value="energy" ${savedCategory==='energy'?'selected':''}>Commodities / Energy</option><option value="other">Other</option></select>`;
     html += `<div class="online-match-card"><div class="online-match-head"><div><strong>${qClean}</strong><div class="online-match-desc">${escapeHTML(catInfo?.name || categoryNames[inferredKind] || 'Custom instrument')}</div></div></div>${categoryUI}<div class="online-match-actions"><button type="button" class="mkt-btn" data-use-once="${qClean}">Use Once</button><button type="button" class="btn-ghost" data-save-use="${qClean}">Save to My Instruments</button></div></div>`;
   }
   if (customList.length) {
@@ -2709,7 +2754,7 @@ function renderPicker(query = '') {
   $('instrumentChoices').innerHTML=html;
   $('instrumentChoices').querySelectorAll('[data-pick]').forEach(el=>el.onclick=e=>{if(e.target.dataset.delOpt)return;selectInstrument(el.dataset.pick,false);});
   $('instrumentChoices').querySelectorAll('[data-use-once]').forEach(el=>el.onclick=e=>{if(e.target.dataset.saveUse)return;selectInstrument(el.dataset.useOnce,false);});
-  $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const symbol=btn.dataset.saveUse;let category=classifyInstrumentForImpact(symbol);if(category==='unknown'){const chosen=$('customInstrumentCategory')?.value||'';if(!chosen){alert('Choose a category before saving this instrument.');$('customInstrumentCategory')?.focus();return;}category=chosen;}selectInstrument(symbol,true,category);});
+  $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const symbol=btn.dataset.saveUse;let category=classifyInstrumentForImpact(symbol);if(category==='unknown'){const chosen=$('customInstrumentCategory')?.value||'';if(!chosen){alert('Choose a category before saving this instrument.');return;}category=chosen;}selectInstrument(symbol,true,category);});
   $('instrumentChoices').querySelectorAll('[data-del-opt]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();deleteCustomSymbol(btn.dataset.delOpt);renderPicker($('instrumentSearch').value);});
   $('instrumentChoices').querySelectorAll('[data-bq-use]').forEach(btn=>btn.onclick=()=>selectInstrument(btn.dataset.bqUse,false));
 }
@@ -2748,10 +2793,11 @@ function selectInstrument(v, persistCustom = false, category = '') {
   const clean = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!clean) return;
   $('pickerBackdrop').classList.remove('open');
-  if(pickerTarget==='risk'){ $('riskCheckSymbol').value=clean; $('riskCheckSpecState').textContent=store.specs?.[clean]?'Saved · validate on check':'Not saved'; pickerTarget='calculator'; return; }
+  if(pickerTarget==='risk'){ $('riskCheckSymbol').value=clean; $('riskCheckSpecState').textContent=store.specs?.[clean]?'Saved · unverified':getDefaultSpecForSymbol(clean)?'Default · unverified':'Unavailable'; pickerTarget='calculator'; return; }
   pickerTarget='calculator';
   activeSymbol = clean;
-  store.recentSymbols=[clean,...(store.recentSymbols||[]).filter(x=>x!==clean)].slice(0,8);
+  store.recentSymbols=[clean,...(store.recentSymbols||[]).filter(x=>x!==clean)].slice(0,20);
+  if(!store.instrumentUsage||typeof store.instrumentUsage!=='object')store.instrumentUsage={}; store.instrumentUsage[clean]=(Number(store.instrumentUsage[clean])||0)+1;
   save();
 
   if (persistCustom) {
@@ -2792,9 +2838,10 @@ $('pickerCategoryTabs').addEventListener('click', e => { const btn=e.target.clos
 
 $('riskMode').onchange = () => { $('riskHistory')?.classList.add('hidden'); persistAccountProfile(); updateRiskLabel(); runCalculation(true); };
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
-$('currency').onchange = () => { updateRiskLabel(); runCalculation(true); };
+$('currency').onchange = () => { syncCurrencySetting(); updateRiskLabel(); runCalculation(true); };
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
-$('sl').oninput = () => { updateSlGauge(); runCalculation(true); };
+$('sl').oninput = () => { const d=inferTradeDirection(Number($('entry').value),Number($('sl').value)); if(d && d!==$('direction').value){$('direction').value=d;if(!manualEntryOverride)refreshBiquoteQuote();} updateSlGauge(); runCalculation(true); };
+$('entry').addEventListener('input',()=>{const d=inferTradeDirection(Number($('entry').value),Number($('sl').value));if(d)$('direction').value=d;});
 $('tp').oninput = () => { updateSlGauge(); };
 fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); runCalculation(true); }));
 fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); runCalculation(true); }));
@@ -2814,7 +2861,7 @@ $('saveSpec').onclick = () => {
     return alert('Tick size and tick value may be zero, but not negative. Contract size, volume step, minimum volume and maximum volume must be positive.');
   }
   if (Number(s.maxVol) < Number(s.minVol)) return alert('Maximum volume must be greater than or equal to minimum volume.');
-  store.specs[sym()] = s;
+  store.specs[sym()] = {...s, brokerVerified:false};
   try { save(); updateBrokerSpecStatus(); } catch (e) { return alert('Could not save: browser storage is blocked.'); }
   runCalculation(true);
   $('saveSpec').textContent='Saved ✓';setTimeout(()=>$('saveSpec').textContent='Save specs for selected instrument',1300);
@@ -2845,11 +2892,8 @@ function resetHeroIdle() {
 async function runCalculation(silent = false) {
   const selected = currentSelection();
   if (!selected) return;
-  if (!store.specs?.[sym()]) {
-    setHeroError('BROKER SPECS REQUIRED', `Save the exact MT5 contract specifications for ${sym()} before calculating. Generic defaults are not treated as verified broker data.`);
-    if(!silent) $('specStatusBtn').focus();
-    return;
-  }
+  // Generic defaults are usable estimates; they remain explicitly UNVERIFIED until broker-confirmed.
+  if (!store.specs?.[sym()]) applyAutoDefaultsForSymbol(sym());
   if (fields.some(k => String($(k).value).trim() === '')) {
     setHeroError('BROKER SPECS INCOMPLETE', 'Complete and save all required broker contract specification fields in Settings.');
     if (!silent) toggleDrawer(true);
@@ -2869,7 +2913,8 @@ async function runCalculation(silent = false) {
   const max = +$('maxVol').value;
   const cur = $('currency').value;
   const tcur = $('tickCurrency').value;
-  const direction = $('direction').value;
+  const direction = inferTradeDirection(entry,sl);
+  if(direction) $('direction').value=direction;
 
   if (silent && (!entry || !sl)) {
     resetHeroIdle();
@@ -2882,10 +2927,7 @@ async function runCalculation(silent = false) {
     return;
   }
 
-  if ((direction === 'long' && sl >= entry) || (direction === 'short' && sl <= entry)) {
-    setHeroError('Stop-Loss Wrong Side', `For ${direction === 'short' ? 'SELL / SHORT' : 'BUY / LONG'}, stop-loss must be ${direction === 'short' ? 'above' : 'below'} entry.`);
-    return;
-  }
+  if (!direction) { setHeroError('Invalid Stop-Loss','Entry and stop-loss must be different positive prices so direction can be inferred.'); return; }
 
   let fx = { rate: 1, source: 'same currency' };
   try {
@@ -2914,8 +2956,9 @@ async function runCalculation(silent = false) {
 
   const raw = cash / riskPerLot;
   // Show the exact mathematical requirement, then round UP to the broker's volume step.
-  const volumeSteps = Math.ceil((raw / step) - 1e-10);
-  const rounded = Number((Math.max(min, volumeSteps * step)).toFixed(8));
+  // MT5 volume increments are anchored to the broker minimum, not assumed to start at zero.
+  const volumeSteps = Math.max(0, Math.ceil(((Math.max(raw, min) - min) / step) - 1e-10));
+  const rounded = Number((min + volumeSteps * step).toFixed(8));
   $('fxStatus').textContent = `1 ${tcur} = ${fx.rate.toPrecision(7)} ${cur} · ${fx.source}${fx.date ? ' · ' + fx.date : ''}`;
 
   if (rounded > max + 1e-9) {
@@ -2940,14 +2983,14 @@ async function runCalculation(silent = false) {
     ? `Rounded up from ${rawLotText}. This volume exceeds your target risk; review before placing the trade.`
     : `Rounded up from ${rawLotText} to the nearest valid broker volume step.`;
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
-  $('teleTarget').textContent = `${cash.toFixed(2)} ${cur}`;
-  $('teleTargetPct').textContent = `${riskPct.toFixed(2)}% of balance`;
+  $('teleTarget').textContent = mode === 'cash' ? `${cash.toFixed(2)} ${cur}` : `${riskInput}%`;
+  $('teleTargetPct').textContent = mode === 'cash' ? `${riskPct.toFixed(2)}% of balance` : `${cash.toFixed(2)} ${cur} target amount`;
   $('teleLoss').textContent = `${actual.toFixed(2)} ${cur}`;
   updateSlGauge();
 
   const alertThreshold = Number(store.settings?.riskAlertThreshold ?? 0.8);
   const effectiveRiskPct = (actual / bal) * 100;
-  if (effectiveRiskPct > alertThreshold + 1e-9) {
+  if (store.settings.riskAlertEnabled !== false && effectiveRiskPct > alertThreshold + 1e-9) {
     $('mildLotWarningTitle').textContent = `Risk Above ${alertThreshold.toFixed(2)}% Alert`;
     showMildLotWarning(
       `This calculation risks ${effectiveRiskPct.toFixed(2)}% of your ${bal.toLocaleString()} ${cur} account, above your ${alertThreshold.toFixed(2)}% alert setting.`,
@@ -3012,8 +3055,9 @@ function setCalcMode(mode) {
     const riskInput = Number($('risk').value) || 0;
     const target = $('riskMode').value === 'cash' ? riskInput : balance * riskInput / 100;
     if (!$('riskCheckTarget').dataset.userEdited) $('riskCheckTarget').value = target > 0 ? target.toFixed(2) : '';
-    const hasSpecs = !!store.specs?.[$('riskCheckSymbol').value.trim().toUpperCase()];
-    $('riskCheckSpecState').textContent = hasSpecs ? 'Saved · verify status' : 'Not saved';
+    const riskSymbol=$('riskCheckSymbol').value.trim().toUpperCase();
+    const hasSpecs = !!(store.specs?.[riskSymbol] || getDefaultSpecForSymbol(riskSymbol));
+    $('riskCheckSpecState').textContent = store.specs?.[riskSymbol] ? 'Saved · unverified' : hasSpecs ? 'Default · unverified' : 'Unavailable';
   }
 }
 document.querySelectorAll('[data-calc-mode]').forEach(btn => btn.addEventListener('click', () => setCalcMode(btn.dataset.calcMode)));
@@ -3030,15 +3074,18 @@ function refreshRiskCheckSymbolOptions(){ /* Search is handled by the shared ins
 refreshRiskCheckSymbolOptions();
 async function runRiskCheck() {
   const output = $('riskCheckResult');
+  const fail = message => { output.innerHTML = `<div class="risk-check-empty">${escapeHTML(message)}</div>`; };
   const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  const direction = $('riskCheckDirection').value;
+  const inferredDirection=inferTradeDirection(Number($('riskCheckEntry').value),Number($('riskCheckSL').value));
+  if(!inferredDirection){fail('Entry and stop-loss must be different positive prices. Direction cannot be inferred.');return;}
+  $('riskCheckDirection').value=inferredDirection;
+  const direction = inferredDirection;
   const lots = Number($('riskCheckLots').value);
   const target = Number($('riskCheckTarget').value);
   const entry = Number($('riskCheckEntry').value);
   const sl = Number($('riskCheckSL').value);
   const accountCurrency = $('currency').value;
-  const spec = store.specs?.[symbol];
-  const fail = message => { output.innerHTML = `<div class="risk-check-empty">${escapeHTML(message)}</div>`; };
+  const spec = store.specs?.[symbol] || getDefaultSpecForSymbol(symbol);
   if (!symbol || !Number.isFinite(lots) || lots <= 0 || !Number.isFinite(target) || target <= 0 || !Number.isFinite(entry) || !Number.isFinite(sl) || entry <= 0 || sl <= 0 || entry === sl) {
     fail('Complete the symbol, actual lot size, intended risk, entry and stop-loss with valid positive values.'); return;
   }
@@ -3046,14 +3093,14 @@ async function runRiskCheck() {
     fail(`For ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'}, the stop-loss must be ${direction === 'long' ? 'below' : 'above'} the entry.`); return;
   }
   if (!spec) {
-    $('riskCheckSpecState').textContent = 'Missing';
-    fail(`No saved broker specifications exist for ${symbol}. Open Settings → Broker Contract Specifications, select ${symbol}, enter the exact values from your MT5 broker and save them before verifying risk.`); return;
+    $('riskCheckSpecState').textContent = 'Unavailable';
+    fail(`No built-in or saved specifications are available for ${symbol}. Add the exact contract specifications from your broker in Settings first.`); return;
   }
   const ts = Number(spec.tickSize), tv = Number(spec.tickValue), contract = Number(spec.contractSize), step = Number(spec.step), min = Number(spec.minVol), max = Number(spec.maxVol), tickCurrency = String(spec.tickCurrency || '').toUpperCase();
   const specValid = [ts,tv,contract,step,min,max].every(Number.isFinite) && ts >= 0 && tv >= 0 && contract > 0 && step > 0 && min > 0 && max >= min && !!tickCurrency;
   if (!specValid) { $('riskCheckSpecState').textContent = 'Invalid'; fail(`Saved broker specifications for ${symbol} are incomplete or invalid. Review them in Settings before relying on this check.`); return; }
-  $('riskCheckSpecState').textContent = 'Valid saved specs';
-  const volumeSteps = lots / step;
+  $('riskCheckSpecState').textContent = spec.brokerVerified===true?'Broker verified':'Unverified estimate';
+  const volumeSteps = (lots - min) / step;
   const volumeValid = lots >= min - 1e-9 && lots <= max + 1e-9 && Math.abs(volumeSteps - Math.round(volumeSteps)) < 1e-6;
   let fx;
   try { fx = await getFxRate(tickCurrency, accountCurrency); }
@@ -3180,7 +3227,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=37').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=38').catch(() => {});
 }
 
 
