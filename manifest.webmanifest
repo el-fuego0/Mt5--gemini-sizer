@@ -1,1 +1,29 @@
-{"name":"Ledger Trading Journal","short_name":"Ledger","start_url":"./","display":"standalone","background_color":"#0b1118","theme_color":"#0b1118","description":"A focused multi-account prop trading journal","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Ledger Trading Journal",
+  "short_name": "Ledger",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#C9A24A",
+  "description": "A focused multi-account prop trading journal",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
