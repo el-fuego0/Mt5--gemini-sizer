@@ -529,33 +529,43 @@ input:focus,select:focus,textarea:focus{border-color:rgba(210,168,67,.78);box-sh
 
 
 
-/* V26.2 — rebuilt Ledger monogram sizing and true viewport-centred mobile dock. */
+/* V26.3 — preserve the established Ledger mark; centre the mobile dock against the viewport. */
 .brand-glyph{
-  display:grid!important;place-items:center!important;flex:0 0 34px!important;
-  width:34px!important;height:34px!important;padding:5px!important;
-  overflow:hidden!important;border:1px solid rgba(181,137,28,.58)!important;
-  border-radius:9px!important;background:#121215!important;
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  display:grid!important;place-items:center!important;padding:3px!important;
+  overflow:hidden!important;border:1px solid rgba(181,137,28,.48)!important;
+  border-radius:9px!important;background:linear-gradient(145deg,#171613,#101011)!important;
   box-shadow:0 4px 14px rgba(181,137,28,.10),inset 0 1px 0 rgba(255,255,255,.035)!important;
 }
 .brand-glyph img{display:block!important;width:100%!important;height:100%!important;
-  max-width:100%!important;max-height:100%!important;padding:0!important;
-  object-fit:contain!important;object-position:center!important}
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  object-position:center!important;background:transparent!important}
 @media(max-width:899px){
-  .nav{position:fixed!important;left:50%!important;right:auto!important;
+  body .nav{
+    position:fixed!important;left:50%!important;right:auto!important;
     inset-inline-start:50%!important;inset-inline-end:auto!important;
-    translate:-50% 0!important;transform:none!important;
-    width:calc(100vw - 24px)!important;max-width:560px!important;
-    margin:0!important;box-sizing:border-box!important;
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px minmax(0,1fr) minmax(0,1fr)!important;
+    top:auto!important;bottom:max(7px,env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;translate:none!important;
+    width:min(560px,calc(100vw - 28px))!important;max-width:560px!important;
+    margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px minmax(0,1fr) minmax(0,1fr)!important;
     align-items:center!important;justify-content:stretch!important;gap:2px!important;
     padding:6px 7px calc(6px + env(safe-area-inset-bottom))!important;
   }
-  .nav button[data-view]{width:100%!important;min-width:0!important;
+  body .nav button[data-view]{width:100%!important;min-width:0!important;
     margin:0!important;justify-self:stretch!important}
-  .nav .nav-create-btn{width:44px!important;height:44px!important;
+  body .nav .nav-create-btn{width:44px!important;height:44px!important;
     min-width:44px!important;margin:0 auto!important;justify-self:center!important;align-self:center!important}
 }
-@media(max-width:380px){.nav{width:calc(100vw - 18px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px minmax(0,1fr) minmax(0,1fr)!important;padding-left:4px!important;padding-right:4px!important}.nav button[data-view]{font-size:7.5px!important}}
+@media(max-width:380px){
+  body .nav{width:calc(100vw - 20px)!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px minmax(0,1fr) minmax(0,1fr)!important;
+    padding-left:4px!important;padding-right:4px!important}
+  body .nav button[data-view]{font-size:7.5px!important}
+  body .nav .nav-create-btn{width:42px!important;height:42px!important;min-width:42px!important}
+}
+
 </style></head><body><header class="top"><div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Return to Ledger dashboard"><span class="brand-glyph" aria-hidden="true"><img src="./ledger-mark.png" alt=""></span><span class="brand-word">LEDGER</span><span class="brand-divider"></span><span class="brand-subtitle">TRADING JOURNAL</span></div><div class="top-actions"><div class="more-menu-wrap"><button class="btn alt more-menu-trigger" id="moreMenuBtn" type="button" aria-label="Open workspace menu" aria-haspopup="menu" aria-controls="moreMenu" aria-expanded="false"><svg class="more-menu-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="2" fill="currentColor"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="more-menu-word">Menu</span></button><div class="more-menu hidden" id="moreMenu" role="menu" aria-label="Workspace menu"><div class="more-menu-label">WORKSPACE</div><button type="button" role="menuitem" data-more-view="review"><span class="more-menu-icon" aria-hidden="true">▣</span><span><strong>Trading Review</strong><small>Review your performance and notes</small></span><b aria-hidden="true">›</b></button><button type="button" role="menuitem" data-more-view="reports"><span class="more-menu-icon" aria-hidden="true">▥</span><span><strong>Performance Reports</strong><small>Detailed reports and PDF exports</small></span><b aria-hidden="true">›</b></button><div class="more-menu-label">EXPORT &amp; BACKUP</div><button type="button" id="menuExportToggle" class="menu-export-toggle" role="menuitem" aria-expanded="false" aria-controls="menuExportOptions"><span class="more-menu-icon" aria-hidden="true">⇧</span><span><strong>Export options</strong><small>Data backup, full backup and CSV</small></span><b class="menu-export-mark" aria-hidden="true">＋</b></button><div id="menuExportOptions" class="more-export-options hidden" role="group" aria-label="Export options"><button type="button" data-menu-export-target="exportDataBackup"><span>Data backup</span><small>Accounts, trades and reviews</small></button><button type="button" data-menu-export-target="exportJson"><span>Full backup</span><small>Includes chart screenshots</small></button><button type="button" data-menu-export-target="exportCsv"><span>Trades CSV</span><small>Spreadsheet-ready trade data</small></button></div><div class="more-menu-label">PREFERENCES</div><button type="button" id="settings" role="menuitem"><span class="more-menu-icon" aria-hidden="true">⚙</span><span><strong>Settings</strong><small>Appearance, restore and preferences</small></span><b aria-hidden="true">›</b></button></div></div></div></header><main class="wrap">
 <section id="home" class="view on"><div class="head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="h1">Dashboard</div><div class="muted" id="today"></div></div><button class="btn" id="quick">＋ Add trade</button></div><div class="filters"><select id="homeAcc"><option value="all">All accounts</option></select><select id="homePeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="homeCustom" class="date-range hidden"><input id="homeFrom" type="date" aria-label="Dashboard start date"><input id="homeTo" type="date" aria-label="Dashboard end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="dashboardPnl">$0.00</strong><small class="muted">Actual MT5 result</small></div><div class="card"><span>Win rate</span><strong id="win">—</strong><small class="muted" id="closed">0 closed trades</small></div><div class="card"><span>Profit factor</span><strong id="pf">—</strong><small class="muted">Gross profit / loss</small></div><div class="card"><span>Average R</span><strong id="avgR">—</strong><small class="muted">Where risk is entered</small></div></div><div class="panel system-health"><div class="calendar-head"><div><div class="eyebrow">SYSTEM HEALTH</div><h3>Trading discipline and consistency</h3><div class="muted">A factual snapshot of the selected account and period.</div></div></div><div class="system-health-grid" id="systemHealthGrid"><div class="muted">Add trades to see your trading-health indicators.</div></div></div><div class="panel"><h3>Equity curve <span class="muted">· cumulative P&amp;L</span></h3><div id="curve" class="muted">Add closed trades to see your curve.</div></div><div class="two"><div class="panel summary-panel"><h3><button type="button" class="summary-toggle" data-collapse-target="byInstrument" aria-expanded="true"><span>By instrument</span><span class="summary-toggle-mark" aria-hidden="true">⌄</span></button></h3><div id="byInstrument" class="summary-collapsible">No trade data yet.</div></div><div class="panel summary-panel"><h3><button type="button" class="summary-toggle" data-collapse-target="bySetup" aria-expanded="true"><span>By setup</span><span class="summary-toggle-mark" aria-hidden="true">⌄</span></button></h3><div id="bySetup" class="summary-collapsible">No trade data yet.</div></div></div><div class="panel"><h3>Recent trades</h3><div id="recent" class="muted">No trades yet.</div></div><section class="panel" id="monthlyBackupPanel" aria-live="polite"><div class="calendar-head"><div><div class="eyebrow">DATA PROTECTION</div><h3 style="margin:5px 0">Monthly backup</h3><div class="muted" id="backupReminderText">Your journal backup schedule.</div></div><span id="backupReminderStatus" class="backup-status">UPCOMING</span></div><div class="actions" style="justify-content:flex-start"><button type="button" class="btn alt" id="backupDone">Mark backup completed</button><button type="button" class="btn alt" id="openBackupSettings">Backup settings</button></div><div class="muted" id="backupLastCompleted" style="margin-top:8px"></div></section></section>
 <section id="accounts" class="view"><div class="head"><div><div class="eyebrow">INDEPENDENT RECORDS</div><div class="h1">Accounts</div><div class="muted">Separate history for every prop account.</div></div><button class="btn" id="newAcc">＋ Add account</button></div><div id="accountList"></div></section>
