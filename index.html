@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1014"><meta name="description" content="A local-first trading journal with professional analytics, visual trade evidence and exportable performance reports."><meta name="color-scheme" content="dark light"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><title>Ledger | Trading Journal</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090909"><meta name="description" content="A local-first trading journal with professional analytics, visual trade evidence and exportable performance reports."><meta name="color-scheme" content="dark light"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><title>Ledger | Trading Journal</title><style>
 :root{color-scheme:dark;--bg:#0b1118;--p:#121d29;--panel:var(--p);--panel2:#1b2b3b;--accent:var(--gold);--line:#293949;--txt:#edf3f8;--muted:#91a2b2;--gold:#9b8cff;--green:#39d49a;--red:#ff727b;font-family:Inter,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -8%,#28234b 0,transparent 36%),var(--bg);color:var(--txt);font-size:14px}.top{height:62px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1118ed;z-index:4}.brand{font-weight:900;letter-spacing:2px}.brand b{color:var(--gold)}.muted{color:var(--muted);font-size:11px}.wrap{max-width:1050px;margin:auto;padding:28px 18px 100px}.view{display:none}.view.on{display:block}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800}.h1{font-size:28px;font-weight:800;margin:4px 0}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:750;background:var(--gold);color:#111923}.btn.alt{background:#1b2b3b;color:var(--txt);border:1px solid var(--line)}.btn.danger{background:#49232b;color:#ffabb0}.filters{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.filters>*{max-width:220px}input,select,textarea{width:100%;background:#0b141e;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--txt);font:inherit;min-width:0}label{display:grid;gap:6px;color:#b8c6d2;font-size:11px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.card,.panel{background:linear-gradient(145deg,#152230,#101923);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 26px #00000012}.card span{font-size:11px;color:var(--muted)}.card strong{display:block;font-size:23px;margin:8px 0 3px}.green{color:var(--green)}.red{color:var(--red)}.panel{margin-bottom:13px}.panel h3{margin:0 0 13px;font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:clamp(8px,3vw,26px);padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0d1420f5;border-top:1px solid var(--line);backdrop-filter:blur(18px);z-index:5}.nav button{background:none;border:0;color:var(--muted);font-size:10px}.nav button.sel{color:var(--gold)}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:3px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--p);margin-bottom:8px}.item strong{font-size:13px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.item .right{text-align:right;font-weight:800}.item-actions{display:flex;align-items:center;gap:7px}.mini-danger{border:1px solid #6b343c;background:#321b22;color:#ffabb0;border-radius:7px;padding:7px 9px;font-size:11px}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumb{width:76px;height:76px;object-fit:cover;border:1px solid var(--line);border-radius:9px;cursor:pointer}.viewer{width:min(96vw,900px);max-height:94dvh;padding:10px}.viewer img{display:block;max-width:100%;max-height:82dvh;margin:auto;object-fit:contain}.viewer .modalhead{margin-bottom:8px}.modal{width:min(620px,calc(100% - 20px));max-height:91dvh;overflow:auto;background:#101a25;color:var(--txt);border:1px solid #3a4b5c;border-radius:16px;padding:18px}.modal::backdrop{background:#02060bc9;backdrop-filter:blur(4px)}.modal form{display:grid;gap:11px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.hidden{display:none!important}.optional{color:#708396;font-weight:400}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:10px 15px;border-radius:9px;display:none;z-index:10;font-weight:700}.toast.show{display:block}.bar{height:5px;background:#263746;border-radius:8px;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:8px}.stat{display:grid;grid-template-columns:1fr auto;gap:5px;margin:10px 0;font-size:11px}table{width:100%;border-collapse:collapse;font-size:11px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}@media(max-width:650px){.wrap{padding:22px 13px 100px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.head .btn{padding:10px;font-size:11px}.row{gap:7px}.h1{font-size:25px}}
 .date-range{display:flex;gap:7px;flex:1;min-width:220px}.date-range input{max-width:160px}.calendar-panel{padding:16px}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.calendar-head h3{margin:0 0 4px}.month-nav{display:flex;align-items:center;gap:10px}.month-nav .btn{padding:7px 12px;font-size:18px}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;color:var(--muted);font-size:10px}.calendar-legend span{display:flex;align-items:center;gap:5px}.legend-dot{width:7px;height:7px;border-radius:50%;background:#526273}.win-dot{background:var(--green)}.loss-dot{background:var(--red)}.be-dot{background:#aab6c3}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-weekday{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}.cal-day{min-height:76px;border:1px solid var(--line);border-radius:9px;background:#111d29;padding:7px 6px;text-align:left;color:var(--txt);display:flex;flex-direction:column;gap:5px;min-width:0}.cal-day:disabled{opacity:.48}.cal-day.win{background:linear-gradient(145deg,#123a32,#142a2b);border-color:#277e68}.cal-day.loss{background:linear-gradient(145deg,#45232b,#2b1d27);border-color:#a44d5a}.cal-day.be{background:linear-gradient(145deg,#263342,#202b37);border-color:#647487}.cal-day .day-num{font-size:11px;color:#dce6ef}.cal-day .day-pnl{font-size:clamp(9px,2.3vw,12px);font-weight:800;overflow-wrap:anywhere}.cal-day .day-count{font-size:9px;color:#b8c6d2}.cal-day.today{outline:1px solid var(--gold);outline-offset:1px}.cal-empty{min-height:76px}.day-trade{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.day-trade:last-child{border:0}.day-trade strong{display:block}.day-trade small{display:block;color:var(--muted);margin-top:4px}@media(max-width:650px){.date-range{width:100%;flex-basis:100%}.date-range input{max-width:none;min-width:0}.calendar-grid{gap:3px}.cal-day{min-height:66px;padding:6px 4px;border-radius:7px}.calendar-panel{padding:11px}.calendar-legend{gap:9px}.month-nav{gap:6px}.month-nav .btn{padding:6px 10px}}
 
@@ -439,343 +439,99 @@ html[data-theme="light"] .trade-result-summary{background:#faf9f6;border-color:#
 html[data-theme="light"] .advanced-trade-details[open]>summary{background:#f4f2ee}
 
 
-
 /* ============================================================
-   EL_FUEGO PREMIUM IDENTITY — Ledger design refinement
-   Visual-only layer; existing app structure and data logic stay intact.
+   V26 — Obsidian / burnished gold visual refinement
+   Original layout, IDs, navigation and application structure retained.
    ============================================================ */
 :root{
   color-scheme:dark;
-  --bg:#080808;
-  --p:#101010;
-  --panel:#111111;
-  --panel2:#191919;
-  --line:rgba(213,173,93,.20);
-  --txt:#F4F0E7;
-  --muted:#A69D8B;
-  --gold:#D5AD5D;
-  --accent:#D5AD5D;
-  --gold-soft:rgba(213,173,93,.12);
-  --green:#55B98A;
-  --red:#DF777B;
-  --warn:#D5AD5D;
-  --surface:#111111;
-  --surface-2:#191919;
-  --border:rgba(213,173,93,.20);
+  --bg:#090909;--p:#121215;--panel:#121215;--panel2:#1b1a17;
+  --line:rgba(181,137,28,.20);--txt:#f1eee7;--muted:#a49d8f;
+  --gold:#B5891C;--gold-bright:#e1bd63;--gold-soft:rgba(181,137,28,.12);
+  --green:#39c98a;--red:#e66b73;--chart-up:#73a9d5;--chart-down:#a58ad7;
 }
-html{background:#080808}
-body{
-  background:
-    radial-gradient(ellipse at 50% -22%,rgba(213,173,93,.13),transparent 43%),
-    radial-gradient(ellipse at 100% 44%,rgba(213,173,93,.035),transparent 36%),
-    #080808;
-  color:var(--txt);
-}
-.top{
-  background:rgba(8,8,8,.94);
-  border-bottom:1px solid rgba(213,173,93,.20);
-  box-shadow:0 8px 30px rgba(0,0,0,.24);
-}
-.brand{cursor:pointer;user-select:none;border-radius:10px;padding:4px 6px 4px 0;transition:background .2s ease,transform .2s ease}
-.brand:hover{background:rgba(213,173,93,.055)}
-.brand:active{transform:scale(.985)}
-.brand:focus-visible{outline:2px solid rgba(213,173,93,.75);outline-offset:3px}
-.brand-glyph{
-  background:linear-gradient(145deg,#F0D99F 0%,#D5AD5D 43%,#9C722D 100%)!important;
-  color:#080808!important;
-  border:1px solid rgba(255,235,188,.45)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 5px 16px rgba(0,0,0,.34),0 0 18px rgba(213,173,93,.10)!important;
-}
-.brand-word{color:#F5F0E6!important}
-.brand-divider{background:rgba(213,173,93,.32)!important}
-.brand-subtitle{color:#B9A77F!important}
-.wrap{max-width:1320px}
-.panel,.card{
-  background:linear-gradient(145deg,rgba(25,22,16,.98),rgba(15,15,14,.99))!important;
-  border:1px solid rgba(213,173,93,.19)!important;
-  box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.018)!important;
-}
-.panel h3{color:#F1E8D5}
-.card span{color:#B7AA8F}
-.card small,.muted{color:var(--muted)}
-.btn:not(.alt):not(.danger){
-  background:linear-gradient(135deg,#F0D99F 0%,#D7B36D 34%,#B98A3C 72%,#D9B66F 100%)!important;
-  color:#100D08!important;
-  border:1px solid rgba(255,231,174,.55)!important;
-  box-shadow:0 5px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.38)!important;
-}
-.btn.alt{
-  background:linear-gradient(145deg,#1C1A15,#121212)!important;
-  color:#E8DDC5!important;
-  border:1px solid rgba(213,173,93,.25)!important;
-}
-.btn.alt:hover{border-color:rgba(213,173,93,.58)!important;background:#211D15!important}
-input,select,textarea{
-  background:#10100F!important;
-  color:#F2EDE2!important;
-  border-color:rgba(213,173,93,.20)!important;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:rgba(224,187,108,.82)!important;
-  box-shadow:0 0 0 3px rgba(213,173,93,.13)!important;
-}
-input::placeholder,textarea::placeholder{color:#827968!important}
-.nav{
-  background:rgba(12,11,9,.96)!important;
-  border-color:rgba(213,173,93,.22)!important;
-  box-shadow:0 14px 38px rgba(0,0,0,.38)!important;
-}
-.nav button.sel{
-  color:#F1D69A!important;
-  background:linear-gradient(145deg,rgba(213,173,93,.17),rgba(213,173,93,.055))!important;
-}
-.nav button.sel i{color:#E8C77F!important}
-.nav-create-btn{
-  background:linear-gradient(145deg,#F0D99F,#C49A4B)!important;
-  color:#100D08!important;
-  border:1px solid rgba(255,235,188,.55)!important;
-  box-shadow:0 6px 20px rgba(213,173,93,.18)!important;
-}
-.eyebrow{color:#D9B66F!important}
-.gold,.neutral{color:#E7D5AE}
-.table-scroll,.report-table-wrap{border-color:rgba(213,173,93,.18)!important}
-td,th{border-color:rgba(213,173,93,.12)!important}
-th{color:#B6A27C!important}
-.item{
-  background:linear-gradient(145deg,#191710,#111110)!important;
-  border-color:rgba(213,173,93,.17)!important;
-}
-.item:hover{border-color:rgba(213,173,93,.48)!important}
-.journal-summary-card{
-  background:linear-gradient(145deg,#211B10,#12110E)!important;
-  border-color:rgba(213,173,93,.28)!important;
-}
-.health-metric,.direction-card,.drawdown-stat,.report-breakdown{
-  background:linear-gradient(145deg,#1B1811,#121211)!important;
-  border-color:rgba(213,173,93,.18)!important;
-}
-.bar{background:#302A1D!important}
-.info-btn{border-color:#B89552!important;color:#E3C47F!important}
-.mini-danger{background:rgba(150,48,54,.16)!important;color:#F0A5A7!important;border-color:rgba(223,119,123,.38)!important}
-
-/* Dashboard composition: centred title, balanced controls and responsive metric tiles. */
-#home>.head{
-  position:relative;
-  display:flex;
-  justify-content:center!important;
-  align-items:center!important;
-  text-align:center;
-  min-height:76px;
-  margin-bottom:19px;
-}
-#home>.head>div{margin-inline:auto}
-#home>.head .eyebrow{letter-spacing:2.2px}
-#home>.head .h1{font-size:clamp(27px,4vw,34px);letter-spacing:-.8px}
-#home>.head .muted{margin-top:3px}
-#home>.head>#quick{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-#home>.filters{justify-content:center;align-items:center}
-#home>.filters>*{max-width:250px}
-#home>.grid{
-  width:100%;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:13px;
-  margin:0 auto 16px;
-}
-.grid>.card{min-width:0;min-height:116px;display:flex;flex-direction:column;justify-content:center}
-.card strong{overflow-wrap:anywhere;line-height:1.2}
-.card span{line-height:1.35}
-
-/* Refined tile motion: gentle lift and gold edge feedback, never moving figures. */
-.card,.journal-summary-card,.health-metric,.direction-card{
-  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease!important;
-  transform:translateZ(0);
-}
-@media(hover:hover){
-  .card:hover,.journal-summary-card:hover,.health-metric:hover,.direction-card:hover{
-    transform:translateY(-3px);
-    border-color:rgba(226,190,112,.48)!important;
-    box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 0 1px rgba(213,173,93,.055)!important;
-  }
-}
-.view.on .card{animation:ledger-tile-enter .48s cubic-bezier(.2,.8,.2,1) both}
-.view.on .card:nth-child(2){animation-delay:.045s}
-.view.on .card:nth-child(3){animation-delay:.09s}
-.view.on .card:nth-child(4){animation-delay:.135s}
-@keyframes ledger-tile-enter{
-  from{opacity:.65;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-/* Clickable comparison headings: no underline; clear action affordance instead. */
-.table-link{
-  display:inline-flex!important;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  padding:5px 0!important;
-  color:#F0E7D4!important;
-  text-decoration:none!important;
-  border:0!important;
-  border-radius:6px;
-  background:transparent!important;
-  transition:color .18s ease,transform .18s ease!important;
-}
-.table-link>span{font:650 12px Inter,system-ui,sans-serif;letter-spacing:.05px}
-.table-link>small{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:4px 7px;
-  border:1px solid rgba(213,173,93,.28);
-  border-radius:999px;
-  color:#D9B66F;
-  background:rgba(213,173,93,.075);
-  font:600 8px Inter,system-ui,sans-serif;
-  letter-spacing:.35px;
-  text-transform:uppercase;
-}
-.table-link>small b{font-size:11px;line-height:1}
-.table-link:hover,.table-link:focus-visible{color:#F3D99F!important;outline:none;transform:translateX(2px)}
-.table-link:hover>small,.table-link:focus-visible>small{background:rgba(213,173,93,.15);border-color:rgba(213,173,93,.55)}
-
-/* Trade history: clear hierarchy for instrument, context, result and delete action. */
-.trade-row{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  gap:16px;
-  padding:14px 15px!important;
-  min-width:0;
-}
-.trade-row>div:first-child{min-width:0}
-.trade-row>div:first-child>strong{
-  display:block;
-  color:#F4EBD8;
-  font-size:12px;
-  font-weight:750;
-  letter-spacing:.12px;
-  line-height:1.4;
-}
-.trade-row>div:first-child>small{
-  display:block;
-  margin-top:5px;
-  color:#A99E89;
-  font-size:10px;
-  line-height:1.55;
-  overflow-wrap:anywhere;
-}
-.trade-row .item-actions{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:12px;
-  min-width:max-content;
-}
-.trade-row .right{
-  text-align:right;
-  color:#F1E8D7;
-  font-size:12px;
-  font-weight:700;
-  line-height:1.35;
-}
-.trade-row .right small{
-  margin-top:4px;
-  color:#B5A98F;
-  font:600 9px Inter,system-ui,sans-serif;
-  white-space:nowrap;
-}
-.trade-row .mini-danger{
-  min-height:31px;
-  padding:6px 10px;
-  border-radius:8px;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:.35px;
-}
-#search{min-width:0}
-
-/* Keep the selectable search box idle until the user explicitly taps it. */
-.sui-search{caret-color:var(--gold)}
-.sui-search:focus{border-color:rgba(224,187,108,.82)!important}
-
-/* Respect smaller screens without squeezing trade metadata or controls. */
-@media(max-width:899px){
-  #home>.head{min-height:70px}
-  #home>.head>#quick{right:0}
-  #home>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .grid>.card{min-height:105px}
-  .trade-row{gap:10px;padding:12px!important}
-  .trade-row .item-actions{gap:8px}
-}
-@media(max-width:560px){
-  #home>.head{padding-bottom:46px;min-height:104px}
-  #home>.head>#quick{top:auto;bottom:0;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
-  #home>.head .h1{font-size:27px}
-  #home>.filters>*{max-width:none;flex:1 1 145px}
-  .trade-row{grid-template-columns:minmax(0,1fr);gap:9px}
-  .trade-row .item-actions{width:100%;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(213,173,93,.12)}
-  .trade-row .right{text-align:left}
-  .trade-row>div:first-child>small{font-size:9px;line-height:1.55}
-  .trade-row .mini-danger{min-width:62px}
-  .table-link{gap:6px}
-  .table-link>span{font-size:11px}
-  .table-link>small{font-size:7px}
-}
-@media(max-width:380px){
-  #home>.grid{gap:7px}
-  #home>.grid .card{padding:11px!important;min-height:96px}
-  #home>.grid .card strong{font-size:18px}
-  .trade-row{padding:11px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .view.on .card{animation:none!important}
-  .card,.journal-summary-card,.health-metric,.direction-card,.brand{transition:none!important}
-}
-html[data-theme="light"]{
-  --gold:#A77B32;
-  --accent:#A77B32;
-  --line:rgba(167,123,50,.23);
-}
-html[data-theme="light"] .brand-glyph{
-  background:linear-gradient(145deg,#F0D99F,#B98A3C)!important;
-  color:#090909!important;
-}
-html[data-theme="light"] .table-link{color:#273036!important}
-html[data-theme="light"] .table-link>small{color:#805C25;background:rgba(167,123,50,.09);border-color:rgba(167,123,50,.25)}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 78% -12%,rgba(181,137,28,.105),transparent 34%),radial-gradient(ellipse at 4% 40%,rgba(181,137,28,.035),transparent 28%),var(--bg);color:var(--txt)}
+.top{background:rgba(9,9,10,.92);border-color:rgba(181,137,28,.18);box-shadow:0 8px 28px rgba(0,0,0,.22);backdrop-filter:blur(22px)}
+.brand{cursor:pointer;user-select:none;gap:10px}.brand:focus-visible{outline:2px solid var(--gold-bright);outline-offset:5px;border-radius:7px}
+.brand-glyph{width:34px;height:34px;border:0;border-radius:9px;overflow:hidden;box-shadow:0 5px 18px rgba(181,137,28,.13),0 0 0 1px rgba(181,137,28,.18)}
+.brand-glyph img{width:100%;height:100%;display:block;object-fit:contain;background:#121215}
+.brand-word{color:#f4f0e8;letter-spacing:1.9px;text-shadow:0 1px 12px rgba(181,137,28,.12)}
+.brand-divider{background:rgba(181,137,28,.34)}.brand-subtitle{color:#a59b83}
+.wrap{max-width:1320px}.view.on{animation:ledger-view-in .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes ledger-view-in{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card,.panel{background:linear-gradient(145deg,rgba(25,24,21,.96),rgba(15,15,16,.96));border:1px solid rgba(181,137,28,.19);box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025);backdrop-filter:blur(16px)}
+.card{transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s,background .24s}
+.panel{transition:border-color .24s,box-shadow .24s}
+.card:hover,.panel:hover{border-color:rgba(181,137,28,.34);box-shadow:0 15px 38px rgba(0,0,0,.28),0 0 20px rgba(181,137,28,.035)}
+.card span,.muted{color:var(--muted)}.eyebrow{color:#c49a3a;letter-spacing:1.8px}
+.h1{color:#f3eee3}.btn{background:linear-gradient(135deg,#d0a53b 0%,#B5891C 54%,#8f6711 100%);color:#100e09;box-shadow:0 5px 16px rgba(181,137,28,.16),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s}
+.btn:hover{filter:brightness(1.08);box-shadow:0 8px 20px rgba(181,137,28,.22)}.btn:active{transform:translateY(1px) scale(.975)}
+.btn.alt{background:linear-gradient(145deg,#24221d,#171615);color:#e9e2d3;border-color:rgba(181,137,28,.23);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+input,select,textarea{background:#0d0d0e;border-color:rgba(181,137,28,.2);color:var(--txt);transition:border-color .18s,box-shadow .18s,background .18s}
+input:focus,select:focus,textarea:focus{border-color:rgba(210,168,67,.78);box-shadow:0 0 0 3px rgba(181,137,28,.09);outline:none}
+.item{background:linear-gradient(145deg,#191815,#111112);border-color:rgba(181,137,28,.17);transition:transform .2s,border-color .2s,box-shadow .2s}
+.item:hover{transform:translateY(-2px);border-color:rgba(181,137,28,.38);box-shadow:0 9px 22px rgba(0,0,0,.22)}.card:active,.item:active{transform:scale(.992);border-color:rgba(181,137,28,.42)}
+.nav{background:rgba(13,13,14,.91);border-color:rgba(181,137,28,.2);box-shadow:0 12px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.035);backdrop-filter:blur(24px)}
+.nav button{position:relative;isolation:isolate;color:#938b7d;transition:color .2s,transform .2s}
+.nav button.sel{color:#f0d28a;background:transparent}
+.nav button.sel::before{content:"";position:absolute;z-index:-1;inset:2px 3px;border-radius:11px;background:linear-gradient(145deg,rgba(181,137,28,.20),rgba(181,137,28,.055));box-shadow:inset 0 1px 0 rgba(255,225,150,.12),0 0 16px rgba(181,137,28,.06);animation:nav-pill-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nav-pill-in{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:scale(1)}}
+.nav button.sel i{color:#e9c66e;filter:drop-shadow(0 2px 5px rgba(181,137,28,.28))}
+.nav button:not(.sel):hover{color:#e1c17a;transform:translateY(-1px)}
+.nav .nav-create-btn{background:linear-gradient(145deg,#e0b94f,#9a7015);color:#100e09;border:1px solid rgba(255,225,151,.48);border-radius:15px;box-shadow:0 6px 20px rgba(181,137,28,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.nav .nav-create-btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(181,137,28,.34)}
+.nav .nav-create-btn:active{transform:scale(.94)}
+/* Desktop sidebar: same destinations, clearer active rail and generous spacing. */
+@media(min-width:900px){.top{padding-left:100px}.wrap{width:calc(100% - 76px);max-width:1320px;margin-left:76px;margin-right:0;padding-top:34px}.nav{background:rgba(12,12,13,.96);border-right:1px solid rgba(181,137,28,.2);box-shadow:8px 0 30px rgba(0,0,0,.2)}.nav button[data-view]{border-radius:13px}.nav button.sel::before{inset:1px 0;border-radius:13px}.nav .nav-create-btn{margin-top:9px!important}}
+/* Compact horizontal performance bars with aligned values and richer positive/negative tracks. */
+.stat-button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;margin:0 0 9px;padding:11px 12px;border:1px solid rgba(181,137,28,.12);border-radius:12px;background:linear-gradient(145deg,rgba(31,29,24,.74),rgba(17,17,18,.72));overflow:hidden;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.stat-button:hover,.stat-button:focus-visible{transform:translateY(-1px);background:linear-gradient(145deg,rgba(43,39,29,.92),rgba(19,18,17,.92));border-color:rgba(181,137,28,.42);box-shadow:0 7px 18px rgba(0,0,0,.2);outline:none}
+.stat-button>span{min-width:0;font-size:11px;font-weight:600;color:#ded8ca}.stat-button>b{font:600 11px var(--font-mono);white-space:nowrap}.stat-button .bar{grid-column:1/-1;height:7px;margin:0;background:rgba(255,255,255,.075);border-radius:999px;overflow:hidden}.stat-button .bar i{height:100%;border-radius:999px;box-shadow:0 0 9px currentColor;transition:width .55s cubic-bezier(.2,.8,.2,1)}.bar i.bar-positive{background:linear-gradient(90deg,#218d62,#49d79a)}.bar i.bar-negative{background:linear-gradient(90deg,#a53f4a,#ed7b82)}.bar i.bar-neutral{background:linear-gradient(90deg,#687888,#a8b4bf)}
+/* Equity curve: glass card, dotted grid and restrained blue / violet spline glow. */
+#curve{border:1px solid rgba(181,137,28,.13);border-radius:14px;padding:13px;background:linear-gradient(145deg,rgba(19,21,26,.92),rgba(12,13,16,.96));overflow:hidden}
+.equity-chart-wrap{border-radius:12px;background:radial-gradient(ellipse at 50% 0%,rgba(89,103,165,.10),transparent 62%),rgba(8,10,14,.58);border:1px solid rgba(132,145,180,.12);padding:8px 7px 2px}
+.equity-gridline{stroke:rgba(168,177,198,.18);stroke-width:1;stroke-dasharray:2 5}.equity-baseline{stroke:rgba(190,190,200,.25);stroke-dasharray:3 5}.equity-line{stroke-width:2.8;filter:drop-shadow(0 0 4px rgba(115,169,213,.35)) drop-shadow(0 0 9px rgba(165,138,215,.18));stroke-linecap:round;stroke-linejoin:round}.equity-area{fill:url(#equityGradient);opacity:.78}.equity-axis{fill:#938f89;font:9px var(--font-mono)}.equity-crosshair{stroke:rgba(213,190,133,.65);stroke-width:1;stroke-dasharray:3 4}.equity-focus-dot{fill:#e8d08e;stroke:#17191f;stroke-width:2;filter:drop-shadow(0 0 5px rgba(225,189,99,.7))}.equity-live-halo{fill:rgba(225,189,99,.13);stroke:rgba(225,189,99,.2)}
+.equity-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.equity-context>span{color:#9b9487;font-size:9px;letter-spacing:1.2px}.equity-context>b{display:block;margin-top:4px;color:#e7dfcf;font:650 19px var(--font-mono)}.equity-ranges{display:flex;gap:4px;padding:4px;border:1px solid rgba(181,137,28,.14);border-radius:10px;background:rgba(8,8,9,.6)}.equity-ranges button{border:0;border-radius:7px;padding:6px 9px;background:transparent;color:#958d7f;font:650 9px var(--font-mono);transition:background .2s,color .2s}.equity-ranges button.active{background:linear-gradient(145deg,rgba(181,137,28,.3),rgba(181,137,28,.12));color:#f0d28a;box-shadow:inset 0 1px 0 rgba(255,225,150,.13)}
+.curve-tooltip{margin-top:10px;padding:10px 12px;border:1px solid rgba(181,137,28,.14);border-radius:10px;background:rgba(10,11,13,.68);color:#bdb6a8}.equity-tip-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.equity-tip-head strong{color:#eee4d0}.equity-tip-head span,.curve-tooltip small{color:#968e80}.equity-tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;font-size:10px}.equity-tip-grid span{display:flex;justify-content:space-between;gap:7px;color:#aaa294}.equity-tip-grid b{color:#e7e0d4;font:600 10px var(--font-mono)}.equity-footnote{margin-top:9px;color:#898377;font-size:9px;line-height:1.5}
+/* System-health rings: more legible circular indicators without changing calculations. */
+.system-health{background:linear-gradient(145deg,rgba(25,24,21,.97),rgba(14,14,15,.98))}.system-health-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.health-metric{min-height:126px;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:5px 12px;padding:13px;border:1px solid rgba(181,137,28,.17);border-radius:13px;background:linear-gradient(145deg,#1b1a17,#111112)}.health-label{grid-column:1/-1;color:#bba36b;font-size:9px;font-weight:750;letter-spacing:1px}.health-ring{width:54px;height:54px;background:conic-gradient(var(--ring-color,#B5891C) calc(var(--ring-value,0)*1%),rgba(255,255,255,.09) 0);box-shadow:0 0 15px color-mix(in srgb,var(--ring-color,#B5891C) 14%,transparent)}.health-ring:before{inset:5px;background:#151514}.health-ring b{font:650 11px var(--font-mono);color:#f2e9d5}.health-ring>span{display:none}.health-caption{font-size:10px;line-height:1.45;color:#a49c8e;min-width:0}
+/* Home instrument/setup panels are genuinely collapsible, preserving the existing content IDs. */
+.summary-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:transparent;color:#eee7d9;text-align:left;font:inherit;cursor:pointer}.summary-toggle:hover{color:#e4c36f}.summary-toggle-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(181,137,28,.22);border-radius:8px;color:#d4b15c;font-size:17px;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .2s}.summary-toggle[aria-expanded="false"] .summary-toggle-mark{transform:rotate(-90deg)}.summary-collapsible{overflow:hidden;transition:opacity .22s,transform .28s,max-height .32s cubic-bezier(.2,.8,.2,1)}.summary-collapsible.is-collapsed{max-height:0!important;opacity:0;transform:translateY(-5px);pointer-events:none}
+/* Monthly backup reminder. It is intentionally a calm, centred modal rather than a banner. */
+.monthly-backup-dialog{width:min(480px,calc(100% - 28px));padding:25px;background:linear-gradient(145deg,#1d1b17,#101011);border:1px solid rgba(181,137,28,.46);box-shadow:0 28px 90px rgba(0,0,0,.65),0 0 35px rgba(181,137,28,.08)}.monthly-backup-dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(7px)}.backup-dialog-mark{display:grid;place-items:center;width:43px;height:43px;margin-bottom:16px;border:1px solid rgba(181,137,28,.36);border-radius:13px;background:linear-gradient(145deg,rgba(181,137,28,.22),rgba(181,137,28,.06));color:#e7c36b;font-size:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.monthly-backup-dialog h2{margin:7px 0 8px;color:#f2e8d3;font-size:19px;letter-spacing:-.3px}.monthly-backup-dialog>p{font-size:12px;line-height:1.6}.backup-dialog-checklist{display:grid;gap:10px;margin:18px 0;padding:14px;border:1px solid rgba(181,137,28,.16);border-radius:12px;background:rgba(0,0,0,.18)}.backup-dialog-checklist span{display:flex;align-items:center;gap:10px;color:#c5bdad;font-size:11px}.backup-dialog-checklist b{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:7px;background:rgba(181,137,28,.16);color:#e5c36f;font:650 10px var(--font-mono)}.backup-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.backup-dialog-actions #backupPopupConfirm{grid-column:1/-1}.backup-dialog-actions button{min-height:40px}
+/* Dropdowns and glass popovers retain the original controls and focus behaviour. */
+.more-menu{background:rgba(25,24,21,.96)!important;border:1px solid rgba(181,137,28,.3)!important;box-shadow:0 20px 60px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.04)!important;backdrop-filter:blur(22px)}.more-menu:not(.hidden){animation:ledger-menu-drop .38s cubic-bezier(.2,.9,.25,1.15) both}.more-menu button:hover{background:rgba(181,137,28,.09)!important}.more-menu-label{color:#b79a56!important}.table-link{text-decoration:none!important;text-decoration-color:transparent!important;border-bottom:1px dashed rgba(181,137,28,.48);padding-bottom:2px;transition:color .18s,border-color .18s}.table-link:hover{color:#e8c66f;border-color:#e8c66f}
+/* Trade history hierarchy and responsive line wrapping. */
+.trade-row,.trade-item,.journal-trade{min-width:0}.item>div:first-child{min-width:0}.item>div:first-child strong{line-height:1.35}.item>div:first-child small{line-height:1.5;overflow-wrap:anywhere}.item .right{font-size:12px;white-space:nowrap}.item-actions{flex-wrap:wrap;justify-content:flex-end}
+/* Scroll reveal repeats on every viewport re-entry; no one-shot reveal state. */
+.scroll-reveal{opacity:0;transform:translate3d(0,14px,0);transition:opacity .48s cubic-bezier(.2,.7,.25,1),transform .52s cubic-bezier(.2,.7,.25,1);will-change:opacity,transform}.scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(max-width:899px){.system-health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.health-metric{min-height:112px}.nav{width:min(560px,calc(100% - 24px));bottom:max(7px,env(safe-area-inset-bottom));background:rgba(13,13,14,.94)}.wrap{padding-bottom:118px}}
+@media(max-width:520px){.monthly-backup-dialog{padding:20px}.backup-dialog-actions{grid-template-columns:1fr 1fr}.backup-dialog-actions #backupPopupConfirm{grid-column:1/-1}.health-metric{grid-template-columns:48px minmax(0,1fr);gap:5px 9px;padding:10px}.health-ring{width:46px;height:46px}.equity-context>b{font-size:16px}.equity-tip-grid{grid-template-columns:1fr}.item{align-items:flex-start}.item .right{font-size:11px}}
+@media(max-width:380px){.health-metric{grid-template-columns:42px minmax(0,1fr);gap:5px 7px;padding:8px}.health-ring{width:40px;height:40px}.health-caption{font-size:9px}.backup-dialog-actions{grid-template-columns:1fr}.backup-dialog-actions #backupPopupConfirm{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view.on{animation:none}.scroll-reveal,.scroll-reveal.is-visible{opacity:1;transform:none;transition:none;will-change:auto}.card,.panel,.item,.btn,.nav button,.summary-toggle-mark{transition:none!important}.nav button.sel::before{animation:none}.equity-line,.equity-area{animation:none!important}}
 
 
+/* Additional section surfaces: keep legacy workflows visually inside the same obsidian palette. */
+.modal:not(.monthly-backup-dialog){background:linear-gradient(145deg,#191817,#101011);border-color:rgba(181,137,28,.24);box-shadow:0 25px 80px rgba(0,0,0,.58)}
+.calendar-panel,.calendar-long-short{background:linear-gradient(145deg,#171613,#111112);border-color:rgba(181,137,28,.17)}
+.cal-day:not(.win):not(.loss):not(.be):not(.open-only){background:linear-gradient(145deg,#191815,#111112)!important;border-color:rgba(181,137,28,.14)!important}
+.cal-day.be{background:linear-gradient(145deg,#29251c,#1b1a17)!important;border-color:rgba(181,137,28,.34)!important;box-shadow:inset 0 0 0 1px rgba(181,137,28,.10)}
+.cal-day.today{outline-color:#d2aa4d}.calendar-pick-trigger{background:linear-gradient(145deg,#211e18,#151413);border-color:rgba(181,137,28,.25);color:#e8dfcb}.calendar-pick-trigger:hover{background:#292319;border-color:rgba(181,137,28,.55)}
+.calendar-picker-modal,.calendar-picker-grid button,.calendar-picker-tabs{background:#171614;border-color:rgba(181,137,28,.2);color:#e8e0d0}.calendar-picker-grid button.selected,.calendar-picker-tabs button.active{background:rgba(181,137,28,.18);border-color:rgba(181,137,28,.45);color:#f0d28a}
+.journal-summary-card,.journal-pagination,.direction-card,.report-breakdown,.chart-evidence,.trade-result-summary,.advanced-trade-details{background:linear-gradient(145deg,#191815,#111112)!important;border-color:rgba(181,137,28,.16)!important;color:#e9e3d7}
+.journal-summary-card>span,.direction-stats span,.report-trade-count{color:#a49b8b}.journal-summary-card>strong{color:#eee6d5}.direction-card h4{color:#d6bd7b}.direction-stats b{color:#e5dfd2}.direction-bar{background:rgba(255,255,255,.09)}
+.quick-action-option{background:linear-gradient(145deg,#1d1b17,#121212);border-color:rgba(181,137,28,.18);color:#eee6d5}.quick-action-option:hover,.quick-action-option:focus-visible{background:linear-gradient(145deg,#292319,#171513);border-color:rgba(181,137,28,.48)}.quick-action-icon{background:rgba(181,137,28,.16);color:#e2bd63}
+.mental-prompt-options{background:#0d0d0e;border-color:rgba(181,137,28,.18)}.mental-prompt-options button.active{background:linear-gradient(145deg,#302719,#201b13);color:#f0d28a;box-shadow:inset 0 1px 0 rgba(255,225,150,.10)}
+.chart-attach-button{background:linear-gradient(145deg,#24211a,#171614);border-color:rgba(181,137,28,.25);color:#e9e0cf}.chart-evidence-head{color:#eee6d5}.chart-preview{background:rgba(0,0,0,.22);border-color:rgba(181,137,28,.18)}
+.more-menu:not(.hidden)::before{background:#201e19;border-color:rgba(181,137,28,.3)}.more-export-options{background:rgba(181,137,28,.045);border-color:rgba(181,137,28,.24)}
+.backup-status{background:rgba(181,137,28,.12);color:#d8bd7b}.backup-status.due{background:rgba(181,137,28,.2);color:#f1d27c}.backup-status.overdue{background:rgba(230,107,115,.14);color:#f08b91}
 
-/* Shared premium treatment for secondary surfaces and overlays across every workspace. */
-.modal,.select-ui-sheet,.more-menu,.quick-action-dialog{
-  background:linear-gradient(150deg,#1B1811,#10100E)!important;
-  color:#F2EBDD!important;
-  border-color:rgba(213,173,93,.30)!important;
-  box-shadow:0 24px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.025)!important;
-}
-.modal::backdrop{background:rgba(0,0,0,.78)!important;backdrop-filter:blur(6px)}
-.more-menu button:hover,.more-menu button:focus-visible{background:rgba(213,173,93,.09)!important}
-.more-menu:not(.hidden)::before{background:#1B1811!important;border-color:rgba(213,173,93,.30)!important}
-.select-ui-layer{background:rgba(0,0,0,.68)!important}
-.sui-search{background:#10100F!important;border-color:rgba(213,173,93,.22)!important;color:#F2EBDD!important}
-.sui-option{background:rgba(213,173,93,.035)!important;border-color:rgba(213,173,93,.10)!important}
-.sui-option:hover,.sui-option.selected{background:rgba(213,173,93,.13)!important;border-color:rgba(213,173,93,.38)!important}
-.chart-evidence,.report-export-row,.report-breakdown,.backup-option{
-  background:linear-gradient(145deg,#19160F,#11110F)!important;
-  border-color:rgba(213,173,93,.18)!important;
-}
-.brand-footer{border-color:rgba(213,173,93,.15)!important}
-.brand-footer .brand-slogan{color:#D5AD5D!important}
-.calendar-panel,.cal-day{border-color:rgba(213,173,93,.17)!important}
-.cal-day{background:#17140F!important}
-.cal-day.win{background:linear-gradient(145deg,#173326,#14251D)!important}
-.cal-day.loss{background:linear-gradient(145deg,#3A2023,#241719)!important}
-.cal-day.be{background:#252117!important}
-
-</style></head><body><header class="top"><div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Ledger home"><span class="brand-glyph" aria-hidden="true">L</span><span class="brand-word">LEDGER</span><span class="brand-divider"></span><span class="brand-subtitle">TRADING JOURNAL</span></div><div class="top-actions"><div class="more-menu-wrap"><button class="btn alt more-menu-trigger" id="moreMenuBtn" type="button" aria-label="Open workspace menu" aria-haspopup="menu" aria-controls="moreMenu" aria-expanded="false"><svg class="more-menu-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="2" fill="currentColor"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="more-menu-word">Menu</span></button><div class="more-menu hidden" id="moreMenu" role="menu" aria-label="Workspace menu"><div class="more-menu-label">WORKSPACE</div><button type="button" role="menuitem" data-more-view="review"><span class="more-menu-icon" aria-hidden="true">▣</span><span><strong>Trading Review</strong><small>Review your performance and notes</small></span><b aria-hidden="true">›</b></button><button type="button" role="menuitem" data-more-view="reports"><span class="more-menu-icon" aria-hidden="true">▥</span><span><strong>Performance Reports</strong><small>Detailed reports and PDF exports</small></span><b aria-hidden="true">›</b></button><div class="more-menu-label">EXPORT &amp; BACKUP</div><button type="button" id="menuExportToggle" class="menu-export-toggle" role="menuitem" aria-expanded="false" aria-controls="menuExportOptions"><span class="more-menu-icon" aria-hidden="true">⇧</span><span><strong>Export options</strong><small>Data backup, full backup and CSV</small></span><b class="menu-export-mark" aria-hidden="true">＋</b></button><div id="menuExportOptions" class="more-export-options hidden" role="group" aria-label="Export options"><button type="button" data-menu-export-target="exportDataBackup"><span>Data backup</span><small>Accounts, trades and reviews</small></button><button type="button" data-menu-export-target="exportJson"><span>Full backup</span><small>Includes chart screenshots</small></button><button type="button" data-menu-export-target="exportCsv"><span>Trades CSV</span><small>Spreadsheet-ready trade data</small></button></div><div class="more-menu-label">PREFERENCES</div><button type="button" id="settings" role="menuitem"><span class="more-menu-icon" aria-hidden="true">⚙</span><span><strong>Settings</strong><small>Appearance, restore and preferences</small></span><b aria-hidden="true">›</b></button></div></div></div></header><main class="wrap">
-<section id="home" class="view on"><div class="head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="h1">Dashboard</div><div class="muted" id="today"></div></div><button class="btn" id="quick">＋ Add trade</button></div><div class="filters"><select id="homeAcc"><option value="all">All accounts</option></select><select id="homePeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="homeCustom" class="date-range hidden"><input id="homeFrom" type="date" aria-label="Dashboard start date"><input id="homeTo" type="date" aria-label="Dashboard end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="dashboardPnl">$0.00</strong><small class="muted">Actual MT5 result</small></div><div class="card"><span>Win rate</span><strong id="win">—</strong><small class="muted" id="closed">0 closed trades</small></div><div class="card"><span>Profit factor</span><strong id="pf">—</strong><small class="muted">Gross profit / loss</small></div><div class="card"><span>Average R</span><strong id="avgR">—</strong><small class="muted">Where risk is entered</small></div></div><div class="panel system-health"><div class="calendar-head"><div><div class="eyebrow">SYSTEM HEALTH</div><h3>Trading discipline and consistency</h3><div class="muted">A factual snapshot of the selected account and period.</div></div></div><div class="system-health-grid" id="systemHealthGrid"><div class="muted">Add trades to see your trading-health indicators.</div></div></div><div class="panel"><h3>Equity curve <span class="muted">· cumulative P&amp;L</span></h3><div id="curve" class="muted">Add closed trades to see your curve.</div></div><div class="two"><div class="panel"><h3>By instrument</h3><div id="byInstrument" class="muted">No trade data yet.</div></div><div class="panel"><h3>By setup</h3><div id="bySetup" class="muted">No trade data yet.</div></div></div><div class="panel"><h3>Recent trades</h3><div id="recent" class="muted">No trades yet.</div></div><section class="panel" id="monthlyBackupPanel" aria-live="polite"><div class="calendar-head"><div><div class="eyebrow">DATA PROTECTION</div><h3 style="margin:5px 0">Monthly backup</h3><div class="muted" id="backupReminderText">Your journal backup schedule.</div></div><span id="backupReminderStatus" class="backup-status">UPCOMING</span></div><div class="actions" style="justify-content:flex-start"><button type="button" class="btn alt" id="backupDone">Mark backup completed</button><button type="button" class="btn alt" id="openBackupSettings">Backup settings</button></div><div class="muted" id="backupLastCompleted" style="margin-top:8px"></div></section></section>
+</style></head><body><header class="top"><div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Return to Ledger dashboard"><span class="brand-glyph" aria-hidden="true"><img src="./ledger-mark.png" alt=""></span><span class="brand-word">LEDGER</span><span class="brand-divider"></span><span class="brand-subtitle">TRADING JOURNAL</span></div><div class="top-actions"><div class="more-menu-wrap"><button class="btn alt more-menu-trigger" id="moreMenuBtn" type="button" aria-label="Open workspace menu" aria-haspopup="menu" aria-controls="moreMenu" aria-expanded="false"><svg class="more-menu-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.2" height="7.2" rx="2" fill="currentColor"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="2" fill="currentColor" opacity=".56"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="more-menu-word">Menu</span></button><div class="more-menu hidden" id="moreMenu" role="menu" aria-label="Workspace menu"><div class="more-menu-label">WORKSPACE</div><button type="button" role="menuitem" data-more-view="review"><span class="more-menu-icon" aria-hidden="true">▣</span><span><strong>Trading Review</strong><small>Review your performance and notes</small></span><b aria-hidden="true">›</b></button><button type="button" role="menuitem" data-more-view="reports"><span class="more-menu-icon" aria-hidden="true">▥</span><span><strong>Performance Reports</strong><small>Detailed reports and PDF exports</small></span><b aria-hidden="true">›</b></button><div class="more-menu-label">EXPORT &amp; BACKUP</div><button type="button" id="menuExportToggle" class="menu-export-toggle" role="menuitem" aria-expanded="false" aria-controls="menuExportOptions"><span class="more-menu-icon" aria-hidden="true">⇧</span><span><strong>Export options</strong><small>Data backup, full backup and CSV</small></span><b class="menu-export-mark" aria-hidden="true">＋</b></button><div id="menuExportOptions" class="more-export-options hidden" role="group" aria-label="Export options"><button type="button" data-menu-export-target="exportDataBackup"><span>Data backup</span><small>Accounts, trades and reviews</small></button><button type="button" data-menu-export-target="exportJson"><span>Full backup</span><small>Includes chart screenshots</small></button><button type="button" data-menu-export-target="exportCsv"><span>Trades CSV</span><small>Spreadsheet-ready trade data</small></button></div><div class="more-menu-label">PREFERENCES</div><button type="button" id="settings" role="menuitem"><span class="more-menu-icon" aria-hidden="true">⚙</span><span><strong>Settings</strong><small>Appearance, restore and preferences</small></span><b aria-hidden="true">›</b></button></div></div></div></header><main class="wrap">
+<section id="home" class="view on"><div class="head"><div><div class="eyebrow">YOUR PERFORMANCE</div><div class="h1">Dashboard</div><div class="muted" id="today"></div></div><button class="btn" id="quick">＋ Add trade</button></div><div class="filters"><select id="homeAcc"><option value="all">All accounts</option></select><select id="homePeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="homeCustom" class="date-range hidden"><input id="homeFrom" type="date" aria-label="Dashboard start date"><input id="homeTo" type="date" aria-label="Dashboard end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="dashboardPnl">$0.00</strong><small class="muted">Actual MT5 result</small></div><div class="card"><span>Win rate</span><strong id="win">—</strong><small class="muted" id="closed">0 closed trades</small></div><div class="card"><span>Profit factor</span><strong id="pf">—</strong><small class="muted">Gross profit / loss</small></div><div class="card"><span>Average R</span><strong id="avgR">—</strong><small class="muted">Where risk is entered</small></div></div><div class="panel system-health"><div class="calendar-head"><div><div class="eyebrow">SYSTEM HEALTH</div><h3>Trading discipline and consistency</h3><div class="muted">A factual snapshot of the selected account and period.</div></div></div><div class="system-health-grid" id="systemHealthGrid"><div class="muted">Add trades to see your trading-health indicators.</div></div></div><div class="panel"><h3>Equity curve <span class="muted">· cumulative P&amp;L</span></h3><div id="curve" class="muted">Add closed trades to see your curve.</div></div><div class="two"><div class="panel summary-panel"><h3><button type="button" class="summary-toggle" data-collapse-target="byInstrument" aria-expanded="true"><span>By instrument</span><span class="summary-toggle-mark" aria-hidden="true">⌄</span></button></h3><div id="byInstrument" class="summary-collapsible">No trade data yet.</div></div><div class="panel summary-panel"><h3><button type="button" class="summary-toggle" data-collapse-target="bySetup" aria-expanded="true"><span>By setup</span><span class="summary-toggle-mark" aria-hidden="true">⌄</span></button></h3><div id="bySetup" class="summary-collapsible">No trade data yet.</div></div></div><div class="panel"><h3>Recent trades</h3><div id="recent" class="muted">No trades yet.</div></div><section class="panel" id="monthlyBackupPanel" aria-live="polite"><div class="calendar-head"><div><div class="eyebrow">DATA PROTECTION</div><h3 style="margin:5px 0">Monthly backup</h3><div class="muted" id="backupReminderText">Your journal backup schedule.</div></div><span id="backupReminderStatus" class="backup-status">UPCOMING</span></div><div class="actions" style="justify-content:flex-start"><button type="button" class="btn alt" id="backupDone">Mark backup completed</button><button type="button" class="btn alt" id="openBackupSettings">Backup settings</button></div><div class="muted" id="backupLastCompleted" style="margin-top:8px"></div></section></section>
 <section id="accounts" class="view"><div class="head"><div><div class="eyebrow">INDEPENDENT RECORDS</div><div class="h1">Accounts</div><div class="muted">Separate history for every prop account.</div></div><button class="btn" id="newAcc">＋ Add account</button></div><div id="accountList"></div></section>
-<section id="journal" class="view"><div class="head"><div><div class="eyebrow">YOUR TRADE HISTORY</div><div class="h1">Journal</div></div><button class="btn" id="newTrade">＋ Add trade</button></div><div class="filters journal-filters"><select id="journalAcc"><option value="all">All accounts</option></select><select id="journalPeriod"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><select id="journalOutcome"><option value="all">All outcomes</option><option>Win</option><option>Loss</option><option>Breakeven</option><option>Open</option></select><input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search trades, notes, setup, session…" aria-label="Search all trade details"><div id="journalCustom" class="date-range hidden"><input id="journalFrom" type="date" aria-label="Journal start date"><input id="journalTo" type="date" aria-label="Journal end date"></div></div><div class="journal-summary-grid" id="journalSummary"><div class="journal-summary-card"><span>NET REALISED P&amp;L</span><strong id="journalNet">—</strong></div><div class="journal-summary-card"><span>TRADES</span><strong id="journalTradesCount">0</strong><small id="journalClosedCount">0 closed</small></div><div class="journal-summary-card"><span>WIN RATE</span><strong id="journalWinRate">—</strong><small>Breakevens included in denominator</small></div></div><div id="trades"></div></section>
-<section id="analytics" class="view"><div class="head"><div><div class="eyebrow">FIND YOUR EDGE</div><div class="h1">Analytics</div></div></div><div class="filters"><select id="analyticsAcc"><option value="all">All accounts</option></select><select id="analyticsPeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="analyticsCustom" class="date-range hidden"><input id="analyticsFrom" type="date" aria-label="Analytics start date"><input id="analyticsTo" type="date" aria-label="Analytics end date"></div></div><div class="panel calendar-panel"><div class="calendar-head"><div><h3>Calendar · Long / Short</h3><div class="calendar-summary-row"><div><span class="calendar-summary-label">MONTH TOTAL</span><strong id="calendarMonthTotal" class="mono green">+0.00R</strong></div><div><span class="calendar-summary-label">TRADES</span><strong id="calendarTradeCount" class="mono">0</strong></div><div class="muted" id="calendarSummary">Selected period</div></div></div><div class="month-nav"><button class="btn alt" id="prevMonth" aria-label="Previous month">‹</button><button type="button" class="calendar-pick-trigger" id="calendarMonthPick">December</button><button type="button" class="calendar-pick-trigger year" id="calendarYearPick">2026</button><button class="btn alt" id="nextMonth" aria-label="Next month">›</button></div></div><div class="calendar-legend"><span><i class="legend-dot win-dot"></i>Winning</span><span><i class="legend-dot loss-dot"></i>Losing</span><span><i class="legend-dot be-dot"></i>Breakeven</span><span><i class="legend-dot"></i>No trades</span></div><div class="calendar-grid" id="calendar"></div><div class="calendar-long-short"><div class="eyebrow">LONG / SHORT PERFORMANCE</div><div class="long-short-grid" id="longShortGrid"></div></div></div><div class="grid"><div class="card"><span>Gross profit</span><strong id="gross">$0</strong></div><div class="card"><span>Gross loss</span><strong id="loss">$0</strong></div><div class="card"><span>Fees + commission</span><strong id="tradingCosts">$0</strong></div><div class="card"><span>Average winner</span><strong id="avgWin">—</strong></div><div class="card"><span>Average loser</span><strong id="avgLoss">—</strong></div></div><div class="grid analytics-extra-grid"><div class="card"><span>Expectancy <button type="button" class="info-btn" data-info="expectancy" aria-label="What is expectancy?">i</button></span><strong id="expectancy">—</strong><small class="muted">Average result per trade</small></div><div class="card"><span>Average winning R <button type="button" class="info-btn" data-info="avgWinningR" aria-label="What is average winning R?">i</button></span><strong id="avgWinningR">—</strong><small class="muted">Winners with recorded risk</small></div><div class="card"><span>Max closed drawdown <button type="button" class="info-btn" data-info="maxDrawdown" aria-label="What is maximum drawdown?">i</button></span><strong id="maxDrawdown">—</strong><small class="muted">Peak-to-trough realised P&amp;L</small></div><div class="card"><span>Risk data coverage <button type="button" class="info-btn" data-info="riskCoverage" aria-label="What is risk data coverage?">i</button></span><strong id="riskCoverage">—</strong><small class="muted">Closed trades with valid risk</small></div></div><div class="panel"><h3>Drawdown review <button type="button" class="info-btn" data-info="drawdownReview" aria-label="About drawdown review">i</button></h3><div id="drawdownReview" class="muted">Add closed trades to calculate drawdown.</div></div><div class="panel"><h3><button class="table-link" data-compare="instrument"><span>Instrument performance</span><small>Compare all <b aria-hidden="true">↗</b></small></button></h3><div id="analyticsByInstrument"></div></div><div class="two"><div class="panel"><h3><button class="table-link" data-compare="session"><span>Session performance</span><small>Compare all <b aria-hidden="true">↗</b></small></button></h3><div id="bySession"></div></div><div class="panel"><h3><button class="table-link" data-compare="direction"><span>Direction performance</span><small>Compare all <b aria-hidden="true">↗</b></small></button></h3><div id="byDirection"></div></div></div><div class="two analytics-insights-grid"><div class="panel insight-panel"><div class="insight-panel-head"><div><div class="eyebrow">WEEKDAY EDGE</div><h3>Performance by weekday</h3><p class="muted">Monday to Sunday · follows the account and period filters above.</p></div><span class="insight-chip" id="weekdayRangeLabel">All time</span></div><div class="weekday-highlights" id="weekdayHighlights"><span class="muted">Add closed trades to reveal your strongest weekdays.</span></div><div class="weekday-rows" id="weekdayRows"></div></div><div class="panel insight-panel"><div class="insight-panel-head"><div><div class="eyebrow">TRADING PSYCHOLOGY</div><h3>Mental state performance</h3><p class="muted">Compare your recorded mindset with actual trade outcomes.</p></div><span class="insight-chip" id="mentalCoverage">0 check-ins</span></div><div id="mentalAnalytics"><span class="muted">Mental check-ins will appear here after you save new trades.</span></div></div></div><div class="panel"><h3><button class="table-link" data-compare="setup"><span>Setup performance</span><small>Compare all <b aria-hidden="true">↗</b></small></button></h3><div id="setupTable"></div></div></section><section id="review" class="view"><div class="head"><div><div class="eyebrow">STEP BACK · SEE THE BIG PICTURE</div><div class="h1">Trading Review</div><div class="muted">A simple summary of your trading over a chosen period.</div></div></div><div class="filters"><select id="reviewAcc"><option value="all">All accounts</option></select><select id="reviewPeriod"><option value="month">This month</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom range</option></select><div id="reviewCustom" class="date-range hidden"><input id="reviewFrom" type="date" aria-label="Review start date"><input id="reviewTo" type="date" aria-label="Review end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="reviewPnl">$0.00</strong></div><div class="card"><span>Win rate</span><strong id="reviewWin">—</strong></div><div class="card"><span>Closed trades</span><strong id="reviewTrades">0</strong></div><div class="card"><span>Profit factor</span><strong id="reviewPf">—</strong></div></div><div class="grid"><div class="card"><span>Wins / Losses / BE</span><strong id="reviewWlb">0 / 0 / 0</strong></div><div class="card"><span>Average trade</span><strong id="reviewAvg">—</strong></div><div class="card"><span>Average winner</span><strong id="reviewAvgWin">—</strong></div><div class="card"><span>Average loser</span><strong id="reviewAvgLoss">—</strong></div></div><div class="panel review-mental-panel"><div class="insight-panel-head"><div><div class="eyebrow">BEHAVIOUR &amp; PERFORMANCE</div><h3>Mental check-in summary</h3><p class="muted">Trade moods recorded in the selected review period.</p></div><span class="insight-chip" id="reviewMentalCount">0 check-ins</span></div><div id="reviewMentalSummary"><span class="muted">No mental check-ins recorded in this period yet.</span></div></div><div class="panel"><h3>Monthly / yearly progression</h3><div id="reviewPeriods"></div></div><div class="two"><div class="panel"><h3>Best performing setup</h3><div id="reviewBestSetup" class="muted">—</div></div><div class="panel"><h3>Best performing instrument</h3><div id="reviewBestInstrument" class="muted">—</div></div></div><div class="panel review-notes-form">
+<section id="journal" class="view"><div class="head"><div><div class="eyebrow">YOUR TRADE HISTORY</div><div class="h1">Journal</div></div><button class="btn" id="newTrade">＋ Add trade</button></div><div class="filters journal-filters"><select id="journalAcc"><option value="all">All accounts</option></select><select id="journalPeriod"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><select id="journalOutcome"><option value="all">All outcomes</option><option>Win</option><option>Loss</option><option>Breakeven</option><option>Open</option></select><input id="search" placeholder="Search trades, notes, setup, session…" aria-label="Search all trade details"><div id="journalCustom" class="date-range hidden"><input id="journalFrom" type="date" aria-label="Journal start date"><input id="journalTo" type="date" aria-label="Journal end date"></div></div><div class="journal-summary-grid" id="journalSummary"><div class="journal-summary-card"><span>NET REALISED P&amp;L</span><strong id="journalNet">—</strong></div><div class="journal-summary-card"><span>TRADES</span><strong id="journalTradesCount">0</strong><small id="journalClosedCount">0 closed</small></div><div class="journal-summary-card"><span>WIN RATE</span><strong id="journalWinRate">—</strong><small>Breakevens included in denominator</small></div></div><div id="trades"></div></section>
+<section id="analytics" class="view"><div class="head"><div><div class="eyebrow">FIND YOUR EDGE</div><div class="h1">Analytics</div></div></div><div class="filters"><select id="analyticsAcc"><option value="all">All accounts</option></select><select id="analyticsPeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom range</option></select><div id="analyticsCustom" class="date-range hidden"><input id="analyticsFrom" type="date" aria-label="Analytics start date"><input id="analyticsTo" type="date" aria-label="Analytics end date"></div></div><div class="panel calendar-panel"><div class="calendar-head"><div><h3>Calendar · Long / Short</h3><div class="calendar-summary-row"><div><span class="calendar-summary-label">MONTH TOTAL</span><strong id="calendarMonthTotal" class="mono green">+0.00R</strong></div><div><span class="calendar-summary-label">TRADES</span><strong id="calendarTradeCount" class="mono">0</strong></div><div class="muted" id="calendarSummary">Selected period</div></div></div><div class="month-nav"><button class="btn alt" id="prevMonth" aria-label="Previous month">‹</button><button type="button" class="calendar-pick-trigger" id="calendarMonthPick">December</button><button type="button" class="calendar-pick-trigger year" id="calendarYearPick">2026</button><button class="btn alt" id="nextMonth" aria-label="Next month">›</button></div></div><div class="calendar-legend"><span><i class="legend-dot win-dot"></i>Winning</span><span><i class="legend-dot loss-dot"></i>Losing</span><span><i class="legend-dot be-dot"></i>Breakeven</span><span><i class="legend-dot"></i>No trades</span></div><div class="calendar-grid" id="calendar"></div><div class="calendar-long-short"><div class="eyebrow">LONG / SHORT PERFORMANCE</div><div class="long-short-grid" id="longShortGrid"></div></div></div><div class="grid"><div class="card"><span>Gross profit</span><strong id="gross">$0</strong></div><div class="card"><span>Gross loss</span><strong id="loss">$0</strong></div><div class="card"><span>Fees + commission</span><strong id="tradingCosts">$0</strong></div><div class="card"><span>Average winner</span><strong id="avgWin">—</strong></div><div class="card"><span>Average loser</span><strong id="avgLoss">—</strong></div></div><div class="grid analytics-extra-grid"><div class="card"><span>Expectancy <button type="button" class="info-btn" data-info="expectancy" aria-label="What is expectancy?">i</button></span><strong id="expectancy">—</strong><small class="muted">Average result per trade</small></div><div class="card"><span>Average winning R <button type="button" class="info-btn" data-info="avgWinningR" aria-label="What is average winning R?">i</button></span><strong id="avgWinningR">—</strong><small class="muted">Winners with recorded risk</small></div><div class="card"><span>Max closed drawdown <button type="button" class="info-btn" data-info="maxDrawdown" aria-label="What is maximum drawdown?">i</button></span><strong id="maxDrawdown">—</strong><small class="muted">Peak-to-trough realised P&amp;L</small></div><div class="card"><span>Risk data coverage <button type="button" class="info-btn" data-info="riskCoverage" aria-label="What is risk data coverage?">i</button></span><strong id="riskCoverage">—</strong><small class="muted">Closed trades with valid risk</small></div></div><div class="panel"><h3>Drawdown review <button type="button" class="info-btn" data-info="drawdownReview" aria-label="About drawdown review">i</button></h3><div id="drawdownReview" class="muted">Add closed trades to calculate drawdown.</div></div><div class="panel"><h3><button class="table-link" data-compare="instrument">Instrument performance · compare all</button></h3><div id="analyticsByInstrument"></div></div><div class="two"><div class="panel"><h3><button class="table-link" data-compare="session">Session performance · compare all</button></h3><div id="bySession"></div></div><div class="panel"><h3><button class="table-link" data-compare="direction">Direction performance · compare all</button></h3><div id="byDirection"></div></div></div><div class="two analytics-insights-grid"><div class="panel insight-panel"><div class="insight-panel-head"><div><div class="eyebrow">WEEKDAY EDGE</div><h3>Performance by weekday</h3><p class="muted">Monday to Sunday · follows the account and period filters above.</p></div><span class="insight-chip" id="weekdayRangeLabel">All time</span></div><div class="weekday-highlights" id="weekdayHighlights"><span class="muted">Add closed trades to reveal your strongest weekdays.</span></div><div class="weekday-rows" id="weekdayRows"></div></div><div class="panel insight-panel"><div class="insight-panel-head"><div><div class="eyebrow">TRADING PSYCHOLOGY</div><h3>Mental state performance</h3><p class="muted">Compare your recorded mindset with actual trade outcomes.</p></div><span class="insight-chip" id="mentalCoverage">0 check-ins</span></div><div id="mentalAnalytics"><span class="muted">Mental check-ins will appear here after you save new trades.</span></div></div></div><div class="panel"><h3><button class="table-link" data-compare="setup">Setup performance · compare all</button></h3><div id="setupTable"></div></div></section><section id="review" class="view"><div class="head"><div><div class="eyebrow">STEP BACK · SEE THE BIG PICTURE</div><div class="h1">Trading Review</div><div class="muted">A simple summary of your trading over a chosen period.</div></div></div><div class="filters"><select id="reviewAcc"><option value="all">All accounts</option></select><select id="reviewPeriod"><option value="month">This month</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom range</option></select><div id="reviewCustom" class="date-range hidden"><input id="reviewFrom" type="date" aria-label="Review start date"><input id="reviewTo" type="date" aria-label="Review end date"></div></div><div class="grid"><div class="card"><span>Net realised P&amp;L</span><strong id="reviewPnl">$0.00</strong></div><div class="card"><span>Win rate</span><strong id="reviewWin">—</strong></div><div class="card"><span>Closed trades</span><strong id="reviewTrades">0</strong></div><div class="card"><span>Profit factor</span><strong id="reviewPf">—</strong></div></div><div class="grid"><div class="card"><span>Wins / Losses / BE</span><strong id="reviewWlb">0 / 0 / 0</strong></div><div class="card"><span>Average trade</span><strong id="reviewAvg">—</strong></div><div class="card"><span>Average winner</span><strong id="reviewAvgWin">—</strong></div><div class="card"><span>Average loser</span><strong id="reviewAvgLoss">—</strong></div></div><div class="panel review-mental-panel"><div class="insight-panel-head"><div><div class="eyebrow">BEHAVIOUR &amp; PERFORMANCE</div><h3>Mental check-in summary</h3><p class="muted">Trade moods recorded in the selected review period.</p></div><span class="insight-chip" id="reviewMentalCount">0 check-ins</span></div><div id="reviewMentalSummary"><span class="muted">No mental check-ins recorded in this period yet.</span></div></div><div class="panel"><h3>Monthly / yearly progression</h3><div id="reviewPeriods"></div></div><div class="two"><div class="panel"><h3>Best performing setup</h3><div id="reviewBestSetup" class="muted">—</div></div><div class="panel"><h3>Best performing instrument</h3><div id="reviewBestInstrument" class="muted">—</div></div></div><div class="panel review-notes-form">
   <div class="review-notes-form-head">
     <div>
       <h3>Review notes</h3>
@@ -847,7 +603,7 @@ html[data-theme="light"] .table-link>small{color:#805C25;background:rgba(167,123
   <div id="reviewHistoryList" class="review-history-list"><p class="muted">No saved reviews yet.</p></div>
   <div class="actions review-history-footer"><button type="button" class="btn alt close">Close</button></div>
 </dialog>
-<nav class="nav" aria-label="Primary navigation"><button id="navHome" class="sel" data-view="home"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v10.8h13V9.5"/><path d="M9.5 20.3v-6.7h5v6.7"/></svg></i>Home</button><button id="navAccounts" data-view="accounts"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.7 9h3.1M14.7 12h3.1M14.7 15h2.1"/></svg></i>Accounts</button><button type="button" id="navCreate" class="nav-create-btn" aria-label="Add trade or account" title="Add trade or account"><i aria-hidden="true">＋</i></button><button id="navJournal" data-view="journal"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8h11.5a2 2 0 0 1 2 2v14.4H7.2a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M5.2 6.2H4.5a1.7 1.7 0 0 0-1.7 1.7v10.1a2.2 2.2 0 0 0 2.2 2.2M9 8h6.7M9 11.7h6.7M9 15.4h4.5"/></svg></i>Journal</button><button id="navAnalytics" data-view="analytics"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V12M10 19.5V5M16 19.5V9M22 19.5H2"/></svg></i>Analytics</button></nav><div id="toast" class="toast"></div>
+<dialog id="monthlyBackupDialog" class="modal monthly-backup-dialog" aria-labelledby="monthlyBackupTitle"><div class="backup-dialog-mark" aria-hidden="true">↗</div><div class="eyebrow">MONTHLY DATA PROTECTION</div><h2 id="monthlyBackupTitle">Keep your trading records safe</h2><p class="muted" id="monthlyBackupMessage">Your monthly journal backup is due. Export your records and verify the file is safely stored.</p><div class="backup-dialog-checklist"><span><b>1</b> Export your latest journal backup</span><span><b>2</b> Upload it to your Google Drive folder</span><span><b>3</b> Confirm the file opens correctly</span></div><div class="actions backup-dialog-actions"><button type="button" class="btn alt" id="backupPopupLater">Remind me later</button><button type="button" class="btn alt" id="backupPopupExport">Export backup</button><button type="button" class="btn" id="backupPopupConfirm">I've backed it up</button></div></dialog><nav class="nav" aria-label="Primary navigation"><button id="navHome" class="sel" data-view="home"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v10.8h13V9.5"/><path d="M9.5 20.3v-6.7h5v6.7"/></svg></i>Home</button><button id="navAccounts" data-view="accounts"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.7 9h3.1M14.7 12h3.1M14.7 15h2.1"/></svg></i>Accounts</button><button type="button" id="navCreate" class="nav-create-btn" aria-label="Add trade or account" title="Add trade or account"><i aria-hidden="true">＋</i></button><button id="navJournal" data-view="journal"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8h11.5a2 2 0 0 1 2 2v14.4H7.2a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M5.2 6.2H4.5a1.7 1.7 0 0 0-1.7 1.7v10.1a2.2 2.2 0 0 0 2.2 2.2M9 8h6.7M9 11.7h6.7M9 15.4h4.5"/></svg></i>Journal</button><button id="navAnalytics" data-view="analytics"><i aria-hidden="true"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V12M10 19.5V5M16 19.5V9M22 19.5H2"/></svg></i>Analytics</button></nav><div id="toast" class="toast"></div>
 <dialog id="accDialog" class="modal"><form id="accForm"><div class="modalhead"><h2 id="accTitle">New account</h2><button type="button" class="btn alt close">✕</button></div><input type="hidden" id="accId"><label>Prop firm<input id="firm" required placeholder="e.g. EquityEdge"></label><label>Account label <span class="optional">optional · your own label</span><input id="label" placeholder="e.g. Instant 5K - account 2"></label><div class="row"><label>Account size<select id="size"><option value="5000">$5,000</option><option value="10000">$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option><option value="custom">Custom</option></select></label><label id="customSizeWrap" class="hidden">Custom USD amount<input id="customSize" type="number" min="1"></label></div><label>Current account equity (USD) <span class="optional">editable · corrections stay separate from trading P&amp;L</span><input id="accountEquity" type="number" min="0" step="any" placeholder="Auto-calculated"></label><label>Equity adjustment note <span class="optional">optional</span><input id="accountEquityReason" maxlength="120" placeholder="e.g. Corrected dashboard balance"></label><div id="accountEquityHistory" class="equity-adjustment-history"></div><label>Account type<select id="type"><option>Instant Funding</option><option>1-Step</option><option>2-Step</option><option>Custom</option></select></label><label id="customTypeWrap" class="hidden">Custom account type<input id="customType" maxlength="60" placeholder="e.g. 3-Step Evaluation"><span class="custom-type-hint">Enter the account structure used by this prop firm.</span></label><label>Status<select id="status"><option>Active</option><option>Passed</option><option>Funded</option><option>Breached</option><option>Paused</option><option>Archived</option></select></label><div class="actions"><button type="button" class="btn alt close">Cancel</button><button class="btn">Save account</button></div></form></dialog>
 <dialog id="tradeDialog" class="modal trade-entry-modal"><form id="tradeForm">
   <div class="modalhead"><div><div class="eyebrow">TRADE JOURNAL</div><h2 id="tradeTitle">Add trade</h2></div><button type="button" class="btn alt close" aria-label="Close trade form">✕</button></div>

@@ -185,16 +185,6 @@ V23 is a separate test build. Export a full backup and test navigation, dropdown
 V24 is a separate test build. Test new trade creation, editing trades with historical technical details, net P&L after costs, chart attachment on Android, backup/restore and reports before replacing a live deployment.
 
 
-## V25 — EL_FUEGO premium visual and navigation refinement
+## V26 — Obsidian / Burnished Gold visual refinement
 
-- Refined the shared Ledger visual system around a richer black-and-metallic-gold palette, with consistent surfaces, borders, controls, overlays and secondary panels across the app.
-- Rebalanced the Dashboard heading, filters and metric tiles; added responsive tile sizing and restrained entrance/hover motion. Reduced-motion preferences remain respected.
-- Replaced the C-shaped PWA launcher mark with a clear black **L** on a dimensional gold background. Added 192px and 512px PNG launcher assets while keeping the app's short name **Ledger**.
-- Made the Ledger header brand keyboard-accessible and clickable; it returns to Home from the app's sections.
-- Removed automatic focus from searchable select sheets so opening a dropdown no longer forces the system keyboard. The search field remains available when the user taps it.
-- Restyled analytics comparison headings without underlines and added a compact, clear “Compare all” action cue.
-- Reworked trade-history rows into a responsive hierarchy for instrument/direction, account and setup context, result, outcome/plan and delete action.
-- Bumped the service-worker cache to V25 so the updated shell and launcher icons are refreshed on deployment.
-- No account/trade calculations, IndexedDB database identity (`ledger-phone-db`), object store (`journal`), database version, saved-record fields, backup/restore logic or offline workflows were intentionally changed.
-
-V25 is a visual test build. Before replacing a live deployment, export a full backup, deploy separately, then verify Dashboard layout, brand-to-Home navigation, searchable dropdown keyboard behaviour, analytics comparison actions, trade-row layout, PWA installation/icon and offline launch on the target phone.
+V26 is based on the original V24 source structure. It retains the existing data model, IndexedDB store, trade calculations, account/journal workflows, export/restore logic and navigation destinations. Visual refinements include the supplied Ledger monogram icon, a richer obsidian-and-gold theme, responsive desktop sidebar/mobile navigation polish, improved horizontal performance bars, a glass-styled equity curve, clearer system-health rings, collapsible instrument/setup summaries, repeat-on-reentry scroll reveals, and a monthly backup reminder with a seven-day snooze.
