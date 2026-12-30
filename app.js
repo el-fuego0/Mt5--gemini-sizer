@@ -75,7 +75,10 @@ async function loadState(){
   let databaseValue=null;
   try{const db=await openDatabase();databaseValue=await new Promise((resolve,reject)=>{const tx=db.transaction('workspace','readonly');const req=tx.objectStore('workspace').get('main');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();}catch(_){}
   let fallbackValue=null;try{const raw=localStorage.getItem(STORE_KEY);if(raw)fallbackValue=JSON.parse(raw);}catch(_){}
-  // Both stores are mirrored after successful saves. Prefer the freshest valid copy if a browser write was interrupted.
+  const isWorkspace=value=>!!value&&typeof value==='object'&&!Array.isArray(value)&&Array.isArray(value.transactions);
+  if(!isWorkspace(databaseValue))databaseValue=null;
+  if(!isWorkspace(fallbackValue))fallbackValue=null;
+  // Both stores are mirrored after successful saves. Prefer the freshest structurally valid copy.
   if(databaseValue&&fallbackValue){const dbTime=Date.parse(databaseValue.updatedAt||0)||0,localTime=Date.parse(fallbackValue.updatedAt||0)||0;return normaliseState(localTime>dbTime?fallbackValue:databaseValue);}
   if(databaseValue)return normaliseState(databaseValue);
   if(fallbackValue)return normaliseState(fallbackValue);
@@ -402,7 +405,6 @@ function fillSettings(){
   renderLimitStatus();
   $('#lastBackupLabel').textContent=state.lastBackupAt?`Last backup: ${formatDate(state.lastBackupAt.slice(0,10))}`:'No backup recorded yet';
   renderDetailedHistory();
-  renderDetailedHistory();
 }
 
 
@@ -566,7 +568,7 @@ async function removeCustomCategory(index){
 }
 function exportFile(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function exportJson(){state.lastBackupAt=new Date().toISOString();state.backupReminderSnoozedUntil=null;await persist();const payload=backupPayload(state);exportFile(`el-fuego-wealth-backup-${localDate()}.json`,JSON.stringify(payload,null,2),'application/json');if(activeView==='settings')fillSettings();showToast('Backup downloaded. Copy it somewhere safe outside this phone.');}
-async function shareBackupToDrive(){const exportedAt=new Date().toISOString();const payload={...state,lastBackupAt:exportedAt,backupFormat:'elfuego-wealth',backupSchemaVersion:2,exportedAt,app:'EL_FUEGO Wealth'};const file=typeof File!=='undefined'?new File([JSON.stringify(payload,null,2)],`el-fuego-wealth-backup-${localDate()}.json`,{type:'application/json'}):null;try{if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'EL_FUEGO Wealth backup',text:'Full personal finance backup. Save this file to Google Drive.'});state.lastBackupAt=exportedAt;state.backupReminderSnoozedUntil=null;await persist();if(activeView==='settings')fillSettings();showToast('Backup shared. Confirm it was saved in Google Drive.');return;}}catch(error){if(error&&error.name==='AbortError')return;}await exportJson();showToast('Sharing is unavailable here; backup downloaded. Upload the JSON file to Google Drive.');}
+async function shareBackupToDrive(){const exportedAt=new Date().toISOString();const payload=backupPayload({...state,lastBackupAt:exportedAt,backupReminderSnoozedUntil:null});const file=typeof File!=='undefined'?new File([JSON.stringify(payload,null,2)],`el-fuego-wealth-backup-${localDate()}.json`,{type:'application/json'}):null;try{if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'EL_FUEGO Wealth backup',text:'Full personal finance backup. Save this file to Google Drive.'});state.lastBackupAt=exportedAt;state.backupReminderSnoozedUntil=null;await persist();if(activeView==='settings')fillSettings();showToast('Backup shared. Confirm it was saved in Google Drive.');return;}}catch(error){if(error&&error.name==='AbortError')return;}await exportJson();showToast('Sharing is unavailable here; backup downloaded. Upload the JSON file to Google Drive.');}
 function csvCell(value){const s=String(value??'');return `"${s.replace(/"/g,'""')}"`;}
 function exportCsv(){const headers=['Date','Type','Description','Category','Source','Amount','Funded from goal','Destination','Note'];const rows=[...state.transactions].sort((a,b)=>dateKey(a.date)-dateKey(b.date)).map(t=>[t.date,t.kind,titleFor(t),t.category||'',t.source||'',t.amount,t.fundedPart||'',t.destinationName||t.goalName||'',t.note||'']);const csv=[headers,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n');exportFile(`el-fuego-wealth-transactions-${localDate()}.csv`,`\uFEFF${csv}`,'text/csv;charset=utf-8');showToast('CSV exported.');}
 function exportExpenseReportCsv(){
@@ -580,11 +582,6 @@ function exportExpenseReportCsv(){
 }
 function exportIncomeReportCsv(){const range=reportRange();if(!range.valid)return;const rows=reportTransactions().filter(t=>t.kind==='income').map(t=>[t.date,t.source||'Other income',t.sourceDetail||'',t.amount,t.note||'']);const csv=[['Date','Income type','Description','Amount','Note'],...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');exportFile(`el-fuego-income-report-${range.start}-to-${range.end}.csv`,`\uFEFF${csv}`,'text/csv;charset=utf-8');showToast('Income report downloaded.');}
 function exportSavingsReportCsv(){const range=reportRange();if(!range.valid)return;const rows=reportTransactions().filter(t=>['allocate','withdraw','goalPurchase'].includes(t.kind)).map(t=>[t.date,t.kind,t.destinationName||t.goalName||'',t.amount,t.fundedPart||'',t.note||'']);const csv=[['Date','Activity','Destination','Amount','Funded amount','Note'],...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');exportFile(`el-fuego-savings-report-${range.start}-to-${range.end}.csv`,`\uFEFF${csv}`,'text/csv;charset=utf-8');showToast('Savings report downloaded.');}
-function backupPayload(source=state){return {...source,backupFormat:'elfuego-wealth',backupSchemaVersion:3,exportedAt:new Date().toISOString(),app:'EL_FUEGO Wealth'};}
-function downloadRecoveryCopy(){
-  if(!state||(!state.transactions?.length&&!state.openingBalance&&!state.goals?.some(g=>safeNumber(g.funded)>0)&&!state.savingsBuckets?.some(b=>safeNumber(b.balance)>0)))return false;
-  const payload=backupPayload(state),raw=JSON.stringify(payload,null,2);try{localStorage.setItem('elfuego_wealth_recovery_last',raw);}catch(_){}exportFile(`el-fuego-recovery-before-restore-${localDate()}.json`,raw,'application/json');return true;
-}
 function backupPayload(source=state){return {...source,backupFormat:'elfuego-wealth',backupSchemaVersion:3,exportedAt:new Date().toISOString(),app:'EL_FUEGO Wealth'};}
 function downloadRecoveryCopy(){
   if(!state||(!state.transactions?.length&&!state.openingBalance&&!state.goals?.some(g=>safeNumber(g.funded)>0)&&!state.savingsBuckets?.some(b=>safeNumber(b.balance)>0)))return false;
@@ -616,15 +613,15 @@ async function importJson(file){
 }
 
 function historyRange(){
-  const mode=$('#historyPeriod')?.value||'all',today=localDate();let start='',end=today;
-  if(mode==='today')start=today;
-  else if(mode==='week'){const d=new Date(`${today}T12:00:00`);d.setDate(d.getDate()-((d.getDay()+6)%7));start=dateString(d);}
-  else if(mode==='month')start=`${today.slice(0,7)}-01`;
+  const mode=$('#historyPeriod')?.value||'all',today=localDate();let start='',end='';
+  if(mode==='today'){start=today;end=today;}
+  else if(mode==='week'){const d=new Date(`${today}T12:00:00`);d.setDate(d.getDate()-((d.getDay()+6)%7));start=dateString(d);end=today;}
+  else if(mode==='month'){start=`${today.slice(0,7)}-01`;end=today;}
   else if(mode==='custom'){start=$('#historyFrom').value;end=$('#historyTo').value;if(!start||!end||start>end)return {valid:false,start,end};}
   return {valid:true,start,end};
 }
 function historyTransactions(){const r=historyRange();if(!r.valid)return [];return [...state.transactions].filter(t=>(!r.start||t.date>=r.start)&&(!r.end||t.date<=r.end)).sort((a,b)=>String(b.createdAt||b.date).localeCompare(String(a.createdAt||a.date))||String(b.id).localeCompare(String(a.id)));}
-function recordedTime(t){const d=t.createdAt?new Date(t.createdAt):new Date(`${t.date||localDate()}T12:00:00`);return Number.isNaN(d.getTime())?'Time unavailable':new Intl.DateTimeFormat('en-NG',{hour:'2-digit',minute:'2-digit',hour12:true}).format(d);}
+function recordedTime(t){if(!t.createdAt)return 'Time not recorded';const d=new Date(t.createdAt);return Number.isNaN(d.getTime())?'Time unavailable':new Intl.DateTimeFormat('en-NG',{hour:'2-digit',minute:'2-digit',hour12:true}).format(d);}
 function renderDetailedHistory(){
   if(!$('#historyList'))return;const range=historyRange(),list=historyTransactions();$('#historyCustomRange').hidden=$('#historyPeriod').value!=='custom';
   if(!range.valid){$('#historySummary').innerHTML='<span class="history-invalid">Choose a valid start and end date.</span>';$('#historyList').innerHTML='';return;}
@@ -633,8 +630,8 @@ function renderDetailedHistory(){
   const grouped={};list.forEach(t=>(grouped[t.date||'Undated']??=[]).push(t));
   $('#historyList').innerHTML=Object.entries(grouped).map(([date,items])=>`<section class="history-day"><div class="history-day-head"><strong>${date==='Undated'?date:formatDate(date)}</strong><span>${items.length} ${items.length===1?'record':'records'}</span></div>${items.map(t=>{const effect=transactionEffect(t),sign=effect==='income'||t.kind==='withdraw'?'+':effect==='expense'?'−':'−';return `<article class="history-entry"><span class="history-entry-icon ${effect}">${iconFor(t)}</span><div class="history-entry-copy"><strong>${escapeHtml(titleFor(t))}</strong><small>${escapeHtml(subtitleFor(t))}</small><time>${recordedTime(t)}</time></div><strong class="history-entry-amount ${effect==='income'||t.kind==='withdraw'?'positive':''}">${sign}${money(t.amount,true)}</strong></article>`;}).join('')}</section>`).join('')||'<div class="legend-empty">No transactions were recorded in this period.</div>';
 }
-function exportDetailedHistoryCsv(){const r=historyRange();if(!r.valid){showToast('Choose a valid custom date range.');return;}const rows=historyTransactions().map(t=>[t.date||'',recordedTime(t),t.kind,titleFor(t),t.category||'',t.source||'',t.amount,t.destinationName||t.goalName||'',t.note||'']);const csv=[['Date','Recorded time','Type','Description','Category','Source','Amount','Destination','Note'],...rows].map(row=>row.map(csvCell).join(',')).join('\r\n');exportFile(`el-fuego-detailed-history-${r.start||'all'}-to-${r.end||localDate()}.csv`,`\uFEFF${csv}`,'text/csv;charset=utf-8');showToast('Detailed history CSV downloaded.');}
-function exportDetailedHistoryPdf(){const r=historyRange();if(!r.valid){showToast('Choose a valid custom date range.');return;}const list=historyTransactions();const rows=list.map(t=>`<tr><td>${escapeHtml(t.date||'')}</td><td>${escapeHtml(recordedTime(t))}</td><td>${escapeHtml(t.kind)}</td><td>${escapeHtml(titleFor(t))}</td><td>${escapeHtml(t.category||t.source||'')}</td><td>${escapeHtml(money(t.amount))}</td></tr>`).join('');const win=window.open('','_blank');if(!win){showToast('Allow pop-ups to print the PDF report.');return;}win.document.write(`<!doctype html><html><head><title>EL_FUEGO Detailed History</title><style>body{font:12px Arial,sans-serif;color:#18241c;padding:28px}h1{font-size:22px;margin:0 0 5px}p{color:#66736a;margin:0 0 20px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #dfe6df;font-size:10px}th{background:#edf3ee}td:last-child{text-align:right;white-space:nowrap}@media print{body{padding:0}}</style></head><body><h1>EL_FUEGO Wealth Tracker</h1><p>Detailed transaction history · ${escapeHtml(r.start||'All time')} to ${escapeHtml(r.end||localDate())} · ${list.length} records</p><table><thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Description</th><th>Category / source</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);win.document.close();}
+function exportDetailedHistoryCsv(){const r=historyRange();if(!r.valid){showToast('Choose a valid custom date range.');return;}const rows=historyTransactions().map(t=>[t.date||'',recordedTime(t),t.kind,titleFor(t),t.category||'',t.subcategory||'',t.source||'',t.amount,t.fundedPart||'',t.destinationName||t.goalName||'',t.isStockUp?'Yes':'No',t.note||'']);const csv=[['Date','Recorded time','Type','Description','Category','Subcategory','Source','Amount','Funded part','Destination','Bulk purchase','Note'],...rows].map(row=>row.map(csvCell).join(',')).join('\r\n');exportFile(`el-fuego-detailed-history-${r.start||'all'}-to-${r.end||localDate()}.csv`,`\uFEFF${csv}`,'text/csv;charset=utf-8');showToast('Detailed history CSV downloaded.');}
+function exportDetailedHistoryPdf(){const r=historyRange();if(!r.valid){showToast('Choose a valid custom date range.');return;}const list=historyTransactions();const rows=list.map(t=>`<tr><td>${escapeHtml(t.date||'')}</td><td>${escapeHtml(recordedTime(t))}</td><td>${escapeHtml(t.kind)}</td><td>${escapeHtml(titleFor(t))}</td><td>${escapeHtml([t.category,t.subcategory,t.source].filter(Boolean).join(' / '))}</td><td>${escapeHtml(money(t.amount))}</td><td>${escapeHtml(t.destinationName||t.goalName||'')}</td><td>${escapeHtml(t.note||'')}</td></tr>`).join('');const win=window.open('','_blank');if(!win){showToast('Allow pop-ups to print the PDF report.');return;}win.document.write(`<!doctype html><html><head><title>EL_FUEGO Detailed History</title><style>body{font:12px Arial,sans-serif;color:#18241c;padding:28px}h1{font-size:22px;margin:0 0 5px}p{color:#66736a;margin:0 0 20px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #dfe6df;font-size:10px}th{background:#edf3ee}td:last-child{text-align:right;white-space:nowrap}@media print{body{padding:0}}</style></head><body><h1>EL_FUEGO Wealth Tracker</h1><p>Detailed transaction history · ${escapeHtml(r.start||'All time')} to ${escapeHtml(r.end||localDate())} · ${list.length} records</p><table><thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Description</th><th>Category / source</th><th>Amount</th><th>Destination</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);win.document.close();}
 
 async function resetData(){if(!await appConfirm('This will permanently delete all finance records on this device. Export a backup first if you need one. Continue?','Reset workspace'))return;if(!await appConfirm('Final confirmation: delete all transactions, savings and goals?','Final confirmation'))return;state=freshState();await persist();render();setView('home');showToast('Workspace reset.');}
 
@@ -706,13 +703,6 @@ function initScrollReveals(){
   nodes.forEach(node=>observer.observe(node));
 }
 
-function initScrollReveals(){
-  const nodes=$$('#view-home .balance-card,#view-home .month-card,#view-home .quick-action,#view-home .transactions-panel,#view-home .spending-panel,#view-home .goals-preview-panel');
-  nodes.forEach((node,i)=>{node.classList.add('scroll-reveal');node.style.setProperty('--reveal-delay',`${Math.min(i%5,4)*65}ms`);});
-  if(!('IntersectionObserver' in window)){nodes.forEach(n=>n.classList.add('revealed'));return;}
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
-  nodes.forEach(node=>observer.observe(node));
-}
 
 (async()=>{
   state=await loadState();

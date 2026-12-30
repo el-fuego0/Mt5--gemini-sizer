@@ -1,3 +1,9 @@
+## V10.1 — alignment and interaction correction
+- Restored the original V9 responsive content offsets; removed the late CSS rule that pushed mobile content 250px to the right.
+- Added the missing home balance privacy toggle element to match its existing event handler.
+- Removed duplicate helper and animation initialiser declarations and duplicate history render call.
+- History now labels legacy entries without timestamps honestly instead of inventing 12:00 PM; expanded CSV/PDF detail fields.
+
 # Changelog
 
 ## 2.0.0 — Design-first fintech redesign
