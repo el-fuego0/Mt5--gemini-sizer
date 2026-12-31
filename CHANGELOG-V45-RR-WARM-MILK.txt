@@ -1,0 +1,23 @@
+EF LOTS CALCULATOR — V45
+
+1. RR / TAKE PROFIT
+- Replaced manual TP entry with a calculated TP price driven by one selected RR target.
+- RR badge is the interaction point. Presets: 1:1, 1:1.5, 1:2, 1:2.5, 1:3, 1:4; custom values from 0.1 to 100.
+- Selected RR persists in calculator session. Entry or SL changes recalculate TP while preserving selected RR.
+- TP price snaps to the selected instrument's tick size; telemetry reflects the resulting ratio after tick snapping.
+- Clear RR removes target and calculated TP. Reset calculator inputs also clears RR.
+
+2. STOP DISTANCE / RISK
+- Added Entry-to-SL distance with price distance and ticks when tick size is available.
+- Added stop distance to copied calculation details and new history records.
+- Shortened broker-volume risk warning to show estimated loss versus target risk.
+
+3. VISUAL SYSTEM
+- Added warm milk, ivory, warm-border, graphite and forest-green palette for light theme.
+- Warm-milk light is the V45 first-launch default; dark mode remains available and the V45 theme choice is remembered.
+- Replaced the black-and-gold header/app icon treatment with a clean EF monogram and matching PWA icons.
+- Kept surfaces plain and restrained; no decorative background artwork.
+
+4. INTEGRITY
+- Worker price-feed and calendar code left unchanged.
+- Service-worker cache version advanced to ef-lots-calculator-v45.

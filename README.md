@@ -1,120 +1,148 @@
-# EL_FUEGO Wealth Tracker — Refinement v10
+# EL_FUEGO MT5 Position Sizer (v41)
 
-A mobile-first, local-first personal finance and capital-goals PWA designed around Nigerian day-to-day finances. The redesign adds a premium forest-dark flagship theme and a warm light theme while retaining the existing finance model and browser storage.
+Mobile-first installable MT5 position-sizing calculator.
 
-## Run / deploy
+## v41 reliability and workflow refinement
+- Broker specifications now have a dedicated management subpage, separated from general Settings.
+- The instrument being edited in Broker Specifications is independent of the active calculator instrument; editing a contract no longer changes the live calculator selection.
+- Saving a specification immediately persists it, refreshes the saved-contract list and updates the calculator status when the saved symbol is active. Failed local-storage writes roll back the in-memory change.
+- Saved specifications are explicitly labelled **Saved · Unverified** until the user confirms the values against the broker's MT5 contract specification. An explicit confirmation checkbox records that user attestation; this is not a live MT5 terminal connection.
+- Clearing specification fields now clears the editor fields. Saved contract records are searchable and compactly expandable, so larger libraries remain manageable.
+- Risk Check no longer requires an intended-risk target. Without one, it reports the estimated actual stop-loss risk and account-balance percentage without a comparison; entering a target enables comparison.
+- Navigation order is Calculator → Calendar → History. The History tab label remains exactly “History”; records are searchable and displayed in batches of ten.
+- Account balance displays the account currency beside the amount. Risk-mode dropdown receives a fixed, centred control width to prevent clipped labels.
+- Searchable select dialogs no longer focus their search field automatically; the user taps the search field to open the keyboard.
+- Service-worker cache and registration advance to v41. Existing calculator formula, local-storage key, Biquote Worker and calendar Worker contracts are preserved.
 
-This is a static web application. This package is deliberately flat: all HTML, CSS, JavaScript, manifest, service worker and icon files sit together in this one folder. Select all files inside this folder and upload them directly to the root of your GitHub repository or static-host project. There is no assets subfolder to upload separately. It is not a Cloudflare Worker script by itself. For an existing `workers.dev` application, first check whether it is serving static assets or whether the Worker has a separate asset binding/build configuration.
+## v40 final refinement
 
-Use HTTPS for service-worker and installable PWA support. Google Fonts (Manrope) are optional; system fallbacks are included.
-
-## Design update
-
-- Premium dark forest theme by default, with a persistent Light/Dark switch.
-- Three-tier surface hierarchy, restrained borders, warm light surfaces and semantic income/expense/goal colours.
-- Manrope typography with tabular numerals for financial values.
-- Inline dimensional SVG icon family; no Unicode icon glyphs in the redesigned navigation and quick-log controls.
-- Mobile-first shell with sticky blurred header, five destinations and a central quick-entry action.
-- Native-feeling bottom sheet on mobile, centered sheet on wider screens, backdrop blur and reduced-motion support.
-- Quick-log shortcuts for Transport, Food, Airtime & Data and Other. Food still supports separate Eat outside and Cooked at home entries.
-- Overview allocation bar, activity timeline, goals, reports/insights, settings and zero-value states.
-
-## Included workflows
-
-- Available balance, monthly cash flow, recent activity and category spending breakdown.
-- Income: salary, overtime (hours × configured hourly rate), allowances, realized prop-firm payouts and other income.
-- Expenses: transport (work, market and other outings), food (Eat outside / Cooked at home / Bought food & groceries), airtime & data, household & groceries, personal care, bills and miscellaneous. Bulk/monthly stock-ups can be marked separately. Existing Health and Medication & pharmacy records are consolidated under Personal care.
-- Savings buckets and goal funding are transfers, not expenses.
-- Goal purchases reduce funded goal money first; only an unfunded remainder reduces available balance. The purchase is counted once in actual spending.
-- Searchable activity, period-based reports, JSON backup/restore and CSV export.
-- IndexedDB persistence with localStorage fallback; records remain on the current device/browser profile.
-
-## Starting defaults
-
-- Base salary: ₦275,000 per month (prefilled, not automatically booked as income).
-- Weekday overtime rate: ₦1,200/hour.
-- Initial goals: relocation ₦400,000; laptop ₦150,000; solar setup ₦450,000 (optional); household & personal ₦100,000.
-- Currency can be changed in Settings.
-
-Salary and prop-firm payout shortcuts are conveniences only: record income after it has actually been received.
-
-## Data and backups
-
-The existing `ELFuegoWealthDB` IndexedDB database and `elfuego_wealth_v1` localStorage fallback are retained. The theme preference is stored separately under `elfuego_wealth_theme`; it does not change the finance workspace schema. Export a JSON backup regularly, especially before clearing browser data or moving devices. Importing a backup replaces the current local workspace.
-
-## Accounting behaviour
-
-Available balance is opening balance plus income, less direct purchases and savings/goal funding, plus withdrawals, and less only the unfunded portion of a goal purchase. Goal/savings balances are tracked separately. Funding a goal is not spending. A purchase made with already-funded goal money is recorded as an expense without deducting that funded portion from available cash a second time.
-
-## Compatibility note
-
-The redesign preserves all pre-existing HTML IDs and `data-*` attributes used by the application. The finance calculations, transaction model, IndexedDB object store, storage key and backup structure remain unchanged. Visual hooks were added for the theme switch, allocation meter and category quick-log shortcuts.
+- Updated the documented application version to v40.
+- Refined the primary instrument selector with a subtle breathing highlight, slightly stronger emphasis and protected chevron spacing; secondary instrument tiles remain balanced and equal-sized.
+- Excludes the currently selected instrument from secondary quick picks to prevent duplication.
+- Improves target-risk amount presentation so the full monetary value and account currency remain legible on narrow screens.
+- Adds clearer focus highlighting to editable input controls.
+- Adds a persisted economic-calendar time-zone preference, defaulting to West Africa Time (Africa/Lagos), with selectable UTC, UK, US, European, Gulf, Asian and Australian time zones. Event times, date grouping and weekly calendar boundaries follow the selected zone.
+- Existing sizing calculations, Biquote and calendar Workers, broker specification logic, history and PWA behaviour are retained.
 
 
-## Refinement pass v3.0
+## v26 changes
+- Refined EF app identity and installed-app icons.
+- More distinctive typography and improved contrast.
+- Dedicated Bid (red) / Ask (green) quote cards.
+- Biquote indicative quotes auto-refresh every 15 seconds while the app is visible and Market mode is selected; manual refresh remains available.
+- Manual entry overrides are respected until the user taps Refresh or changes back to Market mode.
+- Adds a Forex-focused economic calendar tab using a separate ShowMyTrades-powered Cloudflare Worker.
+- Calendar filters cover only the calculator's currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD and CAD.
+- Calendar supports Today / 7 Days, impact filters, WAT display, manual refresh and 15-minute refresh while visible.
+- Existing calculator sizing logic, broker specifications, Biquote Worker URL and Biquote endpoints are preserved.
 
-- Header now displays the EL_FUEGO wordmark text only; no logo artwork and no extra Wealth/Tracker label. The top-right E opens the settings menu.
-- Removed the separate Settings destination from the bottom dock and sidebar; settings remain accessible from the E menu.
-- Improved Manrope typography hierarchy, font weights, tracking and tabular financial numerals.
-- Corrected the central add button using an absolute-centred SVG glyph and balanced mobile dock spacing.
-- Replaced browser prompt/confirm/alert dialogs with app-owned modal sheets.
-- Replaced native select dropdowns with app-owned option menus while retaining the original select elements, names, IDs and change events for compatibility.
-- Other income now supports a custom source description, stored as `sourceDetail` on the transaction without changing the existing workspace schema.
-- Food entry supports separate amounts for Eat outside, Cooked at home and Bought food / groceries in one submission. Each positive amount is saved as a separate Food transaction on the same date, and the combined amount is checked against the available/funded balance. Existing single-subcategory food records remain compatible.
-- Service worker cache version advanced and app-shell requests now prefer the network, falling back to cached files offline.
+## Separate services
 
-## Daily push reminder deployment note
+### Existing Biquote Worker (unchanged)
+`https://el-fuego-market-prices.emmanuelchisom2606.workers.dev`
 
-Reliable notifications when the PWA is closed require a Cloudflare Worker endpoint, a scheduled Cron Trigger, Web Push VAPID keys and persistent push-subscription storage. This is not a separate paid API, but it is backend configuration and cannot be made reliable by front-end JavaScript alone. This refinement package does not silently enable scheduled push; it must be configured against the exact Cloudflare Workers/Pages deployment before activation.
+The calculator continues to use `/api/price` and `/api/search` on that existing Worker. This project does not replace or modify that Worker.
 
-### Simplified money flow (v4)
-Record income as one amount received, then record everyday expenses as they happen. The app does not ask whether money came from a current account or savings, or which pool paid for an expense. Use **Move money** to allocate part of your available balance to a savings bucket or a named goal/project. Those allocations are transfers, not expenses; daily purchases remain expenses. The available balance is calculated from recorded income, expenses and allocations. Food can still be entered as multiple same-day amounts (eat outside, cooked at home, and bought food/groceries).
-When creating a project, choose whether it is a main project or a minor project. This is only a grouping/priority label; both receive contributions through the same simple allocation flow.
+### New economic calendar Worker
+Deploy `el-fuego-economic-calendar-worker.js` as a separate Cloudflare Worker named `el-fuego-economic-calendar` (a matching `wrangler-calendar.jsonc` is included).
 
+It exposes:
+- `/` health check
+- `/api/calendar?currencies=USD,EUR,GBP,JPY,CHF,AUD,NZD,CAD&impact=high,medium,low,holiday&days=7`
 
-## Refinement pass v5
-Insights now supports this week, last week, this month, last month, year-to-date, all recorded time and a custom date range. The detailed expense report shows each category's total, share and transaction count. Expand a category to review individual purchases, dates, notes and amounts. The report can be exported as a CSV for spreadsheet analysis. Allocations to savings and projects remain transfers and are not included in expense totals.
+It fetches the free ShowMyTrades economic calendar API, validates/normalizes events, applies a short edge cache and CORS. No API key is required. The upstream provider caches its calendar for 15 minutes; refreshes do not guarantee newer source data every time.
 
-The mobile navigation is a fixed five-column layout to keep the add button centred regardless of the active view. Settings are opened from a dedicated gear control. Transaction and confirmation dialogs are centrally aligned on mobile.
+After deploying the calendar Worker, copy its actual `workers.dev` URL and replace the placeholder in `index.html`:
 
+`const CALENDAR_WORKER = 'https://REPLACE-WITH-YOUR-ECONOMIC-CALENDAR-WORKER.workers.dev';`
 
-## Refinement v6 additions
-- Monthly soft spending limits per expense category. Exceeding a limit shows a pulsing warning but never blocks a transaction.
-- Goal projects can be renamed, repriced, reclassified, and deleted when no funds remain. Funded projects must be withdrawn/reallocated before deletion to protect balances.
-- Full JSON backup reminder appears when the app is opened and a backup is due; dismissed reminders snooze for seven days. The reminder cannot run while the app is closed. Exported backups should be copied off-device (cloud drive/email/another device).
-- Savings buckets are manual allocations; weekly/monthly labels do not trigger automatic transfers.
-- New settings are included in JSON backups and preserve compatibility with existing workspace data.
+Do not change `BIQUOTE_WORKER`.
 
+## Important
+- Biquote prices are indicative, not guaranteed broker execution prices. Broker specifications remain the sizing authority.
+- Calendar data is informational and may be incomplete or revised. It is not a trading signal.
+- ShowMyTrades permits use in an app/website subject to its published terms; do not resell its calendar as a standalone public calendar API. Attribution is included in the calendar UI.
+- The app uses WAT (Africa/Lagos) for calendar display.
 
-## Refinement v7
-- Insights now has in-app Overview, Expenses, Income, and Savings reports sharing the same week/month/year/custom date filter.
-- Income entries have explicit types including Salary, Overtime, Allowance, Professional fee, Tips / gifts, Prop-firm payout, and Other income, plus an optional description.
-- Income and savings reports can be viewed before optionally exporting CSV.
-- Savings reporting shows allocations, withdrawals, goal-funded purchases, and current held balances.
-
-
-## Refinement v8 notes
-
-- Insights has consistent responsive metric cards and detailed expandable expense categories. Each category includes a cumulative item/purpose roll-up and individual transaction history for the selected period.
-- Household purchase descriptions (for example fuel, detergent or tyres) are included in expense analytics. For best item-level reporting, enter a clear description for each purchase record.
-- Transport can be classified as work commute, market transport, other outings or other transport.
-- Food entry remains cumulative: enter one or more of Eat outside, Cooked at home and Bought food/groceries in the same form; the app records each amount separately for reporting.
-- Bulk/monthly stock-up is a flag on an expense, not a separate category. Use it for salary-day foodstuff, groceries and household supplies.
-- Funds can be withdrawn from both savings buckets and capital goals. The withdrawal is a transfer back to available balance, not an expense.
-- Separate Health and Medication & pharmacy categories are removed; their existing transactions and spending limits are merged into Personal care during state normalisation.
-
-## Refinement v9 additions
-
-- Expense descriptions are remembered by category and suggested as you type, including partial word matches (for example `BA` → `Barbing`, `Grass` → `Cut grass`) and small spelling differences. Historical transaction text is not rewritten.
-- Savings goals are grouped into Major Projects and Minor Projects. Each goal can store a manual/daily/weekly/monthly contribution preference. This preference does not schedule or debit money automatically.
-- Editing a goal target does not move funds or rewrite prior contributions.
-- Full JSON backup includes transactions, savings buckets, goals, target/cadence preferences, reusable descriptions, categories, limits, profile and settings. On Android, Share to Drive uses the system share sheet when supported; otherwise download the JSON and upload it to Drive. To restore on another phone, download the JSON from Drive and use Import JSON.
-- The PWA manifest now declares 192×192 and 512×512 PNG icons for installability. The service-worker cache version is v9.
+## Deployment
+1. Deploy the new calendar Worker separately.
+2. Set its actual URL in `CALENDAR_WORKER` in `index.html`.
+3. Upload the calculator project files to the existing Position Sizer deployment.
+4. Refresh/reopen the installed PWA to receive the v26 app shell.
 
 
-## Refinement v10 — recovery, privacy and detailed history
-- Backup restore now previews the file and record counts, supports older compatible JSON backups, downloads a recovery copy of the current workspace before replacement, and verifies the saved result. IndexedDB and localStorage are mirrored where available, with the freshest copy used at startup.
-- Home balance visibility toggle masks the dashboard's financial figures and remembers the preference on the device.
-- Settings includes Detailed history with all-time, today, this-week, this-month and custom date filters; entries show their recorded time where available and export to CSV or print-to-PDF. Older entries without a timestamp are labelled with a noon fallback time.
-- Refined responsive dashboard bento layout, frosted spring dropdown, staggered scroll reveals, and restrained button/navigation micro-interactions.
-- Service-worker cache advanced to v11 so installed PWAs can receive the updated shell.
+## File notes
+- `index.html` contains the active v26 interface and application logic.
+- `app.js` is retained for compatibility/history but is an older standalone file and is not loaded by the current `index.html`. Do not treat it as the active application logic.
+- `style.css` is retained from the earlier project; current v26 styling is embedded in `index.html`.
+- `select-ui.js` is loaded by `index.html`.
+
+
+## V26 UX updates
+- Exact mathematical lot requirement is shown separately from the rounded-up MT5 volume.
+- Estimated loss is calculated from the rounded-up executable volume.
+- High-impact calendar events have a prominent red treatment and clearer currency chips.
+- Light/dark themes are available and remembered locally.
+- Account balance, currency, risk mode and risk value are saved locally for the next session.
+- Risk alert threshold is available under the discreet Advanced risk alert disclosure.
+
+The sizing engine, Biquote Worker URL, economic-calendar Worker URL and broker specification model are retained from the supplied project.
+
+
+## EL_FUEGO redesign (v28)
+- Premium obsidian / champagne-gold UI with the supplied EF mark used for the app icon.
+- Three primary navigation destinations: Calculator, History and Calendar; broker specifications are managed from Settings.
+- Position Size and Risk Check are two modes within Calculator. Risk Check independently estimates actual stop-loss risk using saved broker specifications and the existing currency-conversion helper.
+- Calendar entries distinguish Upcoming, Live Now, Awaiting Actual, Result Received and Updated states. An optional INFO panel provides concise event context and conditional higher/lower/in-line scenarios.
+- Existing Biquote Worker, calendar Worker, sizing calculation engine, local storage key, broker-spec model, history and PWA offline shell are retained.
+
+Risk Check requires saved and valid broker specifications for the exact instrument. It does not infer missing tick values. The result excludes execution slippage, spread, commissions, swaps and gaps.
+
+## Validation and operating notes
+- `CHANGELOG-V28-REDESIGN.txt` lists the redesign, preserved integrations and validation performed.
+- The calendar Worker and upstream provider may cache the source calendar. A user refresh does not guarantee that an upstream event's actual value has been published yet. The interface therefore keeps elapsed releases in `Awaiting Actual` until a meaningful actual value is present.
+- Risk Check uses only saved broker specifications for the exact instrument; inferred calculator defaults are not treated as broker verification.
+
+
+## v30 correction build
+
+This build applies the black/obsidian and champagne-gold visual correction, visible History navigation icon, compact account input sizing, static Settings specification editor with explicit instrument selection, Settings back navigation, and compact calendar currency/impact filters. Calendar rows use impact-coloured folder icons and country flags; past-week range selection was removed. The existing Biquote and economic-calendar Worker integrations and `mt5ps_v1` local storage contract are retained.
+
+
+## v34 structural refinement
+- Calculator result card moved below instrument, account/risk and trade inputs to follow the supplied structural reference.
+- Added quick instrument shortcuts while retaining the existing searchable instrument catalogue.
+- Market price remains the default; manually editing Entry pauses quote overwrites and marks the price as manual. The refresh control restores the live market reference. An ON/OFF Settings preference controls automatic entry updates, while one-time manual refresh remains available.
+- Broker calculations require saved specifications for the selected instrument; missing specifications are surfaced in the result area rather than silently using generic defaults.
+- Risk Check supports built-in and saved custom instruments through the shared instrument picker and reports actual monetary risk and account-risk percentage.
+- Calendar rows now use compact day headings, folder-coded impact, a right-aligned actual value and per-event expansion for Actual / Forecast / Previous. Currency flags remain in the currency filter only.
+- Past-week selection is enabled within the retained 30-day calendar window. Calendar data is cached locally and refreshed in the background so the last available data remains visible during refresh or transient failure.
+- The existing Biquote Worker, economic-calendar Worker, broker-specification field model, calculation formula, local storage key (`mt5ps_v1`) and PWA shell are retained. The service-worker cache version is v34.
+- No Worker was changed or deployed. Browser end-to-end testing remains a separate required device check.
+
+
+## v37 Instrument Catalogue
+
+See `CHANGELOG-V37-CATEGORIZED-INSTRUMENTS.txt` for the categorized picker, compact quick-access instruments, online search retention, and keyboard-focus behavior.
+
+## v38 Specification Review
+
+See `CHANGELOG-V38-SPEC-REVIEW.txt` for the complete change list. The built-in catalogue is intentionally limited to 14 currency pairs, XAUUSD/XAGUSD, BTCUSD/ETHUSD, and US30/NAS100/US500. The calculator home displays five compact quick picks; the full approved catalogue remains in the categorized picker. Generic broker specifications remain unverified estimates unless confirmed by an actual broker integration.
+
+## v39 Final UX Refinement
+
+See `CHANGELOG-V39-FINAL-UX.txt` for the final focused UI refinement. The instrument row now adapts to actual usage, without hard-coded BTCUSD injection; one-time symbols are not persisted as saved instruments; new symbols can be explicitly saved under a selected category; saved custom instruments are grouped by category; and Target Risk displays the monetary amount first with the equivalent percentage beneath it. The service-worker cache is v39. Existing price and calendar Workers remain unchanged.
+
+
+## V44 consolidated update
+See `CHANGELOG-V44-CATEGORY-LOTS-UX.txt` for the v44 changes and validation scope. The first-launch instrument sequence is XAUUSD, EURUSD, GBPUSD, BTCUSD and NAS100; existing usage and recent-instrument arrangements are preserved. Catalogue and manually entered pairs can be saved into one of the existing categories, with category aliases normalized to prevent duplicate category groupings. The calculated MT5 volume is rounded upward to the broker's actual volume step and displayed as the primary result, with the unrounded mathematical requirement shown smaller beside it. The service-worker cache is v44.
+
+## V45 — RR target workflow and warm-milk visual system
+
+- Take Profit is now calculated from a single editable target RR. Tap the RR control to choose a preset or enter a custom multiple; the TP price recalculates when Entry or Stop Loss changes.
+- The selected RR is remembered with the calculator session. Clearing RR removes the calculated TP target; Reset calculator inputs clears the remembered RR.
+- TP price is snapped to the instrument's configured tick size. The RR telemetry reports the resulting executable price ratio after tick rounding.
+- Added Entry-to-Stop-Loss distance, shown as price distance and broker ticks where tick size is available; included in copied calculations and new history records.
+- Broker-volume warning is shortened to show estimated loss versus target risk.
+- Introduced a restrained warm-milk / forest-green light palette, warm borders and a clean EF monogram treatment. V45 uses the warm-milk light palette on first launch; the theme toggle can switch to dark and saves the V45 preference.
+- Service-worker cache version advanced to V45. Price-feed and economic-calendar worker code was not changed.
