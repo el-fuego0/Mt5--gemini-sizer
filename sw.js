@@ -1,11 +1,11 @@
-const CACHE = 'ef-lots-calculator-v46';
+const CACHE = 'ef-lots-calculator-v44-rr1';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
-  '/el-fuego-mark-milk.png',
+  '/el-fuego-mark-white.png',
   '/select-ui.js'
 ];
 

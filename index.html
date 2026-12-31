@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<meta content="#F6F3EB" name="theme-color"/>
+<meta content="#09090B" name="theme-color"/>
 <title>EF Lots Calculator · EL_FUEGO</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -12,7 +12,7 @@
 <link href="manifest.json" rel="manifest"/>
 <link href="icon-192.png" rel="icon" type="image/png"/>
 <link href="icon-192.png" rel="apple-touch-icon"/>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt5ps_theme_v45")||"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt5ps_theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <style>
 :root{
   color-scheme:dark;
@@ -1498,6 +1498,15 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(min-width:900px){.wrap{max-width:1180px!important}.app-footer{width:min(100%,1180px)}.broker-specs-view{max-width:900px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.settings-enter,.broker-info-backdrop.open,.broker-info-dialog{animation:none!important}.broker-info-trigger{transition:none}}
 
+
+/* V44 focused RR control: keep the original V44 theme and layout. */
+#positionSizeContent .b-rr{cursor:pointer;user-select:none;border-left:1px solid var(--line);min-height:32px;display:flex;align-items:center;justify-content:center;font-weight:750;white-space:nowrap;}
+#positionSizeContent .b-rr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px;}
+.rr-target-dialog .rr-target-label{display:block;margin:14px 0 6px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.rr-target-input-wrap{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-2);padding:0 12px;min-height:48px}
+.rr-target-input-wrap span{font-size:14px;font-weight:800;color:var(--accent)}.rr-target-input-wrap input{width:100%;height:46px;border:0;background:transparent;color:var(--txt);font:700 18px var(--mono);outline:none}
+.rr-target-presets{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.rr-target-presets button{border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);color:var(--txt);padding:7px 10px;font-size:11px;font-weight:700}.rr-target-presets button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
 </style>
 
 <style id="v37-instrument-catalogue">
@@ -1731,125 +1740,15 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(min-width:900px){.app-footer{max-width:100%!important}}
 </style>
 <style id="v43-dialog-style">#appDialogBackdrop{z-index:9000}#appDialogMessage{white-space:pre-line}.app-dialog-actions{display:flex;gap:8px;margin-top:18px}.app-dialog-actions button{flex:1;min-height:40px}.app-dialog-actions #appDialogCancel{display:none}.app-dialog .broker-info-done{margin-top:0}.app-dialog .broker-info-done.btn-danger-ghost{background:#3b1717;border-color:#9b4141;color:#ffdede}</style>
-
-<style id="v45-warm-milk-rr-design">
-:root[data-theme="light"]{color-scheme:light;--bg:#F6F3EB;--surface:#FFFEFA;--surface-2:#F2EFE6;--surface-3:#EAE5D9;--line:#DDD5C5;--line-strong:#CFC3AE;--muted:#68756E;--txt:#252D29;--green:#1F624C;--green-dim:#E1EEE6;--red:#B53D4B;--red-dim:#F7E8E8;--amber:#98631A;--ef-accent:#1F624C;--ef-accent-soft:#E1EEE6;--ef-control:#FFFEFA;--ef-control-border:#D8CFBE;--ef-text:#252D29;--ef-muted:#68756E;--ef-overlay:#FFFEFA}
-:root[data-theme="light"] body{background:#F6F3EB!important;color:#252D29!important}
-:root[data-theme="light"] .status-pill{background:#FFFEFA!important;border-color:#DDD5C5!important;color:#68756E!important}
-:root[data-theme="light"] .status-dot{box-shadow:0 0 0 3px #1F624C18!important}
-:root[data-theme="light"] .brand-icon{background:#FFFEFA!important;border:1px solid #D8CFBE!important;border-radius:11px!important;object-fit:contain!important;padding:4px!important;box-shadow:0 2px 8px rgba(47,55,47,.06)!important;filter:none!important;animation:none!important}
-:root[data-theme="light"] .brand-tagline{color:#1F624C!important}
-:root[data-theme="light"] .panel,:root[data-theme="light"] #positionSizeContent .panel{background:#FFFEFA!important;border:1px solid #DDD5C5!important;box-shadow:0 2px 10px rgba(48,43,32,.035)!important}
-:root[data-theme="light"] #positionSizeContent .b-input-combo,:root[data-theme="light"] #positionSizeContent .b-symbol-select,:root[data-theme="light"] #positionSizeContent .b-quick button{background:#FFFEFA!important;border-color:#D8CFBE!important;color:#252D29!important;box-shadow:none!important}
-:root[data-theme="light"] #positionSizeContent .b-input-combo input,:root[data-theme="light"] #positionSizeContent .b-input-combo select{color:#252D29!important}
-:root[data-theme="light"] #positionSizeContent .b-input-combo:focus-within,:root[data-theme="light"] #positionSizeContent .b-symbol-select:focus-visible{border-color:#1F624C!important;box-shadow:0 0 0 2px #1F624C18!important}
-:root[data-theme="light"] #positionSizeContent .b-quick button.active,:root[data-theme="light"] .tab.active,:root[data-theme="light"] .seg-btn.active,:root[data-theme="light"] .calc-mode-btn.active{background:#E1EEE6!important;border-color:#9DBEAA!important;color:#1F624C!important}
-:root[data-theme="light"] #positionSizeContent .b-rr{min-height:30px;margin:4px 5px 4px 0;padding:0 11px!important;border:1px solid #A9C7B5!important;border-radius:8px!important;background:#E6F0E9!important;color:#1F624C!important;font:800 10px var(--sans)!important;letter-spacing:.25px;white-space:nowrap;cursor:pointer}
-:root[data-theme="light"] #positionSizeContent .b-rr:active{transform:scale(.97)}
-:root[data-theme="light"] #positionSizeContent .b-rr.invalid{background:#F7E8E8!important;border-color:#E2B8BC!important;color:#B53D4B!important}
-:root[data-theme="light"] .hero-card{background:#EAF2EC!important;border:1px solid #C4D8C9!important;box-shadow:0 3px 12px rgba(39,83,58,.045)!important;color:#252D29!important}
-:root[data-theme="light"] .hero-card .hero-lots{color:#1F624C!important}
-:root[data-theme="light"] .hero-card .tele-val{color:#252D29!important}
-:root[data-theme="light"] .hero-card .tele-label,:root[data-theme="light"] .hero-card .hero-kicker{color:#68756E!important}
-:root[data-theme="light"] .mt5-volume-recommendation{background:#F7E8E8!important;border:1px solid #E4BFC1!important;border-radius:9px!important}
-:root[data-theme="light"] .mt5-volume-label,:root[data-theme="light"] .mt5-volume-note{color:#9F3440!important}
-:root[data-theme="light"] .primary-cta{background:#1F624C!important;border:1px solid #1F624C!important;color:#FFFFFF!important;box-shadow:0 3px 8px rgba(31,98,76,.12)!important}
-:root[data-theme="light"] .btn-ghost,:root[data-theme="light"] .icon-btn,:root[data-theme="light"] .settings-back{background:#FFFEFA!important;border-color:#D8CFBE!important;color:#46534B!important}
-:root[data-theme="light"] .instrument-stage,:root[data-theme="light"] .market-strip,:root[data-theme="light"] .quote-chip,:root[data-theme="light"] .instrument-option,:root[data-theme="light"] .bq-result{background:#F2EFE6!important;border-color:#DDD5C5!important;color:#252D29!important}
-:root[data-theme="light"] .instrument-option.selected,:root[data-theme="light"] .picker-category-tabs button.active{background:#E1EEE6!important;border-color:#A9C7B5!important;color:#1F624C!important}
-:root[data-theme="light"] .modal-sheet,:root[data-theme="light"] .cal-detail-sheet,:root[data-theme="light"] .broker-info-dialog,:root[data-theme="light"] #specsDrawer{background:#FFFEFA!important;border:1px solid #D8CFBE!important;color:#252D29!important;box-shadow:0 18px 48px rgba(40,43,34,.16)!important}
-:root[data-theme="light"] .modal-sheet input,:root[data-theme="light"] .modal-sheet select,:root[data-theme="light"] .cal-detail-sheet input,:root[data-theme="light"] .cal-detail-sheet select,:root[data-theme="light"] .broker-info-dialog input{background:#F2EFE6!important;border-color:#D8CFBE!important;color:#252D29!important}
-:root[data-theme="light"] .broker-info-icon{border-color:#1F624C!important;color:#1F624C!important}
-:root[data-theme="light"] .broker-info-done{background:#1F624C!important;border-color:#1F624C!important;color:#FFFFFF!important}
-:root[data-theme="light"] .broker-info-trigger{border-color:#A9C7B5!important;background:#E1EEE6!important;color:#1F624C!important}
-:root[data-theme="light"] .app-footer{background:rgba(246,243,235,.96)!important;border-top-color:#DDD5C5!important;color:#68756E!important}
-:root[data-theme="dark"] .brand-icon{background:#17372D!important;border:1px solid #416B59!important;border-radius:11px!important;padding:4px!important;filter:brightness(0) invert(1)!important;animation:none!important}
-.b-rr{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;font:800 10px var(--sans);cursor:pointer;touch-action:manipulation}
-:root[data-theme="dark"] .b-rr{min-height:30px;margin:4px 5px 4px 0;padding:0 11px!important;border:1px solid #416B59!important;border-radius:8px!important;background:#17372D!important;color:#C5E4D2!important;white-space:nowrap}
-:root[data-theme="dark"] .rr-editor-dialog{background:#151A17!important;color:#F1F4F0!important;border-color:#416B59!important}
-:root[data-theme="dark"] .rr-editor-dialog .rr-editor-copy,:root[data-theme="dark"] .rr-input-label,:root[data-theme="dark"] .rr-preset-label{color:#A9B9AF!important}
-:root[data-theme="dark"] .rr-input-wrap{background:#1D2822!important;border-color:#416B59!important;color:#C5E4D2!important}
-:root[data-theme="dark"] .rr-input-wrap input{color:#F1F4F0!important}
-:root[data-theme="dark"] .rr-preset-grid button{background:#1D2822!important;border-color:#3B4B41!important;color:#E4EBE5!important}
-:root[data-theme="dark"] .rr-preset-grid button.active{background:#234A39!important;border-color:#5E9878!important;color:#D3EBDD!important}
-:root[data-theme="dark"] .rr-editor-actions .btn-ghost{background:#1D2822!important;border-color:#3B4B41!important;color:#D2DDD5!important}
-:root[data-theme="dark"] .rr-editor-actions .broker-info-done{background:#1F624C!important;border-color:#1F624C!important;color:#FFFFFF!important}
-:root[data-theme="dark"] .rr-validation{color:#FF929B!important}
-
-.sl-distance-readout{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);}
-.sl-distance-label{font-size:9px;font-weight:800;letter-spacing:.65px;color:var(--muted)}
-.sl-distance-readout strong{font-size:11px;font-weight:700;color:var(--txt);text-align:right}
-.b-tp-combo #tp{cursor:default;opacity:1}
-.b-tp-combo #tp::placeholder{color:var(--muted)}
-.rr-editor-dialog{width:min(100%,390px)!important;padding:20px!important;border-color:#CFC3AE!important;background:#FFFEFA!important;color:#252D29!important}
-.rr-editor-dialog h2{margin:13px 0 6px!important;font-size:17px!important;letter-spacing:.1px}
-.rr-editor-dialog .rr-editor-copy{margin:0 0 17px!important;color:#68756E!important;font-size:11.5px!important;line-height:1.55!important}
-.rr-input-label,.rr-preset-label{display:block;margin:0 0 6px;color:#68756E;font-size:9px;font-weight:850;letter-spacing:.7px}
-.rr-input-wrap{display:flex;align-items:center;gap:9px;min-height:50px;padding:0 12px;border:1px solid #CFC3AE;border-radius:10px;background:#F2EFE6;color:#1F624C;font:800 16px var(--mono)}
-.rr-input-wrap input{width:100%;height:46px;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#252D29!important;font:700 17px var(--mono)!important}
-.rr-validation{margin:6px 0 0;color:#B53D4B;font-size:10px;font-weight:700}.rr-input-wrap input[aria-invalid="true"]{color:#B53D4B!important}.rr-preset-label{margin-top:16px}
-.rr-preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.rr-preset-grid button{min-height:37px;border:1px solid #D8CFBE;border-radius:8px;background:#F6F3EB;color:#46534B;font:750 11px var(--sans)}
-.rr-preset-grid button.active{background:#E1EEE6;border-color:#9DBEAA;color:#1F624C}
-.rr-editor-actions{display:flex;gap:8px;margin-top:18px}
-.rr-editor-actions button{flex:1;min-height:42px!important;margin:0!important}
-.rr-editor-actions .btn-ghost{background:#F2EFE6!important;border:1px solid #D8CFBE!important;color:#526057!important}
-@media(max-width:360px){.rr-editor-dialog{padding:16px!important}.rr-preset-grid{gap:5px}.rr-preset-grid button{min-height:35px}}
-@media(prefers-reduced-motion:reduce){.rr-preset-grid button,.b-rr{transition:none!important}}
-</style>
-
-<style id="v46-premium-ux-refinement">
-/* V46: richer, brighter mineral-green palette with warm, quiet surfaces. */
-.b-advanced-risk>summary::before{content:'+';display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);color:var(--green);font-size:17px;font-weight:500;line-height:1;transition:transform .18s,background .18s}
-.b-advanced-risk[open]>summary::before{content:'−';transform:rotate(180deg)}
-:root[data-theme="light"]{--bg:#F5F1E8;--surface:#FFFEFB;--surface-2:#F1EEE5;--surface-3:#E9E4D8;--line:#DED5C5;--line-strong:#CFC3AE;--muted:#68736B;--txt:#252C28;--green:#328B68;--green-dim:#E5F2EA;--ef-accent:#328B68;--ef-accent-soft:#E5F2EA;--ef-control:#FFFEFB;--ef-control-border:#D8CEBD;--ef-text:#252C28;--ef-muted:#68736B}
-:root[data-theme="light"] body{background:#F5F1E8!important;color:#252C28!important}
-:root[data-theme="light"] .topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:48px!important;gap:12px!important;padding:2px 1px 8px!important}
-:root[data-theme="light"] .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;min-height:42px!important;padding:0!important;gap:0!important;text-align:left!important}
-:root[data-theme="light"] .brand-meta{display:flex!important;align-items:flex-start!important;justify-content:center!important;min-width:0!important;margin:0!important}
-:root[data-theme="light"] .brand-title{font-size:15px!important;font-weight:850!important;letter-spacing:-.35px!important;line-height:1.2!important;color:#27332D!important}
-:root[data-theme="light"] .top-actions{display:flex!important;align-items:center!important;gap:8px!important;flex:none!important}
-:root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#EAF5EE 0%,#F5F8F1 100%)!important;border:1px solid #C7DDCE!important;box-shadow:0 5px 18px rgba(43,91,65,.065)!important}
-:root[data-theme="light"] .hero-card .hero-lots{color:#328B68!important}
-:root[data-theme="light"] .primary-cta{background:#328B68!important;border-color:#328B68!important;box-shadow:0 4px 12px rgba(50,139,104,.18)!important}
-:root[data-theme="light"] #positionSizeContent .b-rr{background:#E8F3EC!important;border-color:#B7D7C3!important;color:#287B59!important}
-:root[data-theme="light"] #positionSizeContent .b-quick button.active,:root[data-theme="light"] .tab.active,:root[data-theme="light"] .seg-btn.active,:root[data-theme="light"] .calc-mode-btn.active{background:#E7F3EB!important;border-color:#B7D7C3!important;color:#287B59!important}
-:root[data-theme="light"] #positionSizeContent .b-symbol-select{border-color:#C8DCCF!important;box-shadow:0 1px 5px rgba(43,91,65,.045)!important;animation:none!important}
-:root[data-theme="light"] .sl-distance-readout{background:#F0F2E9!important;border:1px solid #D8DDCE!important;color:#56645A!important;border-radius:10px!important}
-:root[data-theme="light"] .sl-distance-readout strong{color:#398866!important}
-:root[data-theme="light"] .risk-check-intro,:root[data-theme="light"] .risk-check-result{background:#FFFEFB!important;border-color:#DED5C5!important}
-:root[data-theme="light"] .risk-check-account strong{color:#328B68!important}
-:root[data-theme="light"] .risk-check-empty{background:#F2F0E8!important;border-color:#D8D2C4!important;color:#68736B!important}
-:root[data-theme="light"] #historyList .history-direction{background:#E6F2EA!important;color:#328B68!important;border:1px solid #C7DDCE!important}
-:root[data-theme="light"] #historyList .history-direction.short{background:#F8E9E8!important;color:#B64B55!important;border-color:#EBC9C8!important}
-:root[data-theme="light"] #historyList .history-record-lots{color:#328B68!important}
-:root[data-theme="light"] .mt5-volume-recommendation{background:#FBEEEE!important;border-color:#E8C7C6!important}
-:root[data-theme="light"] .mt5-volume-label,:root[data-theme="light"] .mt5-volume-note{color:#A3444B!important}
-/* Stronger information hierarchy: field labels are quiet; values remain the focus. */
-:root[data-theme="light"] #positionSizeContent .b-field>label{color:#69746D!important;font-size:9px!important;font-weight:850!important;letter-spacing:.72px!important}
-:root[data-theme="light"] #positionSizeContent .b-input-combo{border-color:#D8CEBD!important;box-shadow:0 1px 2px rgba(49,45,35,.025)!important}
-:root[data-theme="light"] #positionSizeContent .b-input-combo input{font-weight:750!important}
-:root[data-theme="light"] #positionSizeContent .b-advanced-risk{border-top:1px solid #DED5C5!important;padding-top:9px!important}
-:root[data-theme="light"] #positionSizeContent .b-advanced-risk>summary{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;min-height:38px!important;color:#59665E!important;font-weight:750!important}
-:root[data-theme="light"] #positionSizeContent .b-advanced-risk>summary::before{content:'+';display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid #C8D8CC;border-radius:7px;background:#EAF2EB;color:#328B68;font-size:17px;font-weight:500;line-height:1;transition:transform .18s,background .18s}
-:root[data-theme="light"] #positionSizeContent .b-advanced-risk[open]>summary::before{content:'−';background:#DDEDE2;transform:rotate(180deg)}
-:root[data-theme="light"] #positionSizeContent .b-advanced-risk summary #riskAlertSummaryWrap{margin-left:auto!important;color:#7A837C!important;font-weight:650!important}
-:root[data-theme="light"] .rr-editor-dialog{background:#FFFEFB!important;border-color:#D8CEBD!important;color:#252C28!important}
-:root[data-theme="light"] .rr-input-wrap{background:#F2EFE6!important;border-color:#CFC3AE!important;color:#328B68!important}
-:root[data-theme="light"] .rr-preset-grid button.active{background:#E5F2EA!important;border-color:#B7D7C3!important;color:#287B59!important}
-:root[data-theme="light"] .rr-editor-actions .broker-info-done{background:#328B68!important;border-color:#328B68!important}
-@media(max-width:390px){:root[data-theme="light"] .brand-title{font-size:14px!important}.topbar{align-items:center!important}}
-</style>
-
 </head>
 <body>
 <main class="wrap">
 <header class="topbar">
 <button aria-label="Return to calculator" class="brand brand-home" id="brandHomeBtn" type="button">
-
+<img alt="EL_FUEGO mark" class="brand-icon" src="el-fuego-mark-white.png"/>
 <div class="brand-meta">
 <span class="brand-title">Position Size Calculator</span>
-
+<span class="brand-tagline">BUILT TO EXECUTE.</span>
 </div>
 </button>
 <div class="top-actions">
@@ -1888,8 +1787,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="b-field b-risk-field"><label for="risk" id="riskInputLabel">RISK PERCENT</label><div class="b-input-combo"><input class="num" id="risk" autocomplete="off" inputmode="decimal" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" data-compact="1" data-select-title="Risk input mode" id="riskMode"><option value="percent">Percent</option><option value="cash">Amount</option></select></div><div class="b-risk-history hidden" id="riskHistory" role="listbox" aria-label="Previously used risk values"></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
 <div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
 <div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><span class="b-direction-auto" id="autoDirectionLabel">AUTO · WAITING</span><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
-<div class="sl-distance-readout b-field-wide" id="slDistanceReadout" aria-live="polite"><span class="sl-distance-label">ENTRY → SL DISTANCE</span><strong class="num" id="slDistanceValue">—</strong></div>
-<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT</label><div class="b-input-combo b-tp-combo"><input class="num" id="tp" aria-label="Take profit price; enter manually or set by risk-to-reward" placeholder="Enter TP price or set RR" step="any" type="number"/><button class="b-rr" id="rrBadge" type="button" aria-haspopup="dialog" aria-controls="rrEditorBackdrop">SET RR</button></div></div><div class="b-field b-field-wide"><button type="button" class="btn-ghost" id="resetCalculatorSession" style="width:100%;min-height:34px;font-size:10px">Reset calculator inputs</button></div>
+<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT <span>OPTIONAL</span></label><div class="b-input-combo"><input class="num" id="tp" placeholder="Target price (optional)" step="any" type="number"/><span class="b-rr" id="rrBadge">Enter TP + SL</span></div></div><div class="b-field b-field-wide"><button type="button" class="btn-ghost" id="resetCalculatorSession" style="width:100%;min-height:34px;font-size:10px">Reset calculator inputs</button></div>
 </div>
 <details class="b-advanced-risk"><summary>Advanced risk alert <span id="riskAlertSummaryWrap">ON · <b id="riskAlertSummary">0.80%</b> <span role="button" tabindex="0" class="risk-alert-info" id="riskAlertInfo" aria-label="What does this alert do?" aria-expanded="false">ⓘ</span></span></summary><div class="risk-alert-controls"><label class="risk-alert-toggle"><input type="checkbox" id="riskAlertEnabled" checked/><span>Enable alert</span></label><p class="note" id="riskAlertHelp">Warns when the estimated loss after MT5 volume rounding exceeds your chosen percentage of account balance. It does not block calculation.</p></div><div class="b-field"><label for="riskAlertThreshold">RISK ALERT THRESHOLD (%)</label><input class="num" id="riskAlertThreshold" inputmode="decimal" max="10" min="0.05" step="0.05" type="number" value="0.8"/></div></details><div class="risk-alert-info-popover hidden" id="riskAlertInfoPopover">This alert compares estimated stop-loss loss after valid MT5 volume rounding with your chosen percentage of account balance. It warns you when the rounded position risks more than your threshold; it does not block calculation or change your selected risk.</div>
 <div aria-hidden="true" class="hidden"><label id="riskLabel">RISK PRESETS</label><div id="dirPill"></div><span id="entryLabelTag">Entry Price:</span><select id="symbol"><option value="XAUUSD">XAUUSD</option></select><select id="direction"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select><button id="marketModeBtn" type="button"></button><button id="limitModeBtn" type="button"></button><div id="quoteStrip"><span id="quoteStatus"></span><strong id="quoteBid"></strong><strong id="quoteAsk"></strong><span id="quoteDetails"></span><button id="refreshQuoteBtn" type="button"></button><strong id="quoteHeadline"></strong></div><button id="prevInst" type="button"></button><button id="nextInst" type="button"></button><button id="deleteActiveCustomBtn" type="button"></button></div>
@@ -1908,7 +1806,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <div class="hero-submsg hidden" id="heroSubmsg"></div>
 <div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
-<div><span class="mt5-volume-label">RISK ABOVE TARGET</span></div>
+<div><span class="mt5-volume-label">RISK INCREASED BY BROKER VOLUME ROUNDING</span></div>
 <span class="mt5-volume-note" id="mt5VolumeNote">Review the estimated loss before placing the trade.</span>
 </div>
 <div class="telemetry-grid">
@@ -2116,8 +2014,8 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <button class="mild-warn-close" id="dismissLotWarning" type="button">OK</button>
 </div>
-<div class="broker-info-backdrop rr-editor-backdrop" id="rrEditorBackdrop" aria-hidden="true"><section class="broker-info-dialog rr-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="rrEditorTitle"><div class="broker-info-head"><span class="broker-info-icon">1:</span><button type="button" class="broker-info-close" id="rrEditorClose" aria-label="Close RR editor">×</button></div><h2 id="rrEditorTitle">TARGET RISK : REWARD</h2><p class="rr-editor-copy">Choose the reward multiple for this trade. Take Profit recalculates whenever Entry or Stop Loss changes.</p><label class="rr-input-label" for="rrEditorInput">REWARD MULTIPLE</label><div class="rr-input-wrap"><span>1 :</span><input class="ctrl num" id="rrEditorInput" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="3"/></div><p class="rr-validation" id="rrValidation" hidden>Enter an RR multiple between 0.1 and 100.</p><div class="rr-preset-label">QUICK TARGETS</div><div class="rr-preset-grid" id="rrPresetGrid"><button type="button" data-rr="1">1:1</button><button type="button" data-rr="1.5">1:1.5</button><button type="button" data-rr="2">1:2</button><button type="button" data-rr="2.5">1:2.5</button><button type="button" data-rr="3">1:3</button><button type="button" data-rr="4">1:4</button></div><div class="rr-editor-actions"><button type="button" class="btn-ghost" id="rrClearBtn">Clear RR</button><button type="button" class="broker-info-done" id="rrApplyBtn">Apply target</button></div></section></div>
 <div class="broker-info-backdrop" id="appDialogBackdrop" aria-hidden="true"><section class="broker-info-dialog app-dialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle"><div class="broker-info-head"><span class="broker-info-icon" id="appDialogIcon">i</span><button type="button" class="broker-info-close" id="appDialogClose" aria-label="Close dialog">×</button></div><h2 id="appDialogTitle">Notice</h2><p id="appDialogMessage"></p><div class="app-dialog-actions"><button type="button" class="btn-ghost" id="appDialogCancel">Cancel</button><button type="button" class="broker-info-done" id="appDialogOk">OK</button></div></section></div>
+<div class="broker-info-backdrop" id="rrTargetModal" aria-hidden="true"><section class="broker-info-dialog rr-target-dialog" role="dialog" aria-modal="true" aria-labelledby="rrTargetTitle"><div class="broker-info-head"><span class="broker-info-icon">↗</span><button type="button" class="broker-info-close" id="rrTargetClose" aria-label="Close risk reward settings">×</button></div><h2 id="rrTargetTitle">Set risk-to-reward</h2><p>Choose the reward multiple for your current stop-loss distance. Take-profit will update with your entry and stop-loss.</p><label for="rrTargetInput" class="rr-target-label">TARGET RR</label><div class="rr-target-input-wrap"><span>1 :</span><input id="rrTargetInput" class="num" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" placeholder="3"/></div><div class="rr-target-presets"><button type="button" data-rr="1">1:1</button><button type="button" data-rr="1.5">1:1.5</button><button type="button" data-rr="2">1:2</button><button type="button" data-rr="2.5">1:2.5</button><button type="button" data-rr="3">1:3</button><button type="button" data-rr="4">1:4</button></div><div class="app-dialog-actions"><button type="button" class="btn-ghost" id="rrTargetCancel">Cancel</button><button type="button" class="broker-info-done" id="rrTargetApply">Apply RR</button></div></section></div>
 <div class="broker-info-backdrop" id="brokerSpecsInfoModal" aria-hidden="true"><section class="broker-info-dialog" role="dialog" aria-modal="true" aria-labelledby="brokerInfoTitle"><div class="broker-info-head"><span class="broker-info-icon">i</span><button type="button" class="broker-info-close" id="closeBrokerSpecsInfo" aria-label="Close information">×</button></div><h2 id="brokerInfoTitle">About Broker Specifications</h2><p>These are the contract rules your broker assigns to an instrument. The calculator uses them to calculate position size and verify actual trade risk.</p><div class="broker-info-steps-title">Find them in your trading platform</div><ol class="broker-info-steps"><li>Open your platform’s instrument list or Market Watch.</li><li>Select the instrument, such as <b>EURUSD</b>.</li><li>Open its <b>Properties</b>, <b>Specification</b> or contract-details panel.</li><li>Read the contract and volume values, then enter the matching details here.</li></ol><p class="broker-info-footnote">In MetaTrader 5, this is usually under Market Watch → right-click the instrument → Specification. Other platforms, including Match-Trader, may use different menu names.</p><p class="broker-info-footnote">Use the values shown by your own broker. Contract details can differ between brokers.</p><button type="button" class="broker-info-done" id="brokerSpecsInfoDone">Got it</button></section></div><script>
 
 
@@ -2167,24 +2065,23 @@ if (savedProfile) {
 function applyTheme(theme) {
   const next = theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('mt5ps_theme_v45', next); } catch (_) {}
+  try { localStorage.setItem('mt5ps_theme', next); } catch (_) {}
   $('themeIcon').textContent = next === 'dark' ? '☀' : '☾';
   $('themeToggle').setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   $('themeToggle').title = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = next === 'dark' ? '#101916' : '#F6F3EB';
+  if (meta) meta.content = next === 'dark' ? '#09090B' : '#f3f6fa';
 }
-applyTheme(document.documentElement.dataset.theme || 'light');
+applyTheme(document.documentElement.dataset.theme || 'dark');
 $('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 $('autoUpdateEntryPrice').checked=store.settings.autoUpdateEntryPrice;
 $('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';
 $('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpdateEntryPrice=$('autoUpdateEntryPrice').checked;save();$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';if(entryMode==='market'){if(store.settings.autoUpdateEntryPrice&&currentQuote&&!manualEntryOverride)setEntryFromQuote();}});
 
 const CALC_SESSION_KEY='ef_lots_calculator_session_v1';
-let targetRR = null;
-let tpControlMode = 'manual';
-function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(Number.isFinite(Number(v.targetRR))&&Number(v.targetRR)>0){targetRR=Number(v.targetRR);tpControlMode=v.tpControlMode==='manual'?'manual':'rr';}else{targetRR=null;tpControlMode='manual';}if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
-function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,targetRR,tpControlMode,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
+let rrTargetMultiple=null, updatingTpFromRr=false;
+function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;rrTargetMultiple=Number(v.rrTargetMultiple)>0?Number(v.rrTargetMultiple):null;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
+function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value,rrTargetMultiple};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
 function persistAccountProfile() {
   store.settings.accountProfile = {
     balance: $('balance').value,
@@ -2855,60 +2752,41 @@ function updateSpecSummary() {
 }
 
 function inferTradeDirection(entry,sl){ if(!(entry>0)||!(sl>0)||entry===sl)return ''; return sl<entry?'long':'short'; }
-function decimalPlacesForStep(stepValue){const raw=String(stepValue||'').toLowerCase();if(raw.includes('e-')){const parts=raw.split('e-');return Math.min(10,Number(parts[1]||0)+(parts[0].split('.')[1]||'').length);}return Math.min(10,(raw.split('.')[1]||'').length);}
-function updateTpFromRR(entry,sl,direction){
-  const tpInput=$('tp');
-  if(tpControlMode!=='rr'||!(targetRR>0)||!(entry>0)||!(sl>0)||entry===sl||!direction){return null;}
+function applyRrTargetPrice(){
+  if(!(rrTargetMultiple>0))return;
+  const entry=Number($('entry').value),sl=Number($('sl').value);
+  if(!(entry>0)||!(sl>0)||entry===sl)return;
+  const direction=inferTradeDirection(entry,sl);
+  if(!direction)return;
   const distance=Math.abs(entry-sl);
-  const raw=direction==='long'?entry+distance*targetRR:entry-distance*targetRR;
+  const target=direction==='long'?entry+distance*rrTargetMultiple:entry-distance*rrTargetMultiple;
   const tick=Number($('tickSize')?.value)||0;
-  let price=raw;
-  if(tick>0){const units=raw/tick;price=(direction==='long'?Math.ceil(units-1e-10):Math.floor(units+1e-10))*tick;}
-  const decimals=tick>0?decimalPlacesForStep($('tickSize').value):Math.min(8,Math.max(2,decimalPlacesForStep($('entry').value)));
-  price=Number(price.toFixed(decimals));
-  if(!(price>0)||price===entry){tpInput.value='';return null;}
-  tpInput.value=price.toFixed(decimals);
-  return price;
+  const precision=Math.min(10,Math.max(2,((String(tick).split('.')[1]||'').length)));
+  const roundedTarget=tick>0?(direction==='long'?Math.ceil((target/tick)-1e-10)*tick:Math.floor((target/tick)+1e-10)*tick):target;
+  updatingTpFromRr=true;$('tp').value=Number(roundedTarget.toFixed(precision)).toString();updatingTpFromRr=false;
+  persistCalculatorSession();
 }
 function updateSlGauge() {
-  const entry=Number($('entry').value),sl=Number($('sl').value);
-  const direction=inferTradeDirection(entry,sl);
-  if(direction)$('direction').value=direction;
-  const autoLabel=$('autoDirectionLabel');if(autoLabel){autoLabel.textContent=direction?`AUTO · ${direction==='long'?'BUY':'SELL'}`:'AUTO · WAITING';autoLabel.classList.toggle('sell',direction==='short');autoLabel.classList.toggle('buy',direction==='long');}
-  const badge=$('rrBadge'),tele=$('teleRR');badge.classList.remove('invalid');
-  const distance=entry>0&&sl>0&&entry!==sl?Math.abs(entry-sl):0;
-  const tick=Number($('tickSize')?.value)||0;
-  const distanceNode=$('slDistanceValue');
-  if(distanceNode){
-    if(distance>0){const decimals=tick>0?decimalPlacesForStep($('tickSize').value):Math.min(8,Math.max(2,decimalPlacesForStep($('entry').value)));const ticks=tick>0?distance/tick:null;const tickText=ticks===null?'':` · ${Number.isInteger(ticks)?ticks.toLocaleString():ticks.toFixed(2)} ticks`;distanceNode.textContent=`${distance.toFixed(decimals)}${tickText}`;}
-    else distanceNode.textContent='Awaiting prices';
-  }
-  const calculatedTp=tpControlMode==='rr'?updateTpFromRR(entry,sl,direction):null;
-  const tp=calculatedTp||Number($('tp').value);
-  if(tpControlMode==='rr'&&targetRR>0){badge.textContent=`1 : ${targetRR.toFixed(2)}`;badge.setAttribute('aria-label',`Edit target risk-to-reward ratio, currently 1 to ${targetRR.toFixed(2)}`);}
-  else if(distance>0&&tp>0&&((direction==='long'&&tp>entry)||(direction==='short'&&tp<entry))){const actualRR=Math.abs(tp-entry)/distance;badge.textContent=`1 : ${actualRR.toFixed(2)}`;badge.setAttribute('aria-label',`Set or edit target risk-to-reward ratio; current take profit is approximately 1 to ${actualRR.toFixed(2)}`);}
-  else{badge.textContent='SET RR';badge.setAttribute('aria-label','Set target risk-to-reward ratio');}
-  if(!(distance>0)||!(tp>0)){tele.textContent='Not set';return;}
-  const actualRR=Math.abs(tp-entry)/distance;
-  tele.textContent=`1 : ${actualRR.toFixed(2)}`;
+  if(rrTargetMultiple>0)applyRrTargetPrice();
+  const entry = Number($('entry').value);
+  const sl = Number($('sl').value);
+  const tp = Number($('tp').value);
+  const direction = inferTradeDirection(entry,sl);
+  if(direction) $('direction').value=direction;
+  const autoLabel=$('autoDirectionLabel'); if(autoLabel){autoLabel.textContent=direction?`AUTO · ${direction==='long'?'BUY':'SELL'}`:'AUTO · WAITING';autoLabel.classList.toggle('sell',direction==='short');autoLabel.classList.toggle('buy',direction==='long');}
+  const badge = $('rrBadge'); const tele = $('teleRR'); badge.classList.remove('invalid');
+  if (!(entry > 0) || !(sl > 0) || entry === sl) {badge.textContent = rrTargetMultiple>0?`Set · 1:${rrTargetMultiple}`:'Set RR';tele.textContent='Enter TP + SL';return;}
+  const slOnCorrectSide = direction === 'long' ? sl < entry : sl > entry;
+  if (!slOnCorrectSide) {badge.textContent='Check SL side';badge.classList.add('invalid');tele.textContent='Invalid SL';return;}
+  if (!(tp > 0)) {badge.textContent=rrTargetMultiple>0?`1:${rrTargetMultiple}`:'Set RR';tele.textContent='TP not set';return;}
+  const tpOnCorrectSide = direction === 'long' ? tp > entry : tp < entry;
+  if (!tpOnCorrectSide) {badge.textContent=direction==='long'?'TP must be above entry':'TP must be below entry';badge.classList.add('invalid');tele.textContent='Invalid TP';return;}
+  const rr=Math.abs(tp-entry)/Math.abs(entry-sl);const rrText=`1 : ${rr.toFixed(2)}`;badge.textContent=rrTargetMultiple>0?`1:${rrTargetMultiple} · Edit`:`${rrText} · Set RR`;tele.textContent=rrText;
 }
-function openRrEditor(){
-  const back=$('rrEditorBackdrop');if(!back)return;
-  $('rrEditorInput').value=targetRR?String(targetRR):'3';$('rrValidation').hidden=true;$('rrEditorInput').removeAttribute('aria-invalid');
-  $('rrPresetGrid').querySelectorAll('[data-rr]').forEach(b=>b.classList.toggle('active',Number(b.dataset.rr)===Number($('rrEditorInput').value)));
-  back.classList.add('open');back.setAttribute('aria-hidden','false');$('rrEditorInput').focus();$('rrEditorInput').select();
-}
-function closeRrEditor(){const back=$('rrEditorBackdrop');back.classList.remove('open');back.setAttribute('aria-hidden','true');$('rrBadge').focus();}
-function applyTargetRR(value){const n=Number(value);if(!Number.isFinite(n)||n<0.1||n>100){$('rrValidation').hidden=false;$('rrEditorInput').setAttribute('aria-invalid','true');return false;}$('rrValidation').hidden=true;$('rrEditorInput').removeAttribute('aria-invalid');targetRR=Number(n.toFixed(2));tpControlMode='rr';updateSlGauge();persistCalculatorSession();return true;}
-$('rrBadge')?.addEventListener('click',openRrEditor);
-$('rrEditorClose')?.addEventListener('click',closeRrEditor);
-$('rrEditorBackdrop')?.addEventListener('click',e=>{if(e.target===$('rrEditorBackdrop'))closeRrEditor();});
-$('rrPresetGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(!b)return;$('rrEditorInput').value=b.dataset.rr;$('rrPresetGrid').querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('active',x===b));});
-$('rrEditorInput')?.addEventListener('input',()=>{$('rrValidation').hidden=true;$('rrEditorInput').removeAttribute('aria-invalid');$('rrPresetGrid').querySelectorAll('[data-rr]').forEach(b=>b.classList.toggle('active',Number(b.dataset.rr)===Number($('rrEditorInput').value)));});
-$('rrEditorInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('rrApplyBtn').click();}});
-$('rrApplyBtn')?.addEventListener('click',()=>{if(applyTargetRR($('rrEditorInput').value)){closeRrEditor();runCalculation(true);}});
-$('rrClearBtn')?.addEventListener('click',()=>{targetRR=null;tpControlMode='manual';$('tp').value='';updateSlGauge();persistCalculatorSession();closeRrEditor();runCalculation(true);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rrEditorBackdrop')?.classList.contains('open'))closeRrEditor();});
+function openRrTargetDialog(){const back=$('rrTargetModal');$('rrTargetInput').value=rrTargetMultiple||3;$('rrTargetModal').classList.add('open');back.setAttribute('aria-hidden','false');$('rrTargetInput').focus();$('rrTargetInput').select();}
+function closeRrTargetDialog(){const back=$('rrTargetModal');back.classList.remove('open');back.setAttribute('aria-hidden','true');}
+function applyRrTarget(){const value=Number($('rrTargetInput').value);if(!Number.isFinite(value)||value<0.1||value>100){$('rrTargetInput').focus();return;}rrTargetMultiple=Number(value.toFixed(2));applyRrTargetPrice();updateSlGauge();persistCalculatorSession();closeRrTargetDialog();}
+
 
 const fxDefaults = {
   EURUSD:['0.00001','1','USD'], GBPUSD:['0.00001','1','USD'], USDJPY:['0.001','100','JPY'],
@@ -3047,7 +2925,6 @@ function loadSpec() {
   else if (metalIndexDefaults[sym()]) setMetalIndexDefaults(sym());
   else applyAutoDefaultsForSymbol(sym());
   updateSpecSummary();
-  updateSlGauge();
   if(window.refreshSelectUI)window.refreshSelectUI();
   refreshFavorites();
 }
@@ -3278,7 +3155,6 @@ function selectInstrument(v, persistCustom = false, category = '') {
 
   manualEntryOverride = false;
   $('entry').value = '';
-  updateSlGauge();
   if (entryMode === 'market') refreshBiquoteQuote();
   else setQuoteStatus('Limit order · manual entry', 'Enter your intended limit price manually');
   runCalculation(true);
@@ -3306,10 +3182,11 @@ $('riskMode').onchange = () => { $('riskHistory')?.classList.add('hidden'); pers
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
 $('currency').onchange = () => { syncCurrencySetting(); updateRiskLabel(); runCalculation(true); };
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
-$('tp').addEventListener('input',()=>{tpControlMode='manual';targetRR=null;updateSlGauge();runCalculation(true);persistCalculatorSession();});
 $('sl').oninput = () => { const d=inferTradeDirection(Number($('entry').value),Number($('sl').value)); if(d && d!==$('direction').value){$('direction').value=d;if(!manualEntryOverride)refreshBiquoteQuote();} updateSlGauge(); runCalculation(true); };
 $('entry').addEventListener('input',()=>{const d=inferTradeDirection(Number($('entry').value),Number($('sl').value));if(d)$('direction').value=d;});
-$('tp').readOnly = true;
+$('tp').oninput = () => { if(!updatingTpFromRr)rrTargetMultiple=null; updateSlGauge(); persistCalculatorSession(); };
+$('rrBadge').setAttribute('role','button');$('rrBadge').setAttribute('tabindex','0');$('rrBadge').setAttribute('aria-label','Set target risk to reward ratio');$('rrBadge').addEventListener('click',openRrTargetDialog);$('rrBadge').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRrTargetDialog();}});
+$('rrTargetApply').addEventListener('click',applyRrTarget);$('rrTargetCancel').addEventListener('click',closeRrTargetDialog);$('rrTargetClose').addEventListener('click',closeRrTargetDialog);$('rrTargetModal').addEventListener('click',e=>{if(e.target===$('rrTargetModal'))closeRrTargetDialog();});$('rrTargetInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyRrTarget();if(e.key==='Escape')closeRrTargetDialog();});$('rrTargetModal').querySelectorAll('[data-rr]').forEach(b=>b.addEventListener('click',()=>{$('rrTargetInput').value=b.dataset.rr;$('rrTargetModal').querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('active',x===b));}));
 fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
 fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
 
@@ -3465,7 +3342,6 @@ async function runCalculation(silent = false) {
   const rawLotText = raw.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
   const lotText = rounded.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
   const stopDist = Math.abs(entry - sl);
-  const stopTicks = ts > 0 ? stopDist / ts : null;
   const roundedAboveTarget = actual > cash + 1e-8;
 
   const card = $('heroCard');
@@ -3475,7 +3351,7 @@ async function runCalculation(silent = false) {
   $('heroLots').innerHTML = `${lotText}${originalLotMarkup} <small>LOTS</small>`;
   $('heroSubmsg').classList.add('hidden');
   $('mt5VolumeRecommendation').classList.toggle('hidden', !roundedAboveTarget);
-  $('mt5VolumeNote').textContent = `Broker step: ${actual.toFixed(2)} ${cur} estimated loss vs ${cash.toFixed(2)} ${cur} target.`;
+  $('mt5VolumeNote').textContent = `Broker step raises risk above target. Est. loss: ${actual.toFixed(2)} ${cur} (target ${cash.toFixed(2)} ${cur}).`;
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
   $('teleTarget').innerHTML = `<span class="target-risk-amount">${cash.toFixed(2)}</span><small class="target-risk-currency">${escapeHTML(cur)}</small>`;
   $('teleTargetPct').textContent = `${formatRiskPercent(riskPct)} of balance`;
@@ -3496,7 +3372,7 @@ async function runCalculation(silent = false) {
   copyBtn.classList.remove('hidden');
   const tp = Number($('tp').value) || null;
   const rrValue = tp && (direction === 'long' ? tp > entry : tp < entry) ? (Math.abs(tp-entry)/Math.abs(entry-sl)) : null;
-  const summaryStr = `${sym()} ${direction.toUpperCase()} | Calculated ${rawLotText} lots | MT5 volume ${lotText} lots (rounded up) | Est. loss ${actual.toFixed(2)} ${cur} | Target ${cash.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl} | SL distance ${stopDist}${stopTicks!==null?` (${stopTicks.toFixed(2)} ticks)`:''}${tp ? ` | TP ${tp} | RR 1:${rrValue ? rrValue.toFixed(2) : 'invalid'}` : ''}`;
+  const summaryStr = `${sym()} ${direction.toUpperCase()} | Calculated ${rawLotText} lots | MT5 volume ${lotText} lots (rounded up) | Est. loss ${actual.toFixed(2)} ${cur} | Target ${cash.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}${tp ? ` | TP ${tp} | RR 1:${rrValue ? rrValue.toFixed(2) : 'invalid'}` : ''}`;
   copyBtn.onclick = () => {
     navigator.clipboard?.writeText(summaryStr);
     copyBtn.textContent = 'Copied ✓';
@@ -3511,8 +3387,6 @@ async function runCalculation(silent = false) {
       entryMode,
       entry,
       sl,
-      stopDist,
-      stopTicks,
       tp: tp || null,
       rr: rrValue ? Number(rrValue.toFixed(3)) : null,
       lot: rounded,
@@ -3652,7 +3526,7 @@ function renderHistory() {
   $('historyList').innerHTML=visible.length?visible.map(r=>{
     const dt=new Date(r.date),dateText=Number.isFinite(dt.getTime())?dt.toLocaleString():'Date unavailable';
     const rawLot=Number(r.rawLot??r.lot),actual=Number(r.actual);
-    return `<article class="history-record"><div class="history-record-main"><div class="history-record-title"><b>${escapeHTML(r.symbol||'—')}</b><span class="history-direction ${r.direction==='short'?'short':'long'}">${escapeHTML((r.direction||'').toUpperCase())}</span></div><div class="history-record-date">${escapeHTML(dateText)}</div><div class="history-record-meta">Entry ${escapeHTML(r.entry)} · SL ${escapeHTML(r.sl)}${Number.isFinite(Number(r.stopDist))?` · Distance ${escapeHTML(r.stopDist)}${Number.isFinite(Number(r.stopTicks))?` (${Number(r.stopTicks).toFixed(1)} ticks)`:''}`:''}${r.tp?` · TP ${escapeHTML(r.tp)}`:''}</div><div class="history-record-meta">Required ${Number.isFinite(rawLot)?rawLot.toFixed(5):'—'} lots · Est. loss ${Number.isFinite(actual)?actual.toFixed(2):'—'} ${escapeHTML(r.currency||'')} · Balance ${escapeHTML(r.balance)}</div></div><div class="history-record-lots"><strong>${escapeHTML(r.lot)} lots</strong></div></article>`;
+    return `<article class="history-record"><div class="history-record-main"><div class="history-record-title"><b>${escapeHTML(r.symbol||'—')}</b><span class="history-direction ${r.direction==='short'?'short':'long'}">${escapeHTML((r.direction||'').toUpperCase())}</span></div><div class="history-record-date">${escapeHTML(dateText)}</div><div class="history-record-meta">Entry ${escapeHTML(r.entry)} · SL ${escapeHTML(r.sl)}${r.tp?` · TP ${escapeHTML(r.tp)}`:''}</div><div class="history-record-meta">Required ${Number.isFinite(rawLot)?rawLot.toFixed(5):'—'} lots · Est. loss ${Number.isFinite(actual)?actual.toFixed(2):'—'} ${escapeHTML(r.currency||'')} · Balance ${escapeHTML(r.balance)}</div></div><div class="history-record-lots"><strong>${escapeHTML(r.lot)} lots</strong></div></article>`;
   }).join(''):'<div class="empty">'+(all.length?'No history matches this search.':'Your saved calculations will appear here.')+'</div>';
   $('historyShowMoreBtn').classList.toggle('hidden',filtered.length<=historyVisibleCount);
   $('historyShowMoreBtn').textContent=`Show more · ${Math.min(10,filtered.length-historyVisibleCount)} of ${filtered.length-historyVisibleCount} remaining`;
@@ -3673,7 +3547,6 @@ $('symbol').value = 'XAUUSD';
 activeSymbol = 'XAUUSD';
 restoreCalculatorSession();
 loadSpec();
-updateSlGauge();
 updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
@@ -3681,10 +3554,10 @@ refreshBiquoteQuote();
 ['symbol','balance','currency','riskMode','risk','entry','sl','tp','direction'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',persistCalculatorSession);el.addEventListener('change',persistCalculatorSession);}});
 window.addEventListener('pagehide',persistCalculatorSession);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistCalculatorSession();});
-$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';targetRR=null;tpControlMode='manual';$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();updateSlGauge();resetHeroIdle();persistCalculatorSession();});
+$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';rrTargetMultiple=null;$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();resetHeroIdle();persistCalculatorSession();});
 
 // v31: compact entry workflow; Biquote remains active in the background.
-$('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';updateSlGauge();resetHeroIdle();setEntryMode('market');});
+$('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';resetHeroIdle();setEntryMode('market');});
 function syncEntryModeLabel(){const market=entryMode==='market';$('entry').placeholder=market?'Market price':'Manual entry price';$('entryLabelTag').textContent=market?'Entry Price:':'Manual Entry Price:';$('marketModeBtn').classList.toggle('active',market);$('limitModeBtn').classList.toggle('active',!market);}
 syncEntryModeLabel();
 

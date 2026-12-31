@@ -136,13 +136,3 @@ See `CHANGELOG-V39-FINAL-UX.txt` for the final focused UI refinement. The instru
 
 ## V44 consolidated update
 See `CHANGELOG-V44-CATEGORY-LOTS-UX.txt` for the v44 changes and validation scope. The first-launch instrument sequence is XAUUSD, EURUSD, GBPUSD, BTCUSD and NAS100; existing usage and recent-instrument arrangements are preserved. Catalogue and manually entered pairs can be saved into one of the existing categories, with category aliases normalized to prevent duplicate category groupings. The calculated MT5 volume is rounded upward to the broker's actual volume step and displayed as the primary result, with the unrounded mathematical requirement shown smaller beside it. The service-worker cache is v44.
-
-## V45 — RR target workflow and warm-milk visual system
-
-- Take Profit is now calculated from a single editable target RR. Tap the RR control to choose a preset or enter a custom multiple; the TP price recalculates when Entry or Stop Loss changes.
-- The selected RR is remembered with the calculator session. Clearing RR removes the calculated TP target; Reset calculator inputs clears the remembered RR.
-- TP price is snapped to the instrument's configured tick size. The RR telemetry reports the resulting executable price ratio after tick rounding.
-- Added Entry-to-Stop-Loss distance, shown as price distance and broker ticks where tick size is available; included in copied calculations and new history records.
-- Broker-volume warning is shortened to show estimated loss versus target risk.
-- Introduced a restrained warm-milk / forest-green light palette, warm borders and a clean EF monogram treatment. V45 uses the warm-milk light palette on first launch; the theme toggle can switch to dark and saves the V45 preference.
-- Service-worker cache version advanced to V45. Price-feed and economic-calendar worker code was not changed.
