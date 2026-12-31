@@ -1797,15 +1797,59 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(max-width:360px){.rr-editor-dialog{padding:16px!important}.rr-preset-grid{gap:5px}.rr-preset-grid button{min-height:35px}}
 @media(prefers-reduced-motion:reduce){.rr-preset-grid button,.b-rr{transition:none!important}}
 </style>
+
+<style id="v46-premium-ux-refinement">
+/* V46: richer, brighter mineral-green palette with warm, quiet surfaces. */
+.b-advanced-risk>summary::before{content:'+';display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);color:var(--green);font-size:17px;font-weight:500;line-height:1;transition:transform .18s,background .18s}
+.b-advanced-risk[open]>summary::before{content:'−';transform:rotate(180deg)}
+:root[data-theme="light"]{--bg:#F5F1E8;--surface:#FFFEFB;--surface-2:#F1EEE5;--surface-3:#E9E4D8;--line:#DED5C5;--line-strong:#CFC3AE;--muted:#68736B;--txt:#252C28;--green:#328B68;--green-dim:#E5F2EA;--ef-accent:#328B68;--ef-accent-soft:#E5F2EA;--ef-control:#FFFEFB;--ef-control-border:#D8CEBD;--ef-text:#252C28;--ef-muted:#68736B}
+:root[data-theme="light"] body{background:#F5F1E8!important;color:#252C28!important}
+:root[data-theme="light"] .topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:48px!important;gap:12px!important;padding:2px 1px 8px!important}
+:root[data-theme="light"] .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;min-height:42px!important;padding:0!important;gap:0!important;text-align:left!important}
+:root[data-theme="light"] .brand-meta{display:flex!important;align-items:flex-start!important;justify-content:center!important;min-width:0!important;margin:0!important}
+:root[data-theme="light"] .brand-title{font-size:15px!important;font-weight:850!important;letter-spacing:-.35px!important;line-height:1.2!important;color:#27332D!important}
+:root[data-theme="light"] .top-actions{display:flex!important;align-items:center!important;gap:8px!important;flex:none!important}
+:root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#EAF5EE 0%,#F5F8F1 100%)!important;border:1px solid #C7DDCE!important;box-shadow:0 5px 18px rgba(43,91,65,.065)!important}
+:root[data-theme="light"] .hero-card .hero-lots{color:#328B68!important}
+:root[data-theme="light"] .primary-cta{background:#328B68!important;border-color:#328B68!important;box-shadow:0 4px 12px rgba(50,139,104,.18)!important}
+:root[data-theme="light"] #positionSizeContent .b-rr{background:#E8F3EC!important;border-color:#B7D7C3!important;color:#287B59!important}
+:root[data-theme="light"] #positionSizeContent .b-quick button.active,:root[data-theme="light"] .tab.active,:root[data-theme="light"] .seg-btn.active,:root[data-theme="light"] .calc-mode-btn.active{background:#E7F3EB!important;border-color:#B7D7C3!important;color:#287B59!important}
+:root[data-theme="light"] #positionSizeContent .b-symbol-select{border-color:#C8DCCF!important;box-shadow:0 1px 5px rgba(43,91,65,.045)!important;animation:none!important}
+:root[data-theme="light"] .sl-distance-readout{background:#F0F2E9!important;border:1px solid #D8DDCE!important;color:#56645A!important;border-radius:10px!important}
+:root[data-theme="light"] .sl-distance-readout strong{color:#398866!important}
+:root[data-theme="light"] .risk-check-intro,:root[data-theme="light"] .risk-check-result{background:#FFFEFB!important;border-color:#DED5C5!important}
+:root[data-theme="light"] .risk-check-account strong{color:#328B68!important}
+:root[data-theme="light"] .risk-check-empty{background:#F2F0E8!important;border-color:#D8D2C4!important;color:#68736B!important}
+:root[data-theme="light"] #historyList .history-direction{background:#E6F2EA!important;color:#328B68!important;border:1px solid #C7DDCE!important}
+:root[data-theme="light"] #historyList .history-direction.short{background:#F8E9E8!important;color:#B64B55!important;border-color:#EBC9C8!important}
+:root[data-theme="light"] #historyList .history-record-lots{color:#328B68!important}
+:root[data-theme="light"] .mt5-volume-recommendation{background:#FBEEEE!important;border-color:#E8C7C6!important}
+:root[data-theme="light"] .mt5-volume-label,:root[data-theme="light"] .mt5-volume-note{color:#A3444B!important}
+/* Stronger information hierarchy: field labels are quiet; values remain the focus. */
+:root[data-theme="light"] #positionSizeContent .b-field>label{color:#69746D!important;font-size:9px!important;font-weight:850!important;letter-spacing:.72px!important}
+:root[data-theme="light"] #positionSizeContent .b-input-combo{border-color:#D8CEBD!important;box-shadow:0 1px 2px rgba(49,45,35,.025)!important}
+:root[data-theme="light"] #positionSizeContent .b-input-combo input{font-weight:750!important}
+:root[data-theme="light"] #positionSizeContent .b-advanced-risk{border-top:1px solid #DED5C5!important;padding-top:9px!important}
+:root[data-theme="light"] #positionSizeContent .b-advanced-risk>summary{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;min-height:38px!important;color:#59665E!important;font-weight:750!important}
+:root[data-theme="light"] #positionSizeContent .b-advanced-risk>summary::before{content:'+';display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid #C8D8CC;border-radius:7px;background:#EAF2EB;color:#328B68;font-size:17px;font-weight:500;line-height:1;transition:transform .18s,background .18s}
+:root[data-theme="light"] #positionSizeContent .b-advanced-risk[open]>summary::before{content:'−';background:#DDEDE2;transform:rotate(180deg)}
+:root[data-theme="light"] #positionSizeContent .b-advanced-risk summary #riskAlertSummaryWrap{margin-left:auto!important;color:#7A837C!important;font-weight:650!important}
+:root[data-theme="light"] .rr-editor-dialog{background:#FFFEFB!important;border-color:#D8CEBD!important;color:#252C28!important}
+:root[data-theme="light"] .rr-input-wrap{background:#F2EFE6!important;border-color:#CFC3AE!important;color:#328B68!important}
+:root[data-theme="light"] .rr-preset-grid button.active{background:#E5F2EA!important;border-color:#B7D7C3!important;color:#287B59!important}
+:root[data-theme="light"] .rr-editor-actions .broker-info-done{background:#328B68!important;border-color:#328B68!important}
+@media(max-width:390px){:root[data-theme="light"] .brand-title{font-size:14px!important}.topbar{align-items:center!important}}
+</style>
+
 </head>
 <body>
 <main class="wrap">
 <header class="topbar">
 <button aria-label="Return to calculator" class="brand brand-home" id="brandHomeBtn" type="button">
-<img alt="EL_FUEGO mark" class="brand-icon" src="el-fuego-mark-milk.png"/>
+
 <div class="brand-meta">
 <span class="brand-title">Position Size Calculator</span>
-<span class="brand-tagline">BUILT TO EXECUTE.</span>
+
 </div>
 </button>
 <div class="top-actions">
@@ -1845,7 +1889,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
 <div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><span class="b-direction-auto" id="autoDirectionLabel">AUTO · WAITING</span><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
 <div class="sl-distance-readout b-field-wide" id="slDistanceReadout" aria-live="polite"><span class="sl-distance-label">ENTRY → SL DISTANCE</span><strong class="num" id="slDistanceValue">—</strong></div>
-<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT</label><div class="b-input-combo b-tp-combo"><input class="num" id="tp" aria-label="Calculated take profit price" placeholder="Set target RR" step="any" type="number" readonly/><button class="b-rr" id="rrBadge" type="button" aria-haspopup="dialog" aria-controls="rrEditorBackdrop">SET RR</button></div></div><div class="b-field b-field-wide"><button type="button" class="btn-ghost" id="resetCalculatorSession" style="width:100%;min-height:34px;font-size:10px">Reset calculator inputs</button></div>
+<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT</label><div class="b-input-combo b-tp-combo"><input class="num" id="tp" aria-label="Take profit price; enter manually or set by risk-to-reward" placeholder="Enter TP price or set RR" step="any" type="number"/><button class="b-rr" id="rrBadge" type="button" aria-haspopup="dialog" aria-controls="rrEditorBackdrop">SET RR</button></div></div><div class="b-field b-field-wide"><button type="button" class="btn-ghost" id="resetCalculatorSession" style="width:100%;min-height:34px;font-size:10px">Reset calculator inputs</button></div>
 </div>
 <details class="b-advanced-risk"><summary>Advanced risk alert <span id="riskAlertSummaryWrap">ON · <b id="riskAlertSummary">0.80%</b> <span role="button" tabindex="0" class="risk-alert-info" id="riskAlertInfo" aria-label="What does this alert do?" aria-expanded="false">ⓘ</span></span></summary><div class="risk-alert-controls"><label class="risk-alert-toggle"><input type="checkbox" id="riskAlertEnabled" checked/><span>Enable alert</span></label><p class="note" id="riskAlertHelp">Warns when the estimated loss after MT5 volume rounding exceeds your chosen percentage of account balance. It does not block calculation.</p></div><div class="b-field"><label for="riskAlertThreshold">RISK ALERT THRESHOLD (%)</label><input class="num" id="riskAlertThreshold" inputmode="decimal" max="10" min="0.05" step="0.05" type="number" value="0.8"/></div></details><div class="risk-alert-info-popover hidden" id="riskAlertInfoPopover">This alert compares estimated stop-loss loss after valid MT5 volume rounding with your chosen percentage of account balance. It warns you when the rounded position risks more than your threshold; it does not block calculation or change your selected risk.</div>
 <div aria-hidden="true" class="hidden"><label id="riskLabel">RISK PRESETS</label><div id="dirPill"></div><span id="entryLabelTag">Entry Price:</span><select id="symbol"><option value="XAUUSD">XAUUSD</option></select><select id="direction"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select><button id="marketModeBtn" type="button"></button><button id="limitModeBtn" type="button"></button><div id="quoteStrip"><span id="quoteStatus"></span><strong id="quoteBid"></strong><strong id="quoteAsk"></strong><span id="quoteDetails"></span><button id="refreshQuoteBtn" type="button"></button><strong id="quoteHeadline"></strong></div><button id="prevInst" type="button"></button><button id="nextInst" type="button"></button><button id="deleteActiveCustomBtn" type="button"></button></div>
@@ -2138,8 +2182,9 @@ $('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpda
 
 const CALC_SESSION_KEY='ef_lots_calculator_session_v1';
 let targetRR = null;
-function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(Number.isFinite(Number(v.targetRR))&&Number(v.targetRR)>0)targetRR=Number(v.targetRR);else{const en=Number(v.entry),st=Number(v.sl),take=Number(v.tp);if(en>0&&st>0&&take>0&&(st<en&&take>en||st>en&&take<en))targetRR=Math.abs(take-en)/Math.abs(en-st);}if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
-function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,targetRR,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
+let tpControlMode = 'manual';
+function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(Number.isFinite(Number(v.targetRR))&&Number(v.targetRR)>0){targetRR=Number(v.targetRR);tpControlMode=v.tpControlMode==='manual'?'manual':'rr';}else{targetRR=null;tpControlMode='manual';}if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
+function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,targetRR,tpControlMode,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
 function persistAccountProfile() {
   store.settings.accountProfile = {
     balance: $('balance').value,
@@ -2813,7 +2858,7 @@ function inferTradeDirection(entry,sl){ if(!(entry>0)||!(sl>0)||entry===sl)retur
 function decimalPlacesForStep(stepValue){const raw=String(stepValue||'').toLowerCase();if(raw.includes('e-')){const parts=raw.split('e-');return Math.min(10,Number(parts[1]||0)+(parts[0].split('.')[1]||'').length);}return Math.min(10,(raw.split('.')[1]||'').length);}
 function updateTpFromRR(entry,sl,direction){
   const tpInput=$('tp');
-  if(!(targetRR>0)||!(entry>0)||!(sl>0)||entry===sl||!direction){tpInput.value='';return null;}
+  if(tpControlMode!=='rr'||!(targetRR>0)||!(entry>0)||!(sl>0)||entry===sl||!direction){return null;}
   const distance=Math.abs(entry-sl);
   const raw=direction==='long'?entry+distance*targetRR:entry-distance*targetRR;
   const tick=Number($('tickSize')?.value)||0;
@@ -2838,10 +2883,12 @@ function updateSlGauge() {
     if(distance>0){const decimals=tick>0?decimalPlacesForStep($('tickSize').value):Math.min(8,Math.max(2,decimalPlacesForStep($('entry').value)));const ticks=tick>0?distance/tick:null;const tickText=ticks===null?'':` · ${Number.isInteger(ticks)?ticks.toLocaleString():ticks.toFixed(2)} ticks`;distanceNode.textContent=`${distance.toFixed(decimals)}${tickText}`;}
     else distanceNode.textContent='Awaiting prices';
   }
-  const tp=updateTpFromRR(entry,sl,direction);
-  if(!(targetRR>0)){badge.textContent='SET RR';badge.setAttribute('aria-label','Set target risk-to-reward ratio');tele.textContent='Not set';return;}
-  badge.textContent=`1 : ${targetRR.toFixed(2)}`;badge.setAttribute('aria-label',`Edit target risk-to-reward ratio, currently 1 to ${targetRR.toFixed(2)}`);
-  if(!tp){tele.textContent=distance>0?'Check price step':'Set Entry + SL';return;}
+  const calculatedTp=tpControlMode==='rr'?updateTpFromRR(entry,sl,direction):null;
+  const tp=calculatedTp||Number($('tp').value);
+  if(tpControlMode==='rr'&&targetRR>0){badge.textContent=`1 : ${targetRR.toFixed(2)}`;badge.setAttribute('aria-label',`Edit target risk-to-reward ratio, currently 1 to ${targetRR.toFixed(2)}`);}
+  else if(distance>0&&tp>0&&((direction==='long'&&tp>entry)||(direction==='short'&&tp<entry))){const actualRR=Math.abs(tp-entry)/distance;badge.textContent=`1 : ${actualRR.toFixed(2)}`;badge.setAttribute('aria-label',`Set or edit target risk-to-reward ratio; current take profit is approximately 1 to ${actualRR.toFixed(2)}`);}
+  else{badge.textContent='SET RR';badge.setAttribute('aria-label','Set target risk-to-reward ratio');}
+  if(!(distance>0)||!(tp>0)){tele.textContent='Not set';return;}
   const actualRR=Math.abs(tp-entry)/distance;
   tele.textContent=`1 : ${actualRR.toFixed(2)}`;
 }
@@ -2852,7 +2899,7 @@ function openRrEditor(){
   back.classList.add('open');back.setAttribute('aria-hidden','false');$('rrEditorInput').focus();$('rrEditorInput').select();
 }
 function closeRrEditor(){const back=$('rrEditorBackdrop');back.classList.remove('open');back.setAttribute('aria-hidden','true');$('rrBadge').focus();}
-function applyTargetRR(value){const n=Number(value);if(!Number.isFinite(n)||n<0.1||n>100){$('rrValidation').hidden=false;$('rrEditorInput').setAttribute('aria-invalid','true');return false;}$('rrValidation').hidden=true;$('rrEditorInput').removeAttribute('aria-invalid');targetRR=Number(n.toFixed(2));updateSlGauge();persistCalculatorSession();return true;}
+function applyTargetRR(value){const n=Number(value);if(!Number.isFinite(n)||n<0.1||n>100){$('rrValidation').hidden=false;$('rrEditorInput').setAttribute('aria-invalid','true');return false;}$('rrValidation').hidden=true;$('rrEditorInput').removeAttribute('aria-invalid');targetRR=Number(n.toFixed(2));tpControlMode='rr';updateSlGauge();persistCalculatorSession();return true;}
 $('rrBadge')?.addEventListener('click',openRrEditor);
 $('rrEditorClose')?.addEventListener('click',closeRrEditor);
 $('rrEditorBackdrop')?.addEventListener('click',e=>{if(e.target===$('rrEditorBackdrop'))closeRrEditor();});
@@ -2860,7 +2907,7 @@ $('rrPresetGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-
 $('rrEditorInput')?.addEventListener('input',()=>{$('rrValidation').hidden=true;$('rrEditorInput').removeAttribute('aria-invalid');$('rrPresetGrid').querySelectorAll('[data-rr]').forEach(b=>b.classList.toggle('active',Number(b.dataset.rr)===Number($('rrEditorInput').value)));});
 $('rrEditorInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('rrApplyBtn').click();}});
 $('rrApplyBtn')?.addEventListener('click',()=>{if(applyTargetRR($('rrEditorInput').value)){closeRrEditor();runCalculation(true);}});
-$('rrClearBtn')?.addEventListener('click',()=>{targetRR=null;$('tp').value='';updateSlGauge();persistCalculatorSession();closeRrEditor();runCalculation(true);});
+$('rrClearBtn')?.addEventListener('click',()=>{targetRR=null;tpControlMode='manual';$('tp').value='';updateSlGauge();persistCalculatorSession();closeRrEditor();runCalculation(true);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rrEditorBackdrop')?.classList.contains('open'))closeRrEditor();});
 
 const fxDefaults = {
@@ -3259,6 +3306,7 @@ $('riskMode').onchange = () => { $('riskHistory')?.classList.add('hidden'); pers
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
 $('currency').onchange = () => { syncCurrencySetting(); updateRiskLabel(); runCalculation(true); };
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
+$('tp').addEventListener('input',()=>{tpControlMode='manual';targetRR=null;updateSlGauge();runCalculation(true);persistCalculatorSession();});
 $('sl').oninput = () => { const d=inferTradeDirection(Number($('entry').value),Number($('sl').value)); if(d && d!==$('direction').value){$('direction').value=d;if(!manualEntryOverride)refreshBiquoteQuote();} updateSlGauge(); runCalculation(true); };
 $('entry').addEventListener('input',()=>{const d=inferTradeDirection(Number($('entry').value),Number($('sl').value));if(d)$('direction').value=d;});
 $('tp').readOnly = true;
@@ -3633,7 +3681,7 @@ refreshBiquoteQuote();
 ['symbol','balance','currency','riskMode','risk','entry','sl','tp','direction'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',persistCalculatorSession);el.addEventListener('change',persistCalculatorSession);}});
 window.addEventListener('pagehide',persistCalculatorSession);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistCalculatorSession();});
-$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';targetRR=null;$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();updateSlGauge();resetHeroIdle();persistCalculatorSession();});
+$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';targetRR=null;tpControlMode='manual';$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();updateSlGauge();resetHeroIdle();persistCalculatorSession();});
 
 // v31: compact entry workflow; Biquote remains active in the background.
 $('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';updateSlGauge();resetHeroIdle();setEntryMode('market');});

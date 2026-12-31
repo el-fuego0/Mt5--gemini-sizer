@@ -1,0 +1,12 @@
+EL_FUEGO Position Size Calculator — V46
+
+1. Restored direct Take Profit price entry. Traders can enter a TP manually or use the RR control.
+2. Applying RR switches the target to RR-driven calculation. TP recalculates when Entry or Stop Loss changes while RR mode is active.
+3. Editing the TP price manually clears RR control and preserves the manually entered TP when Entry/SL changes.
+4. Calculator session persistence now stores TP control mode, preserving the user's last manual/RR choice.
+5. Removed the EF mark from the calculator header and refined title/action alignment. App icons remain unchanged.
+6. Refined warm-milk surfaces with brighter mineral/emerald greens, improved contrast and softer green treatments for position size, risk check, stop-loss distance and positive history direction.
+7. Added a clear plus/minus disclosure affordance to Advanced Risk Alert.
+8. Updated service-worker cache version to v46 to avoid serving stale V45 assets.
+
+Validation: inline JavaScript syntax, duplicate HTML IDs, manifest JSON and ZIP integrity checked. No live Android browser test or production deployment performed.
