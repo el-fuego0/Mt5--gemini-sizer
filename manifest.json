@@ -1,25 +1,14 @@
 {
-  "name": "EF Lots Calculator",
-  "short_name": "EF Lots",
-  "description": "MT5 position sizing with exact lot calculations, rounded-up broker volume, live indicative quotes and an enhanced economic calendar.",
-  "start_url": "/",
+  "name": "Ledger Trading Journal",
+  "short_name": "Ledger",
+  "description": "A focused multi-account prop trading journal",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#09090B",
-  "theme_color": "#09090B",
+  "background_color": "#090909",
+  "theme_color": "#090909",
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "scope": "/",
-  "id": "/"
+    { "src": "./ledger-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./ledger-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }

@@ -1,74 +1,75 @@
-const CACHE = 'ef-lots-calculator-v44-rr1';
-const CORE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/el-fuego-mark-white.png',
-  '/select-ui.js'
+const CACHE = 'ledger-phone-v26-7-visual-polish';
+const APP_FILES = [
+  './',
+  './index.html',
+  './app.js',
+  './pwa-register.js',
+  './select-ui.js',
+  './manifest.webmanifest',
+  './icon.svg',
+  './ef-monogram.svg',
+  './ledger-icon-192.png',
+  './ledger-icon-512.png',
+  './ledger-mark.png'
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    // Cache entries independently. A missing optional file or a cache write
+    // failure must not prevent the worker from installing.
+    let cache = null;
+    try { cache = await caches.open(CACHE); } catch (error) {
+      console.error('[Ledger PWA] Cache could not be opened:', error);
+    }
+    if (cache) {
+      await Promise.all(APP_FILES.map(async file => {
+        try {
+          const url = new URL(file, self.registration.scope);
+          const response = await fetch(url.href, { cache: 'reload', credentials: 'same-origin' });
+          if (response && response.ok) await cache.put(url.href, response.clone());
+          else console.warn('[Ledger PWA] Precache skipped:', url.href, response && response.status);
+        } catch (error) {
+          console.warn('[Ledger PWA] Precache failed:', file, error);
+        }
+      }));
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE).map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('ledger-phone-') && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  const url = new URL(event.request.url);
+  const isAppShell = url.pathname.endsWith('/') || /\/(index\.html|app\.js|manifest\.webmanifest|icon\.svg|select-ui\.js)$/.test(url.pathname);
 
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Always try the live document first so installed PWAs don't get trapped
-  // on a stale cached launch page. Fall back to the cached app shell offline.
-  if (request.mode === 'navigate') {
+  if (isAppShell) {
     event.respondWith((async () => {
-      try {
-        const live = await fetch(request);
-        if (live && live.ok) {
-          const cache = await caches.open(CACHE);
-          cache.put('/index.html', live.clone());
-          return live;
-        }
-      } catch (error) {
-        // Offline: use the saved app shell below.
-      }
       const cache = await caches.open(CACHE);
-      return (await cache.match('/index.html')) ||
-             (await cache.match('/')) ||
-             Response.error();
+      const cached = await cache.match(event.request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(event.request);
+        if (response.ok) await cache.put(event.request, response.clone());
+        return response;
+      } catch {
+        return (await cache.match('./index.html')) || Response.error();
+      }
     })());
     return;
   }
 
-  // Cache-first for same-origin static assets; update the cache in the
-  // background when the network is available.
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    const cached = await cache.match(request);
-    if (cached) {
-      fetch(request).then(response => {
-        if (response && response.ok) cache.put(request, response.clone());
-      }).catch(() => {});
-      return cached;
-    }
-    const response = await fetch(request);
-    if (response && response.ok) cache.put(request, response.clone());
-    return response;
+    const cached = await caches.match(event.request);
+    if (cached) return cached;
+    try { return await fetch(event.request); }
+    catch { return (await caches.match('./index.html')) || Response.error(); }
   })());
 });
