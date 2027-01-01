@@ -803,33 +803,40 @@ html[data-theme="light"] .brand-glyph{background:linear-gradient(145deg,#fffdf8,
 
 
 
-/* V26.7 precision pass — desktop navigation alignment and theme parity only. */
-.nav .nav-create-btn .nav-plus-svg{display:none;width:20px;height:20px;flex:none;stroke:currentColor}
+/* V26.7 precision correction — desktop navigation and theme parity only. */
+.nav .nav-create-btn .nav-plus-svg{display:none;width:21px;height:21px;flex:none;stroke:currentColor}
 @media(min-width:900px){
+  /* A true desktop rail: consistent column, equal icon/label centres, no mobile sizing. */
+  body .top{padding-left:116px!important}
+  body .wrap{width:calc(100% - 96px)!important;max-width:1460px!important;margin-left:96px!important;margin-right:0!important;padding:30px 28px 110px!important}
   body .nav{
-    width:76px!important;left:0!important;right:auto!important;top:62px!important;bottom:0!important;
+    position:fixed!important;left:0!important;right:auto!important;top:64px!important;bottom:0!important;
+    width:96px!important;min-width:96px!important;max-width:96px!important;
     display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
-    gap:10px!important;padding:18px 8px 20px!important;
+    gap:11px!important;padding:20px 8px 22px!important;margin:0!important;
+    transform:none!important;border-top:0!important;border-right:1px solid rgba(181,137,28,.2)!important;
+    border-radius:0!important;box-sizing:border-box!important;
   }
   body .nav button[data-view]{
-    display:flex!important;flex:0 0 60px!important;width:60px!important;min-width:60px!important;height:60px!important;
-    margin:0!important;padding:7px 2px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-    gap:5px!important;line-height:1.1!important;font-size:9px!important;white-space:nowrap!important;text-align:center!important;
+    display:flex!important;flex:0 0 66px!important;width:78px!important;min-width:78px!important;height:66px!important;
+    margin:0!important;padding:7px 3px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:6px!important;line-height:1.1!important;font-size:10px!important;white-space:nowrap!important;text-align:center!important;
   }
-  body .nav button[data-view] i{
-    display:grid!important;place-items:center!important;width:24px!important;height:22px!important;flex:0 0 22px!important;
+  body .nav button[data-view]>i{
+    display:grid!important;place-items:center!important;width:26px!important;height:25px!important;flex:0 0 25px!important;
     margin:0!important;font-size:0!important;line-height:1!important;
   }
-  body .nav button[data-view] .nav-svg{width:19px!important;height:19px!important;display:block!important}
+  body .nav button[data-view] .nav-svg{display:block!important;width:22px!important;height:22px!important;flex:none!important}
   body .nav .nav-create-btn{
-    display:grid!important;place-items:center!important;flex:0 0 46px!important;width:46px!important;height:46px!important;
-    min-width:46px!important;margin:2px 0 2px!important;padding:0!important;border-radius:14px!important;align-self:center!important;
+    display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+    min-width:48px!important;margin:4px 0!important;padding:0!important;border-radius:14px!important;align-self:center!important;
   }
   body .nav .nav-create-btn .nav-plus-glyph{display:none!important}
-  body .nav .nav-create-btn .nav-plus-svg{display:block!important;width:21px!important;height:21px!important}
+  body .nav .nav-create-btn .nav-plus-svg{display:block!important;width:22px!important;height:22px!important}
+  body .brand-footer{margin-left:96px!important}
 }
 
-/* Day palette completion: only components whose original rules still carried night-only colours. */
+/* Day theme completion: correct only components that retained night-only colours. */
 html[data-theme="light"] .weekday-highlight{background:linear-gradient(145deg,#fff,#f7f6f2);border-color:#dedbd4;color:#273036}
 html[data-theme="light"] .weekday-highlight span,html[data-theme="light"] .weekday-highlight small,
 html[data-theme="light"] .weekday-name small,html[data-theme="light"] .weekday-values small{color:#68727a}

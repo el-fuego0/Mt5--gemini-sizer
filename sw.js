@@ -1,4 +1,4 @@
-const CACHE = 'ledger-phone-v26-7-nav-theme-precision';
+const CACHE = 'ledger-phone-v26-7-visual-refinement-precision-2';
 const APP_FILES = [
   './',
   './index.html',
