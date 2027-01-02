@@ -1,202 +1,120 @@
-# Ledger Prop Journal V24 — Simplified Trade Entry
+# EL_FUEGO Wealth Tracker — Aura UI (Experimental)
 
-Mobile-first, local-first trading journal inspired by the information hierarchy and restrained dark visual language in the supplied Orca Investment screenshots. This is an independent design direction, not a clone.
+This is a separate visual experiment based on the original V9 application. It preserves the existing finance data model, calculation routines, DOM IDs, transaction flows, and local-first storage logic. It introduces a bento-inspired responsive dashboard, reversible scroll-reveal animation, frosted dropdown surfaces, spring menu expansion, and staggered menu item entry.
 
-## v15 feature set retained in v16
-- Results-driven account progression: selected account size establishes the opening balance; current equity is calculated from net closed-trade results and separately recorded manual equity adjustments.
-- Editable current account equity with a dated adjustment history and reason. Manual corrections change the equity record/curve but are not counted as trading P&L.
-- Optional per-trade gross P&L, fees and commissions. Net realised P&L is used for account progression, equity curve, drawdown, expectancy, profit factor and all core performance analytics; gross P&L and total trading costs remain separately visible.
-- Optional actual R result. R analytics use the entered actual R when supplied, or derive R from net realised P&L and a recorded initial-risk amount. Initial risk is not compulsory.
-- Floating drawdown is not included. The journal focuses on completed trades and closed-trade drawdown.
-- Account status is visually communicated, with breached accounts clearly red-flagged; historical records remain intact.
-- Custom entry reasons remain stored as setup categories and included in setup analytics/breakdowns.
-- Calendar month and year labels open a custom month/year selector while preserving the calendar context. Breakeven and no-trade days use subtly distinct tones.
-- Journal pagination is a compact horizontal row, e.g. `Page 1/12 · 9 matching trades`.
-- Equity curve rebuilt with timeframe controls (1M/3M/6M/1Y/ALL), left-to-right SVG draw animation, gradient fill, final-point pulse, touch/hover crosshair and a detailed tooltip. Motion respects reduced-motion preferences.
-- Dashboard KPI cards use a restrained staggered reveal; numeric displays use tabular figures.
+**Deploy this folder to a separate GitHub repository and separate Cloudflare Pages/Workers project. Do not overwrite the production Wealth Tracker with this experiment until mobile, desktop, backup/restore, and transaction flows have been tested.**
 
-## v14 changes
-- Refined professional UI system: Inter for headings/navigation/body, JetBrains Mono for numeric values, balances, dates and R-multiples.
-- More polished brand header with restrained typography and a quiet gold accent.
-- Working Day / Night appearance preference stored locally on the device.
-- Responsive touch feedback, controlled shadows, subtle pressed states and keyboard focus indicators.
-- System Health redesigned as a 2×2 grid with restrained circular progress indicators and clearer micro-labels.
-- Calendar summary now shows the selected month's total R when all closed trades have recorded risk; otherwise it transparently shows realised P&L. The day tiles show signed R only when all closed trades that day have recorded risk, otherwise realised P&L.
-- Long / Short analysis is composed into the calendar card.
-- Journal now has an account filter, time-period filter (including custom dates), a three-metric summary (Net P&L, Trades and Win Rate), and numbered pagination (50 records per page).
-- Equity-curve points can be tapped, clicked, hovered or keyboard-focused to show trade and cumulative results.
-- PDF Summary and PDF Complete now open the current browser's print preview instead of opening a new tab. On Android Chrome, choose **Save as PDF** in the print interface. The Complete report includes every matching closed trade; chart evidence can optionally be included.
-- Excel workbook and CSV report downloads use a browser-compatible attached download link.
-- All confirmation prompts use an in-app Ledger dialog instead of native Chrome/system confirmation boxes. Tapping the modal backdrop dismisses the dialog; tapping inside its content does not.
-- OCR and OCR dependencies have been removed completely.
-- Trade entry now has one optional chart screenshot upload, intended for a clear post-execution chart showing pair, entry, stop loss and take profit. Images are resized/compressed and stored locally.
-- Older trades using the previous `entryChart`, `exitChart` or `images` fields remain readable. When an old trade is edited, its first available legacy chart is carried into the new single-screenshot field; existing legacy images are retained.
-- Data-only backups exclude chart images. Full backups continue to include them.
+---
 
-## Preserved
-- Existing IndexedDB name (`ledger-phone-db`), object store (`journal`) and database version (1).
-- Existing local-first storage and account/trade/review data model.
-- Manual data backup, full backup, restore and monthly reminder workflow.
-- Custom account types, existing analytics and trade breakdowns.
-- Existing footer: `© 2026 EL_FUEGO. All rights reserved.`
+# EL_FUEGO Wealth Tracker — Refinement v9
 
-## PDF export note
-Web browsers do not allow a website to silently create and save a PDF file to the device. The PDF buttons therefore open the device/browser print interface. Select **Save as PDF** to create the file. This avoids pop-up blockers and works in the same tab.
+A mobile-first, local-first personal finance and capital-goals PWA designed around Nigerian day-to-day finances. The redesign adds a premium forest-dark flagship theme and a warm light theme while retaining the existing finance model and browser storage.
 
-## Data calculation notes
-- Win rate includes breakeven trades in its denominator.
-- R calculations prefer an entered actual R result; otherwise they derive R from net realised P&L divided by recorded initial risk. Trades without either source are excluded from R statistics.
-- Closed-trade drawdown is based on net realised P&L only. Floating P&L is intentionally excluded.
-- Manual equity corrections are stored separately from trading P&L and can be reviewed in the account editor.
-- Calendar tiles and monthly totals display R only when all closed trades in that unit have a recorded/derivable R result. If R data is incomplete, net realised P&L is shown instead.
+## Run / deploy
 
-## Files
-- `index.html` — application markup and responsive styling.
-- `app.js` — local storage, trade management, analytics and report generation.
-- `select-ui.js` — searchable select enhancement.
-- `sw.js` — application-shell cache.
-- `manifest.webmanifest` — PWA manifest.
-- `manifest.json` — compatibility manifest retained from the previous package.
-- `icon.svg`, `ef-monogram.svg` — application artwork.
-- `style.css` — retained legacy style file; current application styling is in `index.html`.
+This is a static web application. This package is deliberately flat: all HTML, CSS, JavaScript, manifest, service worker and icon files sit together in this one folder. Select all files inside this folder and upload them directly to the root of your GitHub repository or static-host project. There is no assets subfolder to upload separately. It is not a Cloudflare Worker script by itself. For an existing `workers.dev` application, first check whether it is serving static assets or whether the Worker has a separate asset binding/build configuration.
 
-## Install / deploy
-Upload the contents of this folder to a separate test deployment first. Export a full backup before replacing any existing deployment. This package has not been deployed to the production Cloudflare Worker.
+Use HTTPS for service-worker and installable PWA support. Google Fonts (Manrope) are optional; system fallbacks are included.
+
+## Design update
+
+- Premium dark forest theme by default, with a persistent Light/Dark switch.
+- Three-tier surface hierarchy, restrained borders, warm light surfaces and semantic income/expense/goal colours.
+- Manrope typography with tabular numerals for financial values.
+- Inline dimensional SVG icon family; no Unicode icon glyphs in the redesigned navigation and quick-log controls.
+- Mobile-first shell with sticky blurred header, five destinations and a central quick-entry action.
+- Native-feeling bottom sheet on mobile, centered sheet on wider screens, backdrop blur and reduced-motion support.
+- Quick-log shortcuts for Transport, Food, Airtime & Data and Other. Food still supports separate Eat outside and Cooked at home entries.
+- Overview allocation bar, activity timeline, goals, reports/insights, settings and zero-value states.
+
+## Included workflows
+
+- Available balance, monthly cash flow, recent activity and category spending breakdown.
+- Income: salary, overtime (hours × configured hourly rate), allowances, realized prop-firm payouts and other income.
+- Expenses: transport (work, market and other outings), food (Eat outside / Cooked at home / Bought food & groceries), airtime & data, household & groceries, personal care, bills and miscellaneous. Bulk/monthly stock-ups can be marked separately. Existing Health and Medication & pharmacy records are consolidated under Personal care.
+- Savings buckets and goal funding are transfers, not expenses.
+- Goal purchases reduce funded goal money first; only an unfunded remainder reduces available balance. The purchase is counted once in actual spending.
+- Searchable activity, period-based reports, JSON backup/restore and CSV export.
+- IndexedDB persistence with localStorage fallback; records remain on the current device/browser profile.
+
+## Starting defaults
+
+- Base salary: ₦275,000 per month (prefilled, not automatically booked as income).
+- Weekday overtime rate: ₦1,200/hour.
+- Initial goals: relocation ₦400,000; laptop ₦150,000; solar setup ₦450,000 (optional); household & personal ₦100,000.
+- Currency can be changed in Settings.
+
+Salary and prop-firm payout shortcuts are conveniences only: record income after it has actually been received.
+
+## Data and backups
+
+The existing `ELFuegoWealthDB` IndexedDB database and `elfuego_wealth_v1` localStorage fallback are retained. The theme preference is stored separately under `elfuego_wealth_theme`; it does not change the finance workspace schema. Export a JSON backup regularly, especially before clearing browser data or moving devices. Importing a backup replaces the current local workspace.
+
+## Accounting behaviour
+
+Available balance is opening balance plus income, less direct purchases and savings/goal funding, plus withdrawals, and less only the unfunded portion of a goal purchase. Goal/savings balances are tracked separately. Funding a goal is not spending. A purchase made with already-funded goal money is recorded as an expense without deducting that funded portion from available cash a second time.
+
+## Compatibility note
+
+The redesign preserves all pre-existing HTML IDs and `data-*` attributes used by the application. The finance calculations, transaction model, IndexedDB object store, storage key and backup structure remain unchanged. Visual hooks were added for the theme switch, allocation meter and category quick-log shortcuts.
 
 
-## V16 stability and review-history repair
+## Refinement pass v3.0
 
-- Fixed the report preview's best/worst trade rendering and aligned the on-screen trade table with all 13 displayed columns (gross P&L, fees, commission, net P&L and R).
-- Account and trade changes are persisted before the interface refreshes; a rendering exception no longer prevents the write from being attempted.
-- Added cautious recovery for the case where the IndexedDB record is empty but the older local browser record still contains accounts or trades. The existing IndexedDB name, object store and version remain unchanged.
-- Added a Review History list with open and delete actions. At least one review note field must contain text before saving. Existing legacy review notes are migrated into the history list.
-- Data-only backups now include review history; trade CSV includes gross P&L, fees, commission, net P&L and actual/derived R.
-- Chart evidence is platform-neutral and labelled **Chart screenshot**. The existing `chartScreenshot` storage field remains unchanged for compatibility with existing records.
-- Account and trade forms stay open when a storage write fails, allowing a retry; the draft record ID is retained to avoid creating duplicate entries on retry.
-- Review-note migration also merges legacy notes whose period key is not already represented in Review History.
-- Report navigation has its own error boundary so a report refresh cannot hide account or journal screens.
+- Header now displays the EL_FUEGO wordmark text only; no logo artwork and no extra Wealth/Tracker label. The top-right E opens the settings menu.
+- Removed the separate Settings destination from the bottom dock and sidebar; settings remain accessible from the E menu.
+- Improved Manrope typography hierarchy, font weights, tracking and tabular financial numerals.
+- Corrected the central add button using an absolute-centred SVG glyph and balanced mobile dock spacing.
+- Replaced browser prompt/confirm/alert dialogs with app-owned modal sheets.
+- Replaced native select dropdowns with app-owned option menus while retaining the original select elements, names, IDs and change events for compatibility.
+- Other income now supports a custom source description, stored as `sourceDetail` on the transaction without changing the existing workspace schema.
+- Food entry supports separate amounts for Eat outside, Cooked at home and Bought food / groceries in one submission. Each positive amount is saved as a separate Food transaction on the same date, and the combined amount is checked against the available/funded balance. Existing single-subcategory food records remain compatible.
+- Service worker cache version advanced and app-shell requests now prefer the network, falling back to cached files offline.
 
-## Important local-data note
+## Daily push reminder deployment note
 
-Ledger stores data in the browser on the device. Browser storage is separated by website origin (domain and protocol). When moving to a different test URL or deployment, export a full JSON backup from the old URL and import it at the new URL. Keeping the existing IndexedDB database name, object store and version preserves data when the app is updated on the same origin; it cannot make browser storage from a different origin appear automatically. Always keep a verified backup before testing a new deployment.
+Reliable notifications when the PWA is closed require a Cloudflare Worker endpoint, a scheduled Cron Trigger, Web Push VAPID keys and persistent push-subscription storage. This is not a separate paid API, but it is backend configuration and cannot be made reliable by front-end JavaScript alone. This refinement package does not silently enable scheduled push; it must be configured against the exact Cloudflare Workers/Pages deployment before activation.
 
-
-## V17 visual refinement
-
-- Refined Ledger into a restrained graphite-and-brass visual system with cleaner typography, spacing, surfaces and responsive navigation.
-- Reworked searchable dropdowns with a focused selection sheet, staged option reveals, improved selected states, search and reduced-motion support.
-- Added subtle view entrance, card and control feedback using transform and opacity rather than layout animation.
-- Kept existing data logic, IndexedDB identity, account/trade/review workflows, analytics and export features unchanged.
-- Updated the service-worker cache key so installed PWAs can fetch the new interface.
-
-This is a UI refinement build based on V16. Test on the separate deployment after exporting a full backup.
+### Simplified money flow (v4)
+Record income as one amount received, then record everyday expenses as they happen. The app does not ask whether money came from a current account or savings, or which pool paid for an expense. Use **Move money** to allocate part of your available balance to a savings bucket or a named goal/project. Those allocations are transfers, not expenses; daily purchases remain expenses. The available balance is calculated from recorded income, expenses and allocations. Food can still be entered as multiple same-day amounts (eat outside, cooked at home, and bought food/groceries).
+When creating a project, choose whether it is a main project or a minor project. This is only a grouping/priority label; both receive contributions through the same simple allocation flow.
 
 
-## V18 focused review notes and pagination polish
+## Refinement pass v5
+Insights now supports this week, last week, this month, last month, year-to-date, all recorded time and a custom date range. The detailed expense report shows each category's total, share and transaction count. Expand a category to review individual purchases, dates, notes and amounts. The report can be exported as a CSV for spreadsheet analysis. Allocations to savings and projects remain transfers and are not included in expense totals.
 
-- Removed the full review-note editor and history list from the main Trading Review page. The page now has a compact **View review notes** section with a saved-note count and a separate **New review** action.
-- Review History opens in its own dialog. Each saved entry shows its account/period and saved date/time; the reflection details remain collapsed until the user expands that entry.
-- Expanded entries show What worked, Needs improvement and Next period focus, with Edit and Delete actions. Editing opens a separate focused editor dialog.
-- Saving a review closes the editor and returns the user to the clean review overview. Blank reviews remain blocked. Existing review records and storage fields are unchanged.
-- Reworked journal pagination so the `Page 1/12` indicator is vertically and horizontally centred within the pagination border, with the matching-trades count on the same line.
-- Updated the service-worker cache key to V18 so the revised interface is fetched by installed PWAs.
-
-V18 is a focused UI/UX change based on V17. It does not change the IndexedDB schema, trade calculations, account calculations or backup format. Test on the separate deployment and retain a verified backup before replacing any existing deployment.
+The mobile navigation is a fixed five-column layout to keep the add button centred regardless of the active view. Settings are opened from a dedicated gear control. Transaction and confirmation dialogs are centrally aligned on mobile.
 
 
-## V20 — review workflow correction and interaction polish
-
-- Restored the established Ledger header mark, LEDGER wordmark and TRADING JOURNAL divider. The header wording and existing visual identity remain unchanged; no new EL_FUEGO header branding was added.
-- Restored the original inline Review Notes form inside the existing Trading Review screen. Removed the extra launcher/new-review editor flow and removed the separate editor modal.
-- Added one compact View Saved Reviews control beside the existing form. It opens a modal containing a scrollable history list; each entry shows account/period and date/time, and its details stay collapsed until selected.
-- New saves create separate history entries, including multiple reviews for the same account and period. Existing entries can be opened into the inline form for editing or deleted from history. Empty notes remain blocked. Existing IndexedDB name, object store, version and review data fields are unchanged.
-- Added a central plus action in the navigation. It opens a compact chooser for Add Trade or Add Account and routes to the existing forms; it does not create another application tab.
-- Added a restrained gold light-sweep on primary gold actions, the active navigation item, the central plus and the restored brand mark. Motion pauses for reduced-motion preferences.
-- Removed the permanent gold emphasis from PDF Complete; all export buttons now have equal secondary styling.
-- Footer copyright year is populated from the device's current year.
-- Updated the service-worker cache key to V20.
-
-V20 is a focused UI and review-flow correction based on V19. Existing account/trade calculations, IndexedDB schema, chart data, analytics, report generation and backup/restore logic were not intentionally changed. Test on a separate deployment and retain a verified full backup before replacing any existing deployment.
+## Refinement v6 additions
+- Monthly soft spending limits per expense category. Exceeding a limit shows a pulsing warning but never blocks a transaction.
+- Goal projects can be renamed, repriced, reclassified, and deleted when no funds remain. Funded projects must be withdrawn/reallocated before deletion to protect balances.
+- Full JSON backup reminder appears when the app is opened and a backup is due; dismissed reminders snooze for seven days. The reminder cannot run while the app is closed. Exported backups should be copied off-device (cloud drive/email/another device).
+- Savings buckets are manual allocations; weekly/monthly labels do not trigger automatic transfers.
+- New settings are included in JSON backups and preserve compatibility with existing workspace data.
 
 
-## V21 — navigation, mindset journaling and weekday performance
-
-- Moved Trading Review and Performance Reports out of the primary navigation into a compact More dropdown beside Settings. The existing Review and Reports views and actions remain the same; only their entry point changed.
-- Added a one-question mental check-in after a newly saved trade. It asks how the trader felt when taking the trade, supports optional context, and can be skipped without affecting the saved trade. Editing an existing trade does not unexpectedly reopen the prompt.
-- Mood labels are stored on their trade records (`mentalState`, `mentalStateNote`, `mentalEvaluatedAt`), without changing IndexedDB database identity, store or version.
-- Added performance-by-mental-state in Analytics and a matching mental check-in summary in Trading Review. These use the active account/date filters and compare mood tags against realised net P&L, win rate and available R data. The UI explicitly describes these as associations in the recorded data, not proof that a mood caused a result.
-- Added a Monday–Sunday performance breakdown in Analytics showing trade count, win rate, net P&L and total realised R where R coverage is complete. It follows the existing Analytics account and period filters (All time, Last 30 days, This week, This month, Last 7 days, This year and Custom range). Partial R coverage is labelled rather than presented as a complete comparison.
-- Added a restrained matte/clay depth treatment to the primary navigation icon tiles, a cleaner More dropdown, and tuned the existing gold light-sweep to be more legible while remaining intermittent and respecting reduced-motion preferences.
-- Added mental state and optional context to report CSV and Settings CSV exports. Existing JSON backup/restore already carries trade fields, so no backup schema change is required.
-- IndexedDB remains `ledger-phone-db`, object store `journal`, version 1. No account, balance, P&L, fees/commission, risk, R-multiple, equity-curve or drawdown calculation was changed.
-
-V21 is a test build. Deploy separately, export a full backup first, and verify new trade save, skip/save mental check-in, Analytics filters, weekday rollups, Review summary, Reports/More dropdown and CSV exports before replacing any live deployment.
+## Refinement v7
+- Insights now has in-app Overview, Expenses, Income, and Savings reports sharing the same week/month/year/custom date filter.
+- Income entries have explicit types including Salary, Overtime, Allowance, Professional fee, Tips / gifts, Prop-firm payout, and Other income, plus an optional description.
+- Income and savings reports can be viewed before optionally exporting CSV.
+- Savings reporting shows allocations, withdrawals, goal-funded purchases, and current held balances.
 
 
-## V21 — navigation, mindset journaling and weekday performance
+## Refinement v8 notes
 
-- Moved Trading Review and Performance Reports out of the primary navigation into a compact More dropdown beside Settings. The existing views and workflows remain intact; only their entry point changed.
-- Added a single optional mental check-in immediately after a new trade is saved. It asks how the trader felt when taking the trade, supports optional context and can be skipped. Existing trades can receive or update a check-in from the trade editor.
-- Mental states are stored directly on the related trade record. Check-ins attached to open trades are counted immediately as recorded/pending; P&L, win-rate and R comparisons use closed trades only and update when a trade is closed.
-- Added mental-state performance comparisons to Analytics and Trading Review, with net realised P&L, win rate and available R data. Partial R coverage is clearly labelled, and the UI describes associations rather than claiming that mood caused an outcome.
-- Added Monday–Sunday performance in Analytics: net realised P&L, trade count, win rate and realised R. The panel follows the selected account and date filters (All time, Last 30 days, Last 7 days, This week, This month, This year and Custom range). The best R weekday is only selected from weekdays with complete R coverage.
-- Added restrained matte/clay depth to navigation icon tiles and tuned the More dropdown and intermittent gold sweep. Reduced-motion preferences remain respected.
-- Added mental state and optional context to report CSV, Settings CSV and Excel trade exports. JSON backup/restore already carries trade fields; no schema migration was needed.
-- Kept the local database identity (`ledger-phone-db`, object store `journal`, version 1) and existing account, trade, review, fees/commission, equity, chart and export workflows.
+- Insights has consistent responsive metric cards and detailed expandable expense categories. Each category includes a cumulative item/purpose roll-up and individual transaction history for the selected period.
+- Household purchase descriptions (for example fuel, detergent or tyres) are included in expense analytics. For best item-level reporting, enter a clear description for each purchase record.
+- Transport can be classified as work commute, market transport, other outings or other transport.
+- Food entry remains cumulative: enter one or more of Eat outside, Cooked at home and Bought food/groceries in the same form; the app records each amount separately for reporting.
+- Bulk/monthly stock-up is a flag on an expense, not a separate category. Use it for salary-day foodstuff, groceries and household supplies.
+- Funds can be withdrawn from both savings buckets and capital goals. The withdrawal is a transfer back to available balance, not an expense.
+- Separate Health and Medication & pharmacy categories are removed; their existing transactions and spending limits are merged into Personal care during state normalisation.
 
-V21 is a test build. Deploy it separately, export a full backup first, and check that new trade saves, the optional mental check-in, menu routing, analytics filters, weekday aggregation, review summary and CSV/Excel exports work as expected before replacing any live deployment.
+## Refinement v9 additions
 
-
-## V22 — centred navigation, workspace menu and active gold feedback
-
-- Reordered the primary navigation to **Home · Accounts · + · Journal · Analytics**. On mobile the plus occupies the exact centre grid column. On desktop the navigation is a centred vertical rail with the plus placed between Accounts and Journal.
-- Replaced the More/dots/caret control with a clean two-dimensional four-panel workspace-menu icon. The dropdown now contains Trading Review, Performance Reports, Export options (data backup, full backup and trades CSV), and Settings. The separate top-right Settings button was consolidated into this menu.
-- Replaced the visually similar Accounts and Journal glyphs with distinct vector icons: account/contact card and bound notebook. Home and Analytics also use consistent vector line icons inside the existing matte icon tiles.
-- Added a restrained breathing pulse to the central plus (3.8-second cycle) and the selected navigation icon (4.6-second cycle). Static performance bars and numerical results do not animate, so the visualisation does not imply changing data.
-- Unified the recurring gold sheen at **11.5 seconds per cycle**. The visible sweep passes briefly, then rests. A click on a gold-accented control triggers an immediate one-off sweep through a JavaScript delegated click handler; it no longer waits for the next periodic pass.
-- Kept reduced-motion support: recurring pulses and sweeps are disabled when the device requests reduced motion.
-- Kept existing account/trade/analytics/review/report logic, IndexedDB identity (`ledger-phone-db`, store `journal`, version 1), export implementations and saved records unchanged. Updated the service-worker cache key to V22.
-
-V22 is a test build based on V21. Export a verified full backup first, deploy separately, and verify the centred plus, menu routing, export actions, Settings dialog, and animations on the target phone before replacing any live deployment.
-
-
-## V23 — balanced navigation and functional pre-save mindset check-in
-
-- Stacked primary navigation icons above their labels on mobile and desktop. The mobile navigation now uses five equal-width columns with the central plus precisely in column three; the bar is capped at a comfortable width on larger phones/tablets.
-- Refined the More menu into a more deliberate drop-down: soft downward reveal, restrained item stagger, subtle pointer notch, and a small icon rotation while open. Reduced-motion preferences disable these transitions.
-- Fixed the Add Trade → Trader Mindset control. It now opens the mental evaluation while the trade is still a draft; saving the check-in attaches it to the draft, and saving the trade persists it with the trade record. The automatic post-save prompt remains available when no pre-save check-in was entered.
-- Added a real Settings preference for the mental check-in prompt: **After save** (default, preserves previous behaviour) or **Manual only**. The pre-save Add check-in button works in either mode. The preference is stored locally in localStorage and does not alter IndexedDB or backup structure.
-- Existing mental check-ins on saved trades remain editable and continue to feed existing mental-state analytics and reviews. No database migration or schema/version change was made.
-- Existing account, trade, P&L, fees/commission, R, analytics, review, report, backup and restore logic was otherwise preserved. Updated the service-worker cache key to V23.
-
-V23 is a separate test build. Export a full backup and test navigation, dropdown interaction, pre-save mindset, post-save prompt and editing an existing trade on the target device before replacing any live deployment.
-
-
-## V24 — simplified trade-entry workflow
-
-- Reorganized Add Trade so the routine fields remain visible: account, date, direction, instrument, gross realised P&L, entry reason, session, plan adherence, calculated net result, chart screenshot, notes and trader mindset.
-- Moved optional execution prices (entry, stop loss, take profit, exit), quantity/lot size, initial risk, actual R, fees and commission into one expandable **More trade details** panel. The existing IDs and trade record fields are preserved, so calculations, analytics, exports and historical records continue to use these values when supplied.
-- Existing trades automatically open the optional details panel when any of those stored technical fields has a value, preventing existing information from being hidden during editing. The panel is closed by default for new trades.
-- Replaced the plain direction select presentation with clear, selectable Long/Buy and Short/Sell cards and simple directional SVG icons. The original `direction` select remains as the form's data source.
-- Simplified chart screenshot UI; the explanation is reduced to one short optional/device-storage line, attachment is a compact action, and saved images render as a small preview.
-- Screenshot storage compression is now consistently JPEG at a maximum 1600px longest edge and 78% quality. Compression errors are surfaced to the user rather than silently falling back to storing an uncompressed original.
-- No IndexedDB database/store/version change. Existing trade objects and field names remain intact. Updated service-worker cache key to V24.
-
-V24 is a separate test build. Test new trade creation, editing trades with historical technical details, net P&L after costs, chart attachment on Android, backup/restore and reports before replacing a live deployment.
-
-
-## V26 — Obsidian / Burnished Gold visual refinement
-
-V26 is based on the original V24 source structure. It retains the existing data model, IndexedDB store, trade calculations, account/journal workflows, export/restore logic and navigation destinations. Visual refinements include the supplied Ledger monogram icon, a richer obsidian-and-gold theme, responsive desktop sidebar/mobile navigation polish, improved horizontal performance bars, a glass-styled equity curve, clearer system-health rings, collapsible instrument/setup summaries, repeat-on-reentry scroll reveals, and a monthly backup reminder with a seven-day snooze.
-
-
-## V26.7 visual and interaction polish
-
-- Searchable select sheets no longer focus the search field automatically; the mobile keyboard opens only after the user taps the search field.
-- Unified searchable dropdown, calendar picker, long/short performance, add-trade direction and mental check-in surfaces with the Ledger palette.
-- Removed the persistent selected-navigation tile; the active icon and label now carry the selected state.
-- Shortened the dashboard instrument/setup expand-collapse animation.
-- Added a restrained outcome-coloured pulse to winning, losing and breakeven calendar days, with reduced-motion support.
-- Strengthened light-theme overrides for previously dark-only surfaces and corrected analytics information explanations.
-- Updated the service-worker cache version so the revised app shell can be picked up on deployment.
-- No trade calculations, IndexedDB schema, stored record fields, backup/restore logic or navigation IDs were changed.
+- Expense descriptions are remembered by category and suggested as you type, including partial word matches (for example `BA` → `Barbing`, `Grass` → `Cut grass`) and small spelling differences. Historical transaction text is not rewritten.
+- Savings goals are grouped into Major Projects and Minor Projects. Each goal can store a manual/daily/weekly/monthly contribution preference. This preference does not schedule or debit money automatically.
+- Editing a goal target does not move funds or rewrite prior contributions.
+- Full JSON backup includes transactions, savings buckets, goals, target/cadence preferences, reusable descriptions, categories, limits, profile and settings. On Android, Share to Drive uses the system share sheet when supported; otherwise download the JSON and upload it to Drive. To restore on another phone, download the JSON from Drive and use Import JSON.
+- The PWA manifest now declares 192×192 and 512×512 PNG icons for installability. The service-worker cache version is v9.

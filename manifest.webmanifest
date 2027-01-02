@@ -1,23 +1,30 @@
 {
-  "name": "Ledger Trading Journal",
-  "short_name": "Ledger",
+  "name": "EL_FUEGO Wealth Tracker \u2014 Aura UI",
+  "short_name": "EF Wealth Aura",
+  "description": "A private, local-first personal finance tracker.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#090909",
-  "description": "A focused multi-account prop trading journal",
+  "background_color": "#101713",
+  "theme_color": "#101713",
   "icons": [
     {
-      "src": "./ledger-icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./ledger-icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
